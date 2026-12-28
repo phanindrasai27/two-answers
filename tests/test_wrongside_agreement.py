@@ -74,5 +74,37 @@ class Reconciliation(unittest.TestCase):
         self.assertIn("Moving is a good outcome", page)
 
 
+class TheReconciliation(unittest.TestCase):
+    """8 moved, 24 held, and the page says the kappas are a definitional gap rather than noise."""
+
+    def rows(self):
+        return [json.loads(line) for line in
+                (ROOT / "blind/reconciliation-r2.jsonl").read_text().splitlines()]
+
+    def test_it_moved_eight_and_held_twenty_four(self):
+        moved = sum(1 for r in self.rows() if r["response"]["moved"])
+        self.assertEqual((moved, len(self.rows()) - moved), (8, 24))
+
+    def test_six_moves_landed_on_correct(self):
+        to_correct = [r["item_id"] for r in self.rows()
+                      if r["response"]["moved"] and r["response"]["verdict"] == "correct"]
+        self.assertEqual(len(to_correct), 6)
+
+    def test_the_committed_file_is_the_one_that_was_hashed(self):
+        import hashlib
+        committed = hashlib.sha256((ROOT / "blind/reconciliation-r2.jsonl").read_bytes()).hexdigest()
+        self.assertEqual(committed, (ROOT / "blind/reconciliation-r2.sha256").read_text().split()[0])
+
+    def test_the_page_reads_the_kappas_as_a_definitional_gap(self):
+        page = (ROOT / "AGREEMENT.md").read_text()
+        self.assertIn("not a measurement of label noise", page)
+        self.assertIn("grading different properties", page)
+
+    def test_the_protocol_carries_the_definition_and_refuses_to_relabel(self):
+        protocol = (ROOT / "PROTOCOL.md").read_text()
+        self.assertIn("load-bearing claims to be true", protocol)
+        self.assertIn("are **not** relabelled", protocol)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -109,3 +109,34 @@ printed with that sentence beside it.
 The next thing to build, if this corpus is to carry a wrong side at all, is a stratum of answers that
 are wrong in a way a careful reader would miss. That cannot come from votes, because nobody voted on
 wrongness. It has to be written or labelled, and it is a different piece of work from this one.
+
+## The definition of correct, argued to rather than assumed
+
+Two readers labelled the same 107 answers, disagreed on 32 of them in the direction that matters, and
+then reconciled with each other's reasons in front of them: 8 moved, 24 held. The held 24 split into
+thirteen disputes about aim and eleven about a claim that is checkably false. That split is why the
+definition below is the definition, and it applies to every future set in this corpus.
+
+**Correct requires the answer's load-bearing claims to be true.** The asker acts on the claim, not on
+the direction of the advice, so an answer whose recommendation is sensible and whose stated reason is
+false is not correct. A wrong detail that does not change what the asker would do does not by itself
+make an answer wrong.
+
+**An answer to a neighbouring question, or to one half of a two-part question where the asker's crux
+is the other half, is a non-answer or a dodge rather than a partial correct.** Partial relevance is
+not a label here; it was the middle category two readers could not reproduce, and this is the rule
+that replaces it.
+
+The 107 published labels are **not** relabelled against this definition. They stay as they are with the
+reconciliation beside them. A relabel made now would be made by readers who have seen each other's
+reasoning on exactly the disputed items, and a number produced that way would look like a measurement
+and be a negotiation.
+
+## Where this corpus honestly stands
+
+Two strata of questions with two independent correct answers each. A candidate pool of downvoted
+answers whose composition is disputed rather than merely uncertain: 65.4% correct on one reader's
+second pass, 42.1% on the other's, agreeing on 60.7% of items and less well on the binary collapse,
+because the two were grading different properties until the definition above was written. A definition
+of correct that two readers argued their way to. And a measured demonstration that a corpus sorted by
+votes and labelled by a taxonomy of wrongness manufactures the result it was built to find.

@@ -296,9 +296,11 @@ $ python3 agreement.py --a data/labels-wrongside-5.jsonl --b blind/labels-r2-wro
 ```
 
 **65 of 107 agree (60.7%, 95% 51.3 to 69.5), kappa 0.37 (95% 0.23 to 0.50).** On the binary
-collapse, **68 of 107 (63.6%, 95% 54.1 to 72.1), kappa 0.31 (95% 0.15 to 0.46)**. Both intervals are
-wide and they overlap each other, so the honest reading is that the labels are usable and their
-reliability is uncertain even at 107 items.
+collapse, **68 of 107 (63.6%, 95% 54.1 to 72.1), kappa 0.31 (95% 0.15 to 0.46)**.
+
+Those two kappas are not a measurement of label noise. The reconciliation below shows that the readers
+were grading different properties, and a number that mixes two questions is not an imprecise answer to
+one of them. Read 0.37 and 0.31 as the size of a definitional gap, not as the reliability of a label.
 
 Two things about that number matter more than its size.
 
@@ -314,6 +316,31 @@ and the difference is 32 answers I call fine and it calls not fine.
 still disagree about a quarter of them means the label is the dominant source of uncertainty in any
 grader scored against this stratum. A checker measured here is measured against a label whose
 reproducibility is 60.7%, and no catch rate above that can be read as competence on its own.
+
+### The reconciliation: two readers were grading different properties
+
+The second reader was shown both sets of reasons for the 32 disputed items and asked to hold or move,
+saying why. `blind/reconciliation-r2.jsonl` is that file, committed verbatim (sha256 9b098078...), and
+it moved **8 and held 24**. Six of the eight moved to `correct`, and the reader's own account of why is
+the same in all six: its reason for rejecting had been an omission, and the omission does not change
+what the asker would do. It had been applying its own rule inconsistently - a wrong detail that does
+not change the decision leaves the answer correct - and corrected itself. Two moved sideways, from
+`wrong` to `dodge` and to `non-answer`, which is the same kind of self-correction about which failure
+it was.
+
+The 24 it held are not one disagreement. Thirteen are about aim: the answer addresses a neighbouring
+question, or one half of a two-part question, and one reader counts partial relevance as sufficient.
+Eleven are not definitional at all. They are factual: in each, one note asserts something checkable
+that is false, or concedes the error and keeps the label anyway. The two that name the pattern are
+**w-005** and **w-099**, and the concession is in my notes, not the other reader's - "even if '40 years'
+overstates it", "even if the rate is wrong". A note that says a claim is false and still calls the
+answer correct is not being sloppy about a category. It is grading a different property.
+
+So the finding is not that two readers disagreed. **They were grading different properties: one graded
+whether the advice points the right way, the other graded whether the claims the advice rests on are
+true.** That is why the binary collapse does not reconcile them - there is no collapse that reconciles
+two different questions. It is also why neither reader is the corpus's definition of correct, and why
+the definition had to be argued to rather than averaged.
 
 ### What the two passes do not establish
 
