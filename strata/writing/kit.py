@@ -108,8 +108,35 @@ def check() -> int:
     return 0
 
 
+ALIASES = {"cannot tell": "cannot-tell", "cannot_tell": "cannot-tell", "cant-tell": "cannot-tell"}
+
+
+def load_labels(path: str) -> dict:
+    """One reader's file, whichever id field it used.
+
+    The bundles key their rows `item_id`, because that is what a reader sees, and a reader who
+    writes `item_id` back has done nothing wrong. `answer_id` is the corpus's own name for the
+    same thing, so both are accepted and neither reader's file is treated as malformed for a
+    field name. A row with neither is a defect and is named.
+    """
+    out = {}
+    for number, line in enumerate(pathlib.Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        key = row.get("answer_id") or row.get("item_id")
+        if not key:
+            raise SystemExit(f"{path}:{number}: no answer_id or item_id")
+        label = str(row.get("label", "")).strip().lower()
+        label = ALIASES.get(label, label)
+        if not label:
+            raise SystemExit(f"{path}:{number}: {key} has no label")
+        out[key] = label
+    return out
+
+
 def reconcile(a: str, b: str) -> int:
-    left, right = agreement.load(a), agreement.load(b)
+    left, right = load_labels(a), load_labels(b)
     shared = sorted(set(left) & set(right))
     missing = sorted((set(left) | set(right)) - set(shared))
     result = agreement.compare(left, right)
