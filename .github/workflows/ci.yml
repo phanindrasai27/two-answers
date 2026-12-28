@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Tests and the free checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # No dependencies: every script here is the standard library, and a corpus that needs a
+      # package to be checked is a corpus fewer people check.
+      - name: Tests
+        run: python -m unittest discover -s tests -q
+      # The stratum's first check, one command, exit 3 naming the item that fails.
+      - name: Writing stratum
+        run: python3 strata/writing/check.py
+      # The labelling bundles: no key field in either, two orders, the items are the stratum.
+      - name: Labelling bundles
+        run: python3 strata/writing/kit.py check
+      # The grader's machinery, without a key and without a call: it builds the prompts, prints
+      # the pass line, and scores the labels against themselves. The live run needs GROQ_API_KEY
+      # and is not attempted here, because a CI job that silently skips it would read as a pass.
+      - name: Grader dry run
+        run: python3 strata/writing/grader.py --dry-run
