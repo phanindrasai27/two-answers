@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Agreement between two sets of labels, and the corpus's own limit on any score.
+
+Two readers label the same items without seeing each other's file. This prints how often they
+agree, raw and by chance (Cohen's kappa), with the counts every rate is out of. It also prints a
+reader against the community's own signal, which is a different and weaker comparison: the votes
+selected the items, so agreement with them is not evidence that a label is right.
+
+    python3 agreement.py --a blind/labels-r1.jsonl --b blind/labels-r2.jsonl
+    python3 agreement.py --a blind/labels-r1.jsonl --b corpus/labels-community.jsonl --against-community
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+LABELS = ("correct", "partial", "wrong")
+
+
+def load(path) -> dict:
+    return {row["item_id"] if "item_id" in row else row["answer_id"]: row["label"]
+            for row in (json.loads(line) for line in Path(path).read_text().splitlines())}
+
+
+def wilson(k: int, n: int, z: float = 1.96):
+    """The interval a count can support, so a rate is never printed without one."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / denom
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def compare(a: dict, b: dict) -> dict:
+    shared = sorted(set(a) & set(b))
+    if not shared:
+        raise SystemExit("the two files share no item ids, so there is nothing to compare")
+    agree = sum(1 for i in shared if a[i] == b[i])
+    # Cohen's kappa over the three labels, on the shared items.
+    ca, cb = Counter(a[i] for i in shared), Counter(b[i] for i in shared)
+    n = len(shared)
+    expected = sum(ca[k] * cb[k] for k in LABELS) / (n * n)
+    observed = agree / n
+    kappa = (observed - expected) / (1 - expected) if expected < 1 else 0.0
+    confusion = {x: {y: 0 for y in LABELS} for x in LABELS}
+    for i in shared:
+        confusion[a[i]][b[i]] += 1
+    return {"items": n, "agree": agree, "observed": observed, "expected": expected,
+            "kappa": kappa, "interval": wilson(agree, n), "confusion": confusion}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--a", required=True)
+    parser.add_argument("--b", required=True)
+    parser.add_argument("--against-community", action="store_true",
+                        help="say plainly that B is the selector, not a second reader")
+    args = parser.parse_args(argv)
+    result = compare(load(args.a), load(args.b))
+    lo, hi = result["interval"]
+    kind = ("reader against the community's own signal (a selector, not a second reader)"
+            if args.against_community else "two readers")
+    print(f"agreement  {kind}")
+    print(f"  {result['agree']} of {result['items']} items agree "
+          f"({result['observed']*100:.1f}%, 95% {lo*100:.1f} to {hi*100:.1f}%)")
+    print(f"  expected by chance {result['expected']*100:.1f}%, kappa {result['kappa']:.2f}")
+    print("  confusion (rows A, columns B):")
+    for x in LABELS:
+        print(f"    {x:<8} " + "  ".join(f"{y}={result['confusion'][x][y]}" for y in LABELS))
+    if result["kappa"] < 0.4:
+        print("  kappa below 0.4: the labels disagree enough that a score built on them is "
+              "mostly the labeller, and the corpus should say so rather than publish a rate.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
