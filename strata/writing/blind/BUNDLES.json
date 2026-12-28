@@ -1,0 +1,28 @@
+{
+  "reader-1.jsonl": {
+    "sha256": "44df2c08fe1cef1b286a213bce61bfb1929b64ebc2b117b0d4d2480f90d40250",
+    "labels": "strata/writing/blind/labels-r1.jsonl"
+  },
+  "reader-2.jsonl": {
+    "sha256": "c74b3855eee8bd5583b4bec2dca748e63d36f525ced2b13883e2170bc13a7986",
+    "labels": "strata/writing/blind/labels-r2.jsonl"
+  },
+  "reconciled": {
+    "agree": "6/8",
+    "kappa": 0.5294,
+    "kappa_interval": [
+      -0.231,
+      1.0
+    ],
+    "disagreements": {
+      "w-01": [
+        "partial",
+        "wrong"
+      ],
+      "w-05": [
+        "wrong",
+        "partial"
+      ]
+    }
+  }
+}
