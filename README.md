@@ -44,11 +44,13 @@ counted as passes.
 ## What the labels are, and what they are not
 
 `corpus/labels-community.jsonl` is the community's own signal: accepted, high score, downvoted.
-**It selected the items; it is not evidence that they are right.** On the 50-item blind sample, a
-reader judged 9 of 25 downvoted answers wrong: the downvote is a weak signal, and an answer with
-one downvote is as likely to be merely unpopular as incorrect. So the wrong side is a candidate
-pool, and any rate computed against it is a rate against a selector. Where a reader's labels exist,
-use them (`blind/labels-r1.jsonl`), and read `AGREEMENT.md` for what they can carry.
+**It selected the items; it is not evidence that they are right.** On the 50-item blind sample, the
+two readers judged 9 and 10 of the 25 downvoted answers wrong: the downvote is a weak signal, and
+an answer with one downvote is as likely to be merely unpopular as incorrect. So the wrong side is
+a candidate pool, and any rate computed against it is a rate against a selector. Where a reader's
+labels exist, use them (`blind/labels-r1.jsonl`, `blind/labels-r2.jsonl`), and read `AGREEMENT.md`
+for what they can carry: 32 of 50 items agree, kappa 0.36, and the two readers agreed on 1 of 18
+items where either called an answer partial.
 
 `--harsher` restricts the wrong side to answers the community downvoted twice or more (63 items),
 which is the cleanest wrong subset this corpus has.
@@ -64,8 +66,11 @@ no label, no score, no accepted mark.** The mapping from a blind item to its ans
 Two readers label it independently, and neither reads the other's file before writing their own.
 The first reader's labels are committed in `blind/labels-r1.jsonl`; the commitment to them is
 `blind/labels-r1.sha256`, published in the same commit as the sample, so the labels cannot have
-been changed after the second reader's file arrived. `agreement.py` computes raw agreement and
-Cohen's kappa from the pair, with the count each rate is out of.
+been changed after the second reader's file arrived. The second reader's labels are committed in
+`blind/labels-r2.jsonl` with `blind/labels-r2.sha256`. `agreement.py` computes raw agreement and
+Cohen's kappa from the pair, with the count each rate is out of, and agreement per label, because
+an overall number can hide perfect agreement on the easy items and none on the hard ones. The
+result, and what it means for every rate on this page, is in `AGREEMENT.md`.
 
 Blindness here is procedural, not enforced: the files are in one public repository, and a reader
 who opens the other file has given up the only thing the sample is for. The commit order and the
@@ -76,8 +81,16 @@ published hash are the evidence that it was kept.
 - **It is one site and one subject.** money.stackexchange.com, personal finance, English. A grader
   that does well here has not been measured on code, on tables, or on any other language.
 - **The community signal is a selector.** Measured on the sample: 24 of 25 accepted or high-scored
-  answers were judged correct, and 9 of 25 downvoted answers were judged wrong. The two sides are
-  not equally reliable, and the corpus says so where it prints a rate.
+  answers were judged correct, and 9 of 25 downvoted answers were judged wrong by the first reader
+  and 10 by the second. The two sides are not equally reliable, and the corpus says so where it
+  prints a rate.
+- **The labels are only as reproducible as two readers make them.** 32 of 50 items agree, kappa
+  0.36, and 1 of 18 items agree where either reader called an answer partial. A score against
+  these labels inherits that; `AGREEMENT.md` is where the number lives.
+- **The wrong side is wrong, not mostly off-topic.** Read one by one, 7 of the 107 downvoted
+  answers (6.5%, 95% 3.2 to 12.9) do not address the question asked; the other 100 engage it and
+  are wrong on the substance (`data/labels-wrongside.jsonl`). So a grader is not being flattered by
+  topic failures, and a grader that only catches topic drift would score near zero here.
 - **The answers are dated.** Accepted answers go stale: a 2014 answer about savings rates can be
   right about 2014 and wrong now. Nothing here checks an answer against today.
 - **A correct answer is not a good answer.** Two answers can both be correct and disagree about

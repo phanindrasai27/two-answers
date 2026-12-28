@@ -54,5 +54,17 @@ class Agreement(unittest.TestCase):
         self.assertIn("share no item ids", result.stderr)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class Pages(unittest.TestCase):
+    """The published agreement number is the one the files give, or the page is wrong."""
+
+    def test_agreement_md_headline_matches_the_two_committed_files(self):
+        import agreement
+        result = agreement.compare(agreement.load(ROOT / "blind/labels-r1.jsonl"),
+                                   agreement.load(ROOT / "blind/labels-r2.jsonl"))
+        lo, hi = result["interval"]
+        page = (ROOT / "AGREEMENT.md").read_text()
+        headline = (f"**{result['agree']} of {result['items']} items agree "
+                    f"({result['observed']*100:.1f}%, 95% {lo*100:.1f} to {hi*100:.1f}), "
+                    f"kappa {result['kappa']:.2f}.**")
+        self.assertIn(headline, page)
+

@@ -16,7 +16,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-LABELS = ("correct", "partial", "wrong")
+LABELS = ("correct", "partial", "wrong", "cannot-tell")
+# cannot-tell is a legitimate label: a reader who cannot judge an item must be able to say so,
+# and the count of them belongs next to any agreement number. A schema without it forces a guess.
 
 
 def load(path) -> dict:
@@ -40,17 +42,37 @@ def compare(a: dict, b: dict) -> dict:
     if not shared:
         raise SystemExit("the two files share no item ids, so there is nothing to compare")
     agree = sum(1 for i in shared if a[i] == b[i])
-    # Cohen's kappa over the three labels, on the shared items.
+    # Cohen's kappa over the labels actually used, on the shared items.
+    labels = [k for k in LABELS if any(a[i] == k or b[i] == k for i in shared)]
     ca, cb = Counter(a[i] for i in shared), Counter(b[i] for i in shared)
     n = len(shared)
-    expected = sum(ca[k] * cb[k] for k in LABELS) / (n * n)
+    expected = sum(ca[k] * cb[k] for k in labels) / (n * n)
     observed = agree / n
     kappa = (observed - expected) / (1 - expected) if expected < 1 else 0.0
-    confusion = {x: {y: 0 for y in LABELS} for x in LABELS}
+    confusion = {x: {y: 0 for y in labels} for x in labels}
     for i in shared:
         confusion[a[i]][b[i]] += 1
     return {"items": n, "agree": agree, "observed": observed, "expected": expected,
-            "kappa": kappa, "interval": wilson(agree, n), "confusion": confusion}
+            "kappa": kappa, "interval": wilson(agree, n), "confusion": confusion,
+            "labels": labels, "by_category": by_category(a, b, shared, labels)}
+
+
+def by_category(a: dict, b: dict, shared, labels) -> list:
+    """Agreement restricted to the items where either reader used each label.
+
+    An overall kappa can hide perfect agreement on the easy items and none on the hard ones, so
+    the number that matters for a grader is the one on the label doing the work. "Either reader"
+    rather than "both", because the items they split are exactly the interesting ones.
+    """
+    out = []
+    for label in labels:
+        subset = [i for i in shared if a[i] == label or b[i] == label]
+        agree = sum(1 for i in subset if a[i] == b[i])
+        out.append({"label": label, "items": len(subset), "agree": agree,
+                    "only_a": sum(1 for i in subset if a[i] == label and b[i] != label),
+                    "only_b": sum(1 for i in subset if b[i] == label and a[i] != label),
+                    "interval": wilson(agree, len(subset))})
+    return out
 
 
 def main(argv=None) -> int:
@@ -69,8 +91,17 @@ def main(argv=None) -> int:
           f"({result['observed']*100:.1f}%, 95% {lo*100:.1f} to {hi*100:.1f}%)")
     print(f"  expected by chance {result['expected']*100:.1f}%, kappa {result['kappa']:.2f}")
     print("  confusion (rows A, columns B):")
-    for x in LABELS:
-        print(f"    {x:<8} " + "  ".join(f"{y}={result['confusion'][x][y]}" for y in LABELS))
+    for x in result["labels"]:
+        print(f"    {x:<11} " + "  ".join(f"{y}={result['confusion'][x][y]}" for y in result["labels"]))
+    print("  agreement by category (items where either reader used the label):")
+    for row in result["by_category"]:
+        lo2, hi2 = row["interval"]
+        print(f"    {row['label']:<11} {row['agree']} of {row['items']} agree "
+              f"({row['observed'] if 'observed' in row else round(row['agree']/row['items']*100, 1)}"
+              f"{'%' if 'observed' not in row else ''}, 95% {lo2*100:.1f} to {hi2*100:.1f}%)"
+              f"  only A: {row['only_a']}  only B: {row['only_b']}")
+    if not any(v == "cannot-tell" for v in list(load(args.a).values()) + list(load(args.b).values())):
+        print("  cannot-tell: 0 used by either reader (the label is allowed; nobody needed it)")
     if result["kappa"] < 0.4:
         print("  kappa below 0.4: the labels disagree enough that a score built on them is "
               "mostly the labeller, and the corpus should say so rather than publish a rate.")

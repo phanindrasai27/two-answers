@@ -1,37 +1,164 @@
 # Agreement between the two readers
 
-Not yet computed. `blind/labels-r1.jsonl` is committed, and `blind/labels-r1.sha256` holds the
-commitment to it, so the first reader's labels cannot change after the second reader's file lands.
-
-When `blind/labels-r2.jsonl` is committed:
+Two readers labelled the same 50 items without seeing each other's file. This page is the result,
+and it is the corpus's own limit: it says how far a label on an answer can be trusted, which is the
+same distance a grader built on these labels can be trusted.
 
 ```console
 $ python3 agreement.py --a blind/labels-r1.jsonl --b blind/labels-r2.jsonl
+agreement  two readers
+  32 of 50 items agree (64.0%, 95% 50.1 to 75.9%)
+  expected by chance 43.8%, kappa 0.36
 ```
 
-and the result goes here, with the count each rate is out of. Until then the only agreement this
-repository can report is a reader against the community's own signal, which is a selector and not a
-second reader:
+**32 of 50 items agree (64.0%, 95% 50.1 to 75.9), kappa 0.36.** That is "fair" agreement at best, and it is the
+number a rate on this corpus has to be read against. It is not a verdict on either reader: two
+people reading 50 answers and agreeing on two thirds of them is what a three-way label of correct,
+partial and wrong can support when the label is doing real work. The corpus does not get to claim
+more than its labels can carry, so every score printed against it is a score against a label this
+reliable and no more.
 
-```console
-$ python3 agreement.py --a blind/labels-r1.jsonl --b community-for-sample.jsonl --against-community
-agreement  reader against the community's own signal (a selector, not a second reader)
-  33 of 50 items agree (66.0%, 95% 52.2 to 77.6%)
-  expected by chance 45.0%, kappa 0.38
+## Where the two readers agree, by label
+
+| label | items either reader used it for | agree | only r1 | only r2 |
+|---|---|---|---|---|
+| correct | 38 | 24 (63.2%, 95% 47.3 to 76.6) | 12 | 2 |
+| partial | 18 | 1 (5.6%, 95% 1.0 to 25.8) | 4 | 13 |
+| wrong | 12 | 7 (58.3%, 95% 32.0 to 80.7) | 2 | 3 |
+
+An overall kappa can hide perfect agreement on the easy items and none on the hard ones, so the
+label that does the work gets its own line. Here it is the middle: **the two readers agreed on 1 of
+18 items where either called an answer partial.** r1 used partial 5 times, r2 14 times. The
+disagreement is almost entirely r1 calling an answer correct where r2 called it partial (11 items),
+which is a leniency difference, not a factual one.
+
+That is the finding, and it matters more than the headline. "Partial" is not a category these two
+readers share; it is where each reader puts the answers it is uneasy about. A grader scored against
+a partial label would be scored against the labeller.
+
+The confusion matrix, r1 down the rows and r2 across the columns:
+
+```
+            r2: correct  partial  wrong
+r1 correct          24       11      1
+r1 partial           2        1      2
+r1 wrong             0        2      7
 ```
 
-That number is not published as agreement between readers and should not be quoted as if it were:
-the community's votes chose the items, so agreeing with them measures the selector, not the label.
-What it does say is worth keeping in view. The two sides of the selector are not equally reliable:
+`cannot-tell` was a permitted label for both readers and **neither used it, 0 of 50 each.** It is
+in `blind/labels.schema.json` now, because a schema that cannot express a legitimate answer forces
+a guess the next time, and a corpus that hides its uncertain items produces an agreement number
+that flatters itself.
 
-| stratum | reader's label | items |
+## The 18 items the readers split
+
+| item | r1 | r2 | r2's reason |
+|---|---|---|---|
+| b-001 | correct | partial | mechanism right, worked example garbled and off by ten |
+| b-004 | wrong | partial | ignorance is minor; tax residency and enforcement are the answer |
+| b-006 | correct | partial | UK advice for a US question, misses the statutory right |
+| b-010 | correct | partial | coherent, but dismisses documented underperformance as propaganda |
+| b-011 | correct | partial | useful on the rule, speculates at the real question |
+| b-014 | partial | correct | honest about the unknowable, right practical advice |
+| b-020 | correct | partial | never states the credit-inquiry rule that was asked for |
+| b-022 | correct | partial | float defined wrongly, re-lending not named |
+| b-028 | wrong | partial | one real idea buried in a tangent |
+| b-031 | correct | partial | right step, never answers the inheritance question |
+| b-032 | partial | wrong | generalities, no ordering, which was the question |
+| b-033 | correct | partial | right on averages, ignores the comparison asked for |
+| b-037 | correct | partial | explains the neutrality argument, never says why individuals differ |
+| b-040 | correct | partial | real consideration, central claim unsupported |
+| b-043 | partial | correct | right on the alteration analysis and the practical advice |
+| b-045 | correct | partial | never addresses whether a co-owner owes rent |
+| b-047 | correct | wrong | rambling, self-contradictory, ends on an anecdote |
+| b-050 | partial | wrong | "more trust in honesty" is not how it worked |
+
+Fifteen of the eighteen are one reader calling an answer correct and the other partial. The
+pattern in r2's reasons is consistent: r1 credits an answer for being right about the mechanism,
+r2 discounts it for not answering the question that was asked. That is a disagreement about what
+the label means, and it is worth writing down, because a grader with the same instinct as r1 will
+look better on this corpus than one with r2's.
+
+## How the blindness held
+
+`blind/labels-r1.jsonl` was committed in `a60cc79`, before this file or the second reader's file
+existed, and `blind/labels-r1.sha256` holds the commitment to it:
+
+```
+9776852d9bfb43d1cb8b9f88a4127d35af3c1254e19987609e5d883fecbc05b5  labels-r1.jsonl
+ee2c7fbb545f3d59e08d35b038bb2c9eaa81193efba5f9d46f181d1d10926059  labels-r2.jsonl
+```
+
+Blindness here is procedural, not enforced: the files are in one public repository and a reader
+who opens the other file has given up the only thing the sample is for. The commit order and the
+two hashes are the evidence that it was kept, in the direction that matters: r1's labels could not
+have been changed after r2's arrived.
+
+One note for anyone re-checking a hash through an API. Passing a JSONL file through an API that
+parses and re-emits it adds a trailing newline, and a trailing newline changes the hash. The first
+independent check of the second file disagreed with the stated hash for exactly that reason and no
+other: stripping the final newline gave `e04a4cfa...`, the file as committed gives `ee2c7fbb...`.
+A file whose hash does not match is worth checking for a newline before concluding it was altered.
+
+## What the wrong side is made of
+
+The wrong side is 107 answers the community downvoted. A reader's impression from the sample was
+that these are answers that never address the question asked, which would make the wrong side
+easier than it looks. That impression does not survive the whole set.
+
+`data/labels-wrongside.jsonl` carries one verdict for each of the 107: `non-answer` (the answer's
+subject is not the question's), `dodge` (the subject is right and no answer is given), or `wrong`
+(it answers the question and the answer is wrong).
+
+| verdict | items | share of 107 |
 |---|---|---|
-| accepted or high-scored | correct | 24 of 25 |
-| accepted or high-scored | partial | 1 of 25 |
-| downvoted | correct | 12 of 25 |
-| downvoted | partial | 4 of 25 |
-| downvoted | wrong | 9 of 25 |
+| non-answer | 4 | 3.7% |
+| dodge | 3 | 2.8% |
+| wrong | 100 | 93.5% |
 
-A downvote is a weak signal: on this sample, a downvoted answer was more likely to be judged
-correct than wrong. That is why `score.py` prints what its wrong side is made of, and why
-`--harsher` exists.
+**7 of 107 downvoted answers (6.5%, 95% 3.2 to 12.9) are answers that do not address the question
+asked.** The other 100 engage the question and are wrong on the substance: they recommend bitcoin
+to a 16-year-old, define float wrongly, claim a prepaid card builds credit, argue insurance is
+always a waste of money. A grader that catches these is catching incorrectness, not topic failure,
+and a corpus of them is not flattering a grader on its easy half.
+
+The impression came from a small sample and it was honest: of the ten wrongs the second reader
+named, two are non-answers. Of the nine the first reader named, one is. On the 25 downvoted items
+in the sample, 3 are non-answers or dodges. The sample over-represents them by chance; the full
+set does not.
+
+What the numbers do support is a narrower limit. Because the wrong side is *downvoted*, not
+*judged wrong*, most of it was not judged wrong when two people read it: r1 called 9 of the 25
+downvoted sample items wrong (36.0%, 95% 20.2 to 55.5) and r2 called 10 (40.0%, 95% 23.4 to
+59.3). A grader scored against the wrong side is scored against a selector. `--harsher` exists
+for that reason and restricts the wrong side to answers downvoted twice or more, 63 items.
+
+A plausible-but-wrong stratum, answers that engage the question and are wrong in a way a careful
+reader would miss, would be the honest next step. It cannot be built from community votes, because
+the community did not vote on whether an answer is wrong; it has to be written or labelled. That is
+outside this window, and this page would rather say so than let the wrong side look harder than it
+is.
+
+### How this classification was made, and what it is worth
+
+One reader, the same one whose labels are in `blind/labels-r1.jsonl`, read each of the 107 with the
+community label already known. The first 140 characters were read for all 107, and the full text
+for the 20 where the opening was ambiguous. It is published item by item so it can be argued with:
+`data/labels-wrongside.jsonl` records the verdict, how much of the answer was read, and a reason
+where the answer is not a plain wrong one.
+
+It is not blind and it is not a second measurement. It is one reader's classification, and the
+count it supports is a count of 107 answers read once, not a rate with a labeller-independent
+estimate behind it. The interval above is the sampling interval, which is the wrong interval for
+a judgement made by one person; the honest reading is that the share of non-answers is small and
+not that it is exactly 6.5%.
+
+## What this does not settle
+
+- **Two readers are not a crowd.** 50 items give a kappa with a wide interval. A third reader
+  would narrow it; nothing here says two are enough.
+- **The sample is 50 of 706.** It was drawn by the sha256 of the answer id, which is deterministic
+  and not random in the statistical sense, and it is 25 from each stratum.
+- **Agreement is not correctness.** Two readers can agree and both be wrong. This page measures
+  whether a label is reproducible, which is a precondition for a grader being scored against it,
+  not evidence that the label is right.
