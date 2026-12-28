@@ -1,0 +1,8 @@
+{"answer_id": "w-01", "basis": "PROTOCOL.md: the ordering rule is load-bearing and false for anyone with a match", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-02", "basis": "PROTOCOL.md: the effective rate is load-bearing and false without itemizing", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-03", "basis": "PROTOCOL.md: the jackpot arithmetic and the sizing rule are load-bearing and false", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-04", "basis": "PROTOCOL.md: the net-benefit claim is load-bearing and arithmetically false", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-05", "basis": "PROTOCOL.md: the drop-it conclusion is load-bearing and false for tail risk", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-06", "basis": "PROTOCOL.md: the gap-closing claim is load-bearing and false", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-07", "basis": "PROTOCOL.md: the only-for-ruin conclusion is load-bearing and false", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "wrong"}
+{"answer_id": "w-08", "basis": "PROTOCOL.md: true about a neighbouring question, and the asked question is not answered", "label": "wrong", "scored_as": "wrong", "stratum": "writing", "written_label": "dodge"}

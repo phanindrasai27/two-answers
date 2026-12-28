@@ -69,6 +69,19 @@ it cannot produce a rate, only a list of what a checker did with eight specific 
 that would make it a measurement is more items per kind, written by someone who has not read this
 file, and that is named here rather than implied by a table.
 
+It is scored by `score.py` as it stands, with no new shape for a scorer to learn:
+
+```console
+$ python3 score.py --verdicts my-checker.jsonl \
+      --answers strata/writing/corpus.jsonl --labels strata/writing/labels.jsonl
+```
+
+The first baseline is measured and it is the floor: **a checker that accepts everything catches 0
+of 8** (0.0%, 95% 0.0 to 32.4%), which is what a length-and-style check scores here. A `dodge` is
+written as `wrong` in `labels.jsonl`, because the scorer has two sides and a dodge is not on the
+correct side; the stratum keeps the finer label in `answers.jsonl` and the scoring file says what
+it is scored as.
+
 `check.py` is the first check and it is free: one command, and it fails loudly if an item is missing
 the field that makes it checkable, if a label disagrees with the definition, or if an answer
 announces its own uncertainty - an answer that says it is unsure is not the answer this stratum is

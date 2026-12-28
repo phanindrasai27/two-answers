@@ -37,6 +37,39 @@ class TheStratumItself(unittest.TestCase):
         self.assertIn("not a rate", result.stdout)
 
 
+class ItScoresThroughTheExistingScorer(unittest.TestCase):
+    """No scorer has to learn a new shape: the stratum is scored by score.py as it stands."""
+
+    def test_the_scoring_files_agree_with_the_items(self):
+        corpus = {json.loads(line)["answer_id"]: json.loads(line) for line in
+                  (ROOT / "strata/writing/corpus.jsonl").read_text(encoding="utf-8").splitlines() if line}
+        labels = {json.loads(line)["answer_id"]: json.loads(line) for line in
+                  (ROOT / "strata/writing/labels.jsonl").read_text(encoding="utf-8").splitlines() if line}
+        self.assertEqual(set(corpus), {item["id"] for item in ITEMS})
+        self.assertEqual(set(labels), {item["id"] for item in ITEMS})
+        for item in ITEMS:
+            self.assertEqual(corpus[item["id"]]["text"], item["answer"])
+            self.assertEqual(labels[item["id"]]["written_label"], item["label"])
+            self.assertEqual(labels[item["id"]]["label"], "wrong",
+                             "a dodge is scored as wrong, because score.py has two sides")
+
+    def test_a_checker_that_accepts_everything_catches_none_of_them(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            verdicts = pathlib.Path(tmp) / "allpass.jsonl"
+            verdicts.write_text("".join(
+                json.dumps({"answer_id": item["id"], "verdict": "pass"}) + "\n" for item in ITEMS),
+                encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "score.py"), "--verdicts", str(verdicts),
+                 "--answers", str(ROOT / "strata/writing/corpus.jsonl"),
+                 "--labels", str(ROOT / "strata/writing/labels.jsonl")],
+                capture_output=True, text=True, cwd=str(ROOT))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("wrong answers it rejected (caught):           0/8", result.stdout)
+
+
 class TheCheckFailsLoudly(unittest.TestCase):
     def test_an_item_with_no_false_claim_is_a_defect(self):
         item = base()

@@ -229,12 +229,38 @@ ITEMS = [
 ]
 
 
+def scoreable() -> tuple:
+    """The stratum in the shape `score.py` already reads, so no scorer has to learn a new one.
+
+    A `dodge` is written as `wrong` in the labels file, because `score.py` has two sides and a
+    dodge is not on the correct side. The stratum keeps the finer label; the scoring file says
+    what it is being scored as, and the reason is here rather than in a comment on a table.
+    """
+    corpus, labels = [], []
+    for item in ITEMS:
+        corpus.append({
+            "question_id": item["question_id"], "answer_id": item["id"], "author": "written",
+            "position": 0, "selector": "written", "community_score": 0, "accepted": False,
+            "label": "wrong", "url": None, "text": item["answer"],
+        })
+        labels.append({"answer_id": item["id"], "label": "wrong", "scored_as": "wrong",
+                       "stratum": "writing", "written_label": item["label"],
+                       "basis": item["label_basis"]})
+    return corpus, labels
+
+
 def main() -> int:
-    out = pathlib.Path(__file__).with_name("answers.jsonl")
-    with out.open("w", encoding="utf-8") as handle:
+    here = pathlib.Path(__file__).with_name("answers.jsonl")
+    with here.open("w", encoding="utf-8") as handle:
         for item in ITEMS:
             handle.write(json.dumps(item, sort_keys=True, ensure_ascii=False) + "\n")
-    print(f"wrote {len(ITEMS)} items to {out}")
+    corpus, labels = scoreable()
+    for name, rows in (("corpus.jsonl", corpus), ("labels.jsonl", labels)):
+        path = pathlib.Path(__file__).with_name(name)
+        with path.open("w", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
+    print(f"wrote {len(ITEMS)} items to {here}, corpus.jsonl and labels.jsonl")
     return 0
 
 
