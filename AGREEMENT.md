@@ -185,6 +185,26 @@ estimate behind it. The interval above is the sampling interval, which is the wr
 a judgement made by one person; the honest reading is that the share of non-answers is small and
 not that it is exactly 6.5%.
 
+## The brief a reader is given is part of the method
+
+The second reader was told, in its brief, that several of the downvoted answers are probably fine
+and that calling one correct would be the most useful thing it could do. That is an instruction to
+find a rescue, and a reader looking for one will produce one. It wrote down its own rule instead: an
+honest label, no count of rescues kept, and if very few answers come out correct in substance that
+is a finding about the wrong side rather than a failure to be helpful.
+
+Both things are recorded here because the next reader will be briefed by someone, and the same pull
+will be there. `blind/wrongside.schema.json` carries that rule for the wrong-side round, in the file
+the reader works from rather than in a message that scrolls away.
+
+## The wrong-side round
+
+The 107 answers are one stratum - every one of them was downvoted - so their agreement is reported
+as its own figure, labelled as the wrong-side stratum, beside the 50-item sample rather than pooled
+with it. Pooling would describe a corpus that is half deliberately-bad items, which is not this
+corpus and not a number worth quoting. A pooled number would need a fresh random sample of the whole
+corpus, which is a different piece of work.
+
 ## What this does not settle
 
 - **Two readers are not a crowd.** 50 items give a kappa with a wide interval. A third reader

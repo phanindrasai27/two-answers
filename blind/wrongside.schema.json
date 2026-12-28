@@ -1,0 +1,23 @@
+{
+  "$comment": "The format for labelling the 107 answers the community downvoted, blind. One object per line, one line per item, all 107 present. Nothing in the blind file says how the community voted, and nothing says how the first reader classified them.",
+  "file": "labels-rN-wrongside.jsonl",
+  "rows": 107,
+  "fields": {
+    "item_id": "w-001 to w-107, as in blind/wrongside-blind.jsonl",
+    "verdict": "non-answer | dodge | wrong | cannot-tell",
+    "by": "your own reader id",
+    "note": "optional, one sentence on why"
+  },
+  "labels": {
+    "non-answer": "the answer's subject is not the question's: it answers something else",
+    "dodge": "the subject is right and no answer is given",
+    "wrong": "it answers the question and the answer is wrong on the substance",
+    "cannot-tell": "it cannot be judged from what is here; a guess is worse than a gap"
+  },
+  "rules": [
+    "Judge the answer against the question it was asked, not against the other answers to it.",
+    "You are not looking for rescues. Do not keep a count of how many you found; if very few answers come out correct in substance, that is a finding about the wrong side, not a failure to be helpful.",
+    "Do not open data/labels-wrongside.jsonl, corpus/labels-community.jsonl or blind/manifest.json before your own file is written.",
+    "Do not read another reader's file before your own is written."
+  ]
+}

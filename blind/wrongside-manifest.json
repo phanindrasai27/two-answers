@@ -1,0 +1,430 @@
+{
+ "w-001": {
+  "answer_id": "a-100069",
+  "question_id": "q-100038"
+ },
+ "w-002": {
+  "answer_id": "a-102013",
+  "question_id": "q-101935"
+ },
+ "w-003": {
+  "answer_id": "a-102937",
+  "question_id": "q-102913"
+ },
+ "w-004": {
+  "answer_id": "a-102999",
+  "question_id": "q-102923"
+ },
+ "w-005": {
+  "answer_id": "a-10318",
+  "question_id": "q-10308"
+ },
+ "w-006": {
+  "answer_id": "a-104091",
+  "question_id": "q-104062"
+ },
+ "w-007": {
+  "answer_id": "a-104385",
+  "question_id": "q-85706"
+ },
+ "w-008": {
+  "answer_id": "a-105147",
+  "question_id": "q-104950"
+ },
+ "w-009": {
+  "answer_id": "a-105490",
+  "question_id": "q-105373"
+ },
+ "w-010": {
+  "answer_id": "a-106042",
+  "question_id": "q-106008"
+ },
+ "w-011": {
+  "answer_id": "a-106546",
+  "question_id": "q-106483"
+ },
+ "w-012": {
+  "answer_id": "a-107418",
+  "question_id": "q-107391"
+ },
+ "w-013": {
+  "answer_id": "a-107573",
+  "question_id": "q-83278"
+ },
+ "w-014": {
+  "answer_id": "a-107940",
+  "question_id": "q-97346"
+ },
+ "w-015": {
+  "answer_id": "a-107946",
+  "question_id": "q-8950"
+ },
+ "w-016": {
+  "answer_id": "a-10834",
+  "question_id": "q-2688"
+ },
+ "w-017": {
+  "answer_id": "a-109036",
+  "question_id": "q-109011"
+ },
+ "w-018": {
+  "answer_id": "a-109350",
+  "question_id": "q-109319"
+ },
+ "w-019": {
+  "answer_id": "a-109800",
+  "question_id": "q-108682"
+ },
+ "w-020": {
+  "answer_id": "a-110029",
+  "question_id": "q-109909"
+ },
+ "w-021": {
+  "answer_id": "a-110675",
+  "question_id": "q-110663"
+ },
+ "w-022": {
+  "answer_id": "a-111133",
+  "question_id": "q-111119"
+ },
+ "w-023": {
+  "answer_id": "a-111345",
+  "question_id": "q-111312"
+ },
+ "w-024": {
+  "answer_id": "a-111413",
+  "question_id": "q-111412"
+ },
+ "w-025": {
+  "answer_id": "a-112256",
+  "question_id": "q-112250"
+ },
+ "w-026": {
+  "answer_id": "a-112385",
+  "question_id": "q-112353"
+ },
+ "w-027": {
+  "answer_id": "a-113117",
+  "question_id": "q-113100"
+ },
+ "w-028": {
+  "answer_id": "a-113327",
+  "question_id": "q-113283"
+ },
+ "w-029": {
+  "answer_id": "a-115275",
+  "question_id": "q-115221"
+ },
+ "w-030": {
+  "answer_id": "a-118050",
+  "question_id": "q-117963"
+ },
+ "w-031": {
+  "answer_id": "a-119508",
+  "question_id": "q-119445"
+ },
+ "w-032": {
+  "answer_id": "a-120363",
+  "question_id": "q-120257"
+ },
+ "w-033": {
+  "answer_id": "a-120979",
+  "question_id": "q-120858"
+ },
+ "w-034": {
+  "answer_id": "a-120980",
+  "question_id": "q-120904"
+ },
+ "w-035": {
+  "answer_id": "a-123494",
+  "question_id": "q-123473"
+ },
+ "w-036": {
+  "answer_id": "a-123939",
+  "question_id": "q-123855"
+ },
+ "w-037": {
+  "answer_id": "a-128332",
+  "question_id": "q-128315"
+ },
+ "w-038": {
+  "answer_id": "a-129505",
+  "question_id": "q-129495"
+ },
+ "w-039": {
+  "answer_id": "a-130230",
+  "question_id": "q-130223"
+ },
+ "w-040": {
+  "answer_id": "a-131923",
+  "question_id": "q-131914"
+ },
+ "w-041": {
+  "answer_id": "a-144227",
+  "question_id": "q-144225"
+ },
+ "w-042": {
+  "answer_id": "a-145266",
+  "question_id": "q-145221"
+ },
+ "w-043": {
+  "answer_id": "a-150546",
+  "question_id": "q-150518"
+ },
+ "w-044": {
+  "answer_id": "a-16841",
+  "question_id": "q-359"
+ },
+ "w-045": {
+  "answer_id": "a-1798",
+  "question_id": "q-1795"
+ },
+ "w-046": {
+  "answer_id": "a-2076",
+  "question_id": "q-2075"
+ },
+ "w-047": {
+  "answer_id": "a-2099",
+  "question_id": "q-1793"
+ },
+ "w-048": {
+  "answer_id": "a-28858",
+  "question_id": "q-1767"
+ },
+ "w-049": {
+  "answer_id": "a-33653",
+  "question_id": "q-33634"
+ },
+ "w-050": {
+  "answer_id": "a-35985",
+  "question_id": "q-35864"
+ },
+ "w-051": {
+  "answer_id": "a-39841",
+  "question_id": "q-27401"
+ },
+ "w-052": {
+  "answer_id": "a-43283",
+  "question_id": "q-43231"
+ },
+ "w-053": {
+  "answer_id": "a-44318",
+  "question_id": "q-43967"
+ },
+ "w-054": {
+  "answer_id": "a-44568",
+  "question_id": "q-44508"
+ },
+ "w-055": {
+  "answer_id": "a-48123",
+  "question_id": "q-48073"
+ },
+ "w-056": {
+  "answer_id": "a-48528",
+  "question_id": "q-48490"
+ },
+ "w-057": {
+  "answer_id": "a-49674",
+  "question_id": "q-49626"
+ },
+ "w-058": {
+  "answer_id": "a-49879",
+  "question_id": "q-1258"
+ },
+ "w-059": {
+  "answer_id": "a-49894",
+  "question_id": "q-4350"
+ },
+ "w-060": {
+  "answer_id": "a-50291",
+  "question_id": "q-50193"
+ },
+ "w-061": {
+  "answer_id": "a-51973",
+  "question_id": "q-29768"
+ },
+ "w-062": {
+  "answer_id": "a-52048",
+  "question_id": "q-52037"
+ },
+ "w-063": {
+  "answer_id": "a-52062",
+  "question_id": "q-51976"
+ },
+ "w-064": {
+  "answer_id": "a-54239",
+  "question_id": "q-54132"
+ },
+ "w-065": {
+  "answer_id": "a-54808",
+  "question_id": "q-54561"
+ },
+ "w-066": {
+  "answer_id": "a-54981",
+  "question_id": "q-54772"
+ },
+ "w-067": {
+  "answer_id": "a-56486",
+  "question_id": "q-56459"
+ },
+ "w-068": {
+  "answer_id": "a-57978",
+  "question_id": "q-57931"
+ },
+ "w-069": {
+  "answer_id": "a-58908",
+  "question_id": "q-58820"
+ },
+ "w-070": {
+  "answer_id": "a-59259",
+  "question_id": "q-59176"
+ },
+ "w-071": {
+  "answer_id": "a-62326",
+  "question_id": "q-62214"
+ },
+ "w-072": {
+  "answer_id": "a-62828",
+  "question_id": "q-62782"
+ },
+ "w-073": {
+  "answer_id": "a-63129",
+  "question_id": "q-7800"
+ },
+ "w-074": {
+  "answer_id": "a-64661",
+  "question_id": "q-64635"
+ },
+ "w-075": {
+  "answer_id": "a-66090",
+  "question_id": "q-66060"
+ },
+ "w-076": {
+  "answer_id": "a-66478",
+  "question_id": "q-3794"
+ },
+ "w-077": {
+  "answer_id": "a-70476",
+  "question_id": "q-70330"
+ },
+ "w-078": {
+  "answer_id": "a-72238",
+  "question_id": "q-72218"
+ },
+ "w-079": {
+  "answer_id": "a-72787",
+  "question_id": "q-72742"
+ },
+ "w-080": {
+  "answer_id": "a-73450",
+  "question_id": "q-72204"
+ },
+ "w-081": {
+  "answer_id": "a-74471",
+  "question_id": "q-73629"
+ },
+ "w-082": {
+  "answer_id": "a-75484",
+  "question_id": "q-75482"
+ },
+ "w-083": {
+  "answer_id": "a-75660",
+  "question_id": "q-75514"
+ },
+ "w-084": {
+  "answer_id": "a-76964",
+  "question_id": "q-921"
+ },
+ "w-085": {
+  "answer_id": "a-77327",
+  "question_id": "q-43810"
+ },
+ "w-086": {
+  "answer_id": "a-77608",
+  "question_id": "q-77565"
+ },
+ "w-087": {
+  "answer_id": "a-79744",
+  "question_id": "q-79717"
+ },
+ "w-088": {
+  "answer_id": "a-81266",
+  "question_id": "q-81126"
+ },
+ "w-089": {
+  "answer_id": "a-83797",
+  "question_id": "q-83759"
+ },
+ "w-090": {
+  "answer_id": "a-84459",
+  "question_id": "q-84411"
+ },
+ "w-091": {
+  "answer_id": "a-85614",
+  "question_id": "q-85597"
+ },
+ "w-092": {
+  "answer_id": "a-86027",
+  "question_id": "q-86009"
+ },
+ "w-093": {
+  "answer_id": "a-87071",
+  "question_id": "q-87058"
+ },
+ "w-094": {
+  "answer_id": "a-87695",
+  "question_id": "q-87681"
+ },
+ "w-095": {
+  "answer_id": "a-89246",
+  "question_id": "q-89245"
+ },
+ "w-096": {
+  "answer_id": "a-90575",
+  "question_id": "q-47856"
+ },
+ "w-097": {
+  "answer_id": "a-90710",
+  "question_id": "q-90615"
+ },
+ "w-098": {
+  "answer_id": "a-91170",
+  "question_id": "q-91151"
+ },
+ "w-099": {
+  "answer_id": "a-94012",
+  "question_id": "q-93986"
+ },
+ "w-100": {
+  "answer_id": "a-94515",
+  "question_id": "q-94501"
+ },
+ "w-101": {
+  "answer_id": "a-94793",
+  "question_id": "q-94785"
+ },
+ "w-102": {
+  "answer_id": "a-94960",
+  "question_id": "q-94671"
+ },
+ "w-103": {
+  "answer_id": "a-95927",
+  "question_id": "q-95847"
+ },
+ "w-104": {
+  "answer_id": "a-96205",
+  "question_id": "q-96182"
+ },
+ "w-105": {
+  "answer_id": "a-96378",
+  "question_id": "q-96357"
+ },
+ "w-106": {
+  "answer_id": "a-98252",
+  "question_id": "q-98250"
+ },
+ "w-107": {
+  "answer_id": "a-98610",
+  "question_id": "q-98578"
+ }
+}
