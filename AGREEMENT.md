@@ -11,12 +11,44 @@ agreement  two readers
   expected by chance 43.8%, kappa 0.36
 ```
 
-**32 of 50 items agree (64.0%, 95% 50.1 to 75.9), kappa 0.36.** That is "fair" agreement at best, and it is the
+**32 of 50 items agree (64.0%, 95% 50.1 to 75.9), kappa 0.36 (95% 0.15 to 0.55).** That is "fair" agreement at best, and it is the
 number a rate on this corpus has to be read against. It is not a verdict on either reader: two
 people reading 50 answers and agreeing on two thirds of them is what a three-way label of correct,
 partial and wrong can support when the label is doing real work. The corpus does not get to claim
 more than its labels can carry, so every score printed against it is a score against a label this
 reliable and no more.
+
+## The ceiling this sets on every rate, and the binary collapse
+
+A catch rate is only meaningful against the reliability of what it is scored against, so the number
+belongs wherever a rate is printed. `score.py` prints it with every score, computed from the two
+committed files rather than restated. Two readers reproduce these labels at **32 of 50 (64.0%, 95%
+50.1 to 75.9), kappa 0.36 (95% 0.15 to 0.55)**. A checker that catches 70% of the wrong side is
+doing better than the humans do with each other, and 70% should be read as close to what these
+labels can support rather than as mediocre.
+
+The three-way label is not shared, so the same files are read a second time with the scheme
+collapsed to correct against not-correct, partial and wrong both counting as not-correct:
+
+```console
+$ python3 agreement.py --a blind/labels-r1.jsonl --b blind/labels-r2.jsonl --binary
+  collapsed to correct against not-correct (partial and wrong both not-correct):
+    36 of 50 agree (72.0%, 95% 58.3 to 82.5%), chance 50.9%, kappa 0.43 (95% 0.19 to 0.65)
+```
+
+**36 of 50 (72.0%, 95% 58.3 to 82.5), kappa 0.43 (95% 0.19 to 0.65).** Collapsing raises raw
+agreement from 64.0% to 72.0% and kappa from 0.36 to 0.43, and the two kappa intervals overlap
+almost entirely (0.15 to 0.55 against 0.19 to 0.65). So the collapse is better and it is not
+distinguishably better at 50 items. The honest statement is not "the corpus is reliable at the
+binary level"; it is **the labels are usable and their reliability is itself uncertain at n=50**.
+The three-way split stays as a diagnostic, because it is what showed the middle label is not
+shared, and it is not the measurement.
+
+Narrowing that interval needs more labelled items, not a better sentence. The cheapest source is
+the second reader labelling the 107 answers on the wrong side, where one reader's verdicts already
+exist in `data/labels-wrongside.jsonl` to compare against: same protocol, one file, and a kappa
+with a much tighter interval at the end of it. That is the next piece of labelling work here, and
+until it exists this page reports the uncertainty rather than resolving it.
 
 ## Where the two readers agree, by label
 

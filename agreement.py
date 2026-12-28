@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 from collections import Counter
 from pathlib import Path
 
@@ -37,13 +38,50 @@ def wilson(k: int, n: int, z: float = 1.96):
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
+def collapse(labels: dict) -> dict:
+    """correct against not-correct. The binary reading a grader is actually scored at."""
+    return {i: ("correct" if v == "correct" else "not-correct") for i, v in labels.items()}
+
+
+def kappa_of(a: dict, b: dict, ids) -> float:
+    ca, cb = Counter(a[i] for i in ids), Counter(b[i] for i in ids)
+    n = len(ids)
+    labels = set(ca) | set(cb)
+    expected = sum(ca[k] * cb[k] for k in labels) / (n * n)
+    observed = sum(1 for i in ids if a[i] == b[i]) / n
+    return (observed - expected) / (1 - expected) if expected < 1 else float("nan")
+
+
+def kappa_interval(a: dict, b: dict, resamples: int = 4000, seed: int = 20261228):
+    """A bootstrap interval for kappa, because a point estimate at n=50 is a slogan.
+
+    Items are the sampling unit: resample the shared items with replacement, recompute kappa on
+    each draw, and take the 2.5th and 97.5th percentiles. Fixed seed, so the number is reproducible.
+    """
+    shared = sorted(set(a) & set(b))
+    rng = random.Random(seed)
+    draws = []
+    for _ in range(resamples):
+        ids = [rng.choice(shared) for _ in shared]
+        k = kappa_of(a, b, ids)
+        if k == k:  # skip the degenerate draws where chance agreement is 1
+            draws.append(k)
+    draws.sort()
+    if not draws:
+        return (float("nan"), float("nan"))
+    lo = draws[int(0.025 * (len(draws) - 1))]
+    hi = draws[int(0.975 * (len(draws) - 1))]
+    return (lo, hi)
+
+
 def compare(a: dict, b: dict) -> dict:
     shared = sorted(set(a) & set(b))
     if not shared:
         raise SystemExit("the two files share no item ids, so there is nothing to compare")
     agree = sum(1 for i in shared if a[i] == b[i])
     # Cohen's kappa over the labels actually used, on the shared items.
-    labels = [k for k in LABELS if any(a[i] == k or b[i] == k for i in shared)]
+    seen = {a[i] for i in shared} | {b[i] for i in shared}
+    labels = [k for k in LABELS if k in seen] + sorted(seen - set(LABELS))
     ca, cb = Counter(a[i] for i in shared), Counter(b[i] for i in shared)
     n = len(shared)
     expected = sum(ca[k] * cb[k] for k in labels) / (n * n)
@@ -81,6 +119,8 @@ def main(argv=None) -> int:
     parser.add_argument("--b", required=True)
     parser.add_argument("--against-community", action="store_true",
                         help="say plainly that B is the selector, not a second reader")
+    parser.add_argument("--binary", action="store_true",
+                        help="collapse to correct against not-correct and report that agreement too")
     args = parser.parse_args(argv)
     result = compare(load(args.a), load(args.b))
     lo, hi = result["interval"]
@@ -89,7 +129,9 @@ def main(argv=None) -> int:
     print(f"agreement  {kind}")
     print(f"  {result['agree']} of {result['items']} items agree "
           f"({result['observed']*100:.1f}%, 95% {lo*100:.1f} to {hi*100:.1f}%)")
-    print(f"  expected by chance {result['expected']*100:.1f}%, kappa {result['kappa']:.2f}")
+    klo, khi = kappa_interval(load(args.a), load(args.b))
+    print(f"  expected by chance {result['expected']*100:.1f}%, "
+          f"kappa {result['kappa']:.2f} (95% {klo:.2f} to {khi:.2f})")
     print("  confusion (rows A, columns B):")
     for x in result["labels"]:
         print(f"    {x:<11} " + "  ".join(f"{y}={result['confusion'][x][y]}" for y in result["labels"]))
@@ -102,6 +144,19 @@ def main(argv=None) -> int:
               f"  only A: {row['only_a']}  only B: {row['only_b']}")
     if not any(v == "cannot-tell" for v in list(load(args.a).values()) + list(load(args.b).values())):
         print("  cannot-tell: 0 used by either reader (the label is allowed; nobody needed it)")
+    if args.binary:
+        x, y = collapse(load(args.a)), collapse(load(args.b))
+        binary = compare(x, y)
+        blo, bhi = binary["interval"]
+        bklo, bkhi = kappa_interval(x, y)
+        print("  collapsed to correct against not-correct (partial and wrong both not-correct):")
+        print(f"    {binary['agree']} of {binary['items']} agree ({binary['observed']*100:.1f}%, "
+              f"95% {blo*100:.1f} to {bhi*100:.1f}%), chance {binary['expected']*100:.1f}%, "
+              f"kappa {binary['kappa']:.2f} (95% {bklo:.2f} to {bkhi:.2f})")
+        if not (bkhi < klo or khi < bklo):
+            print("    the two kappa intervals overlap: the collapse is a little better and not "
+                  "distinguishably better at 50 items, so the honest statement is that the labels "
+                  "are usable and their reliability is itself uncertain at this n.")
     if result["kappa"] < 0.4:
         print("  kappa below 0.4: the labels disagree enough that a score built on them is "
               "mostly the labeller, and the corpus should say so rather than publish a rate.")

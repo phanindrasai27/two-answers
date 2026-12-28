@@ -107,7 +107,37 @@ def main(argv=None) -> int:
     if args.harsher:
         print("  wrong side restricted to community score <= -2")
     print("  partial labels are scored with the correct side: rejecting one is a false alarm")
+    ceiling = _ceiling()
+    if ceiling:
+        print("  " + ceiling)
     return 0
+
+
+def _ceiling() -> str:
+    """How well two careful readers reproduce these labels, printed with every score.
+
+    A catch rate is only meaningful against the reliability of what it is scored against. The
+    number is computed here from the two committed label files rather than restated, so it cannot
+    drift from them, and it carries its interval because a point estimate at 50 items is a slogan.
+    """
+    a_path, b_path = Path("blind/labels-r1.jsonl"), Path("blind/labels-r2.jsonl")
+    if not (a_path.is_file() and b_path.is_file()):
+        return "label ceiling: not computed, the two readers' files are not both present"
+    import agreement as agreement_module
+    a, b = agreement_module.load(a_path), agreement_module.load(b_path)
+    three = agreement_module.compare(a, b)
+    lo, hi = agreement_module.kappa_interval(a, b)
+    binary = agreement_module.compare(agreement_module.collapse(a), agreement_module.collapse(b))
+    blo, bhi = agreement_module.kappa_interval(agreement_module.collapse(a),
+                                               agreement_module.collapse(b))
+    olo, ohi = three["interval"]
+    blo2, bhi2 = binary["interval"]
+    return (f"label ceiling: two readers reproduce these labels at {three['agree']}/{three['items']} "
+            f"({three['observed']*100:.1f}%, 95% {olo*100:.1f} to {ohi*100:.1f}%), "
+            f"kappa {three['kappa']:.2f} (95% {lo:.2f} to {hi:.2f}); correct against not-correct "
+            f"{binary['agree']}/{binary['items']} ({binary['observed']*100:.1f}%, 95% "
+            f"{blo2*100:.1f} to {bhi2*100:.1f}%), kappa {binary['kappa']:.2f} "
+            f"(95% {blo:.2f} to {bhi:.2f}). Read a catch rate against that, not against 100%.")
 
 
 if __name__ == "__main__":

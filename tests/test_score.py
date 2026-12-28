@@ -62,5 +62,18 @@ class Scoring(unittest.TestCase):
                 self.assertRegex(line, r"\d+/\d+ \(\d+\.\d%, 95% \d+\.\d to \d+\.\d%\)")
 
 
+class Ceiling(unittest.TestCase):
+    """score.py must print the label ceiling with every score, from the files, not restated."""
+
+    def test_the_ceiling_line_is_printed_and_carries_both_intervals(self):
+        result = subprocess.run([sys.executable, "score.py", "--verdicts",
+                                 "examples/overlap-checker.jsonl"],
+                                cwd=str(ROOT), capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("label ceiling:", result.stdout)
+        self.assertIn("kappa 0.36 (95% 0.15 to 0.55)", result.stdout)
+        self.assertIn("correct against not-correct", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

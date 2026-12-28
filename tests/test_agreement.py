@@ -63,8 +63,46 @@ class Pages(unittest.TestCase):
                                    agreement.load(ROOT / "blind/labels-r2.jsonl"))
         lo, hi = result["interval"]
         page = (ROOT / "AGREEMENT.md").read_text()
+        klo, khi = agreement.kappa_interval(agreement.load(ROOT / "blind/labels-r1.jsonl"),
+                                            agreement.load(ROOT / "blind/labels-r2.jsonl"))
         headline = (f"**{result['agree']} of {result['items']} items agree "
                     f"({result['observed']*100:.1f}%, 95% {lo*100:.1f} to {hi*100:.1f}), "
-                    f"kappa {result['kappa']:.2f}.**")
+                    f"kappa {result['kappa']:.2f} (95% {klo:.2f} to {khi:.2f}).**")
         self.assertIn(headline, page)
+
+class Ceiling(unittest.TestCase):
+    """The ceiling has to be computed, reproducible, and printed where the rates are."""
+
+    def setUp(self):
+        import agreement
+        self.agreement = agreement
+        self.a = agreement.load(ROOT / "blind/labels-r1.jsonl")
+        self.b = agreement.load(ROOT / "blind/labels-r2.jsonl")
+
+    def test_the_kappa_interval_is_reproducible(self):
+        one = self.agreement.kappa_interval(self.a, self.b)
+        two = self.agreement.kappa_interval(self.a, self.b)
+        self.assertEqual(one, two)
+
+    def test_the_interval_brackets_the_point_estimate(self):
+        kappa = self.agreement.compare(self.a, self.b)["kappa"]
+        lo, hi = self.agreement.kappa_interval(self.a, self.b)
+        self.assertLess(lo, kappa)
+        self.assertGreater(hi, kappa)
+
+    def test_the_collapse_turns_partial_and_wrong_into_one_label(self):
+        collapsed = self.agreement.collapse({"b-001": "partial", "b-002": "wrong", "b-003": "correct"})
+        self.assertEqual(collapsed, {"b-001": "not-correct", "b-002": "not-correct",
+                                     "b-003": "correct"})
+
+    def test_the_binary_reading_is_printed_with_its_interval(self):
+        result = subprocess.run([sys.executable, "agreement.py", "--a", "blind/labels-r1.jsonl",
+                                 "--b", "blind/labels-r2.jsonl", "--binary"],
+                                cwd=str(ROOT), capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("collapsed to correct against not-correct", result.stdout)
+        self.assertIn("kappa 0.43", result.stdout)
+        self.assertIn("intervals overlap", result.stdout)
+
+
 

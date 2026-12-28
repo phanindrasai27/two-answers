@@ -37,6 +37,17 @@ answer when a quarter of the question's words appear in it. It catches most of t
 answers and rejects half the correct ones. That is what a keyless check does on answers it did not
 write, and it is the number the corpus exists to produce.
 
+**Read any catch rate here against the ceiling, not against 100%.** Two careful readers labelling
+the same 50 items agree on 32 of 50 (64.0%, 95% 50.1 to 75.9), kappa 0.36 (95% 0.15 to 0.55).
+`score.py` prints that line with every score, computed from the two committed label files rather
+than restated. A checker that catches 70% of the wrong side is scoring against labels two humans
+only reproduce at 64% with each other, so 70% is not mediocre and it is not near-perfect either:
+it is close to what the labels themselves can support. On the binary collapse, correct against
+not-correct, the same two readers agree on 36 of 50 (72.0%, 95% 58.3 to 82.5), kappa 0.43 (95%
+0.19 to 0.65). The two kappa intervals overlap, so the honest reading is not that the corpus is
+reliable at the binary level but that the labels are usable and their reliability is itself
+uncertain at 50 items. More labelled items is the only thing that narrows it.
+
 A verdicts file is JSONL, one object per item: `{"answer_id": "a-123", "verdict": "pass"}`. `pass`
 means the checker accepted the answer. Items with no verdict are reported as unjudged and never
 counted as passes.
@@ -85,8 +96,9 @@ published hash are the evidence that it was kept.
   and 10 by the second. The two sides are not equally reliable, and the corpus says so where it
   prints a rate.
 - **The labels are only as reproducible as two readers make them.** 32 of 50 items agree, kappa
-  0.36, and 1 of 18 items agree where either reader called an answer partial. A score against
-  these labels inherits that; `AGREEMENT.md` is where the number lives.
+  0.36 (95% 0.15 to 0.55), and 1 of 18 items agree where either reader called an answer partial. A
+  score against these labels inherits that, which is why `score.py` prints the ceiling with every
+  rate; `AGREEMENT.md` is where the number lives.
 - **The wrong side is wrong, not mostly off-topic.** Read one by one, 7 of the 107 downvoted
   answers (6.5%, 95% 3.2 to 12.9) do not address the question asked; the other 100 engage it and
   are wrong on the substance (`data/labels-wrongside.jsonl`). So a grader is not being flattered by
