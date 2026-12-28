@@ -1,0 +1,50 @@
+{"item_id":"b-001","label":"partial","by":"r2","note":"The mechanism (price appreciation) is right, but the worked example is garbled and off by ten times."}
+{"item_id":"b-002","label":"correct","by":"r2","note":"Names the right instrument (fee-only), explains why commission advice is bad, and the UK regulatory point is sound."}
+{"item_id":"b-003","label":"wrong","by":"r2","note":"Answers a different question about demographics; never says why the market is not pricing the severity in."}
+{"item_id":"b-004","label":"partial","by":"r2","note":"Ignorance is a real but minor factor; the decisive answer is tax residency law and enforcement, which it omits."}
+{"item_id":"b-005","label":"correct","by":"r2","note":"Identifies the overpayment/stolen-card chargeback scam and gives the right immediate action."}
+{"item_id":"b-006","label":"partial","by":"r2","note":"Reasonable letter-first instinct, but UK advice for a US question and it misses the statutory dispute/verification right."}
+{"item_id":"b-007","label":"correct","by":"r2","note":"Answers the question directly with worked numbers that check out, and notes the rate-lock case."}
+{"item_id":"b-008","label":"correct","by":"r2","note":"Challenges the premise, answers all three questions, and the priced-in and harvest-losses advice is sound."}
+{"item_id":"b-009","label":"correct","by":"r2","note":"Clear recommendation for access over retirement at that age, with the arithmetic on catch-up correct."}
+{"item_id":"b-010","label":"partial","by":"r2","note":"Coherent argument about feedback loops, but dismisses the documented underperformance of active funds as propaganda."}
+{"item_id":"b-011","label":"partial","by":"r2","note":"Useful on the NAR rule and on getting offers in writing, but speculates at the real question and misses the short-sale/lender explanation."}
+{"item_id":"b-012","label":"wrong","by":"r2","note":"Speculative suggestion to route the money through a company; does not answer the capital-gains question and could mislead."}
+{"item_id":"b-013","label":"correct","by":"r2","note":"Answers by reframing: the test is expense to produce income, not business versus individual, and the examples are corrected."}
+{"item_id":"b-014","label":"correct","by":"r2","note":"Honest that the mechanics are unknowable, gives a plausible progression, and the smell-test advice is the right answer."}
+{"item_id":"b-015","label":"wrong","by":"r2","note":"One adviser's ranking of risk categories; no expected value, no odds, nothing about the question asked."}
+{"item_id":"b-016","label":"correct","by":"r2","note":"Works the expected value properly with the failure rate and repair costs, and states its own uncertainty."}
+{"item_id":"b-017","label":"correct","by":"r2","note":"Correct legal framing with the right caveats, and it flags the suspicious part of the request."}
+{"item_id":"b-018","label":"correct","by":"r2","note":"Names the mechanism that kills the positive EV: splitting the jackpot grows faster than the jackpot."}
+{"item_id":"b-019","label":"correct","by":"r2","note":"Comprehensive and concrete allocation with reasoning, and it corrects the franchise idea honestly."}
+{"item_id":"b-020","label":"partial","by":"r2","note":"Right that the salesman is self-interested, but never states the actual credit-inquiry rule the asker wanted."}
+{"item_id":"b-021","label":"correct","by":"r2","note":"Both catches are real and the conclusion on utilisation is right."}
+{"item_id":"b-022","label":"partial","by":"r2","note":"Right that shares can be borrowed from holders, but the definition of float is wrong and re-lending is not named."}
+{"item_id":"b-023","label":"correct","by":"r2","note":"Correct on what a signature can and cannot do, with proportionate next steps."}
+{"item_id":"b-024","label":"correct","by":"r2","note":"Answers with the two real reasons, short-horizon randomness and costs, and the commission arithmetic checks out."}
+{"item_id":"b-025","label":"partial","by":"r2","note":"Plausible insider perspective, but the credit-reporting claims are muddled and the actual question is answered obliquely."}
+{"item_id":"b-026","label":"correct","by":"r2","note":"Correct that the tax liability exceeds the cash and that this is fraud, with the right first action."}
+{"item_id":"b-027","label":"correct","by":"r2","note":"Answers both directions and the utilisation point is correct: it has no memory in current scoring."}
+{"item_id":"b-028","label":"partial","by":"r2","note":"One real idea (spend where value exceeds cost) buried in a minimalism tangent; never addresses valuing his time."}
+{"item_id":"b-029","label":"correct","by":"r2","note":"Names the fake-deposit mechanism exactly: the credit reverses after he has sent real money out."}
+{"item_id":"b-030","label":"correct","by":"r2","note":"Reframes usefully and gives a concrete, workable system rather than a lecture."}
+{"item_id":"b-031","label":"partial","by":"r2","note":"The refinance-and-transfer step is right, but it never answers the inheritance question that was asked."}
+{"item_id":"b-032","label":"wrong","by":"r2","note":"Gives generalities about being a spectator; no ordering, which was the entire question."}
+{"item_id":"b-033","label":"partial","by":"r2","note":"The point that averages fail over 20-year stretches is right, but it ignores the international comparison and the cost-basis tangent is confused."}
+{"item_id":"b-034","label":"correct","by":"r2","note":"Answers both halves: taxes first, then fee-only advice, and it names how to spot a commission advisor in disguise."}
+{"item_id":"b-035","label":"correct","by":"r2","note":"Accurate on both sides, with the responsibility caveat stated plainly."}
+{"item_id":"b-036","label":"correct","by":"r2","note":"All three revenue sources are right, and the practical conclusion follows."}
+{"item_id":"b-037","label":"partial","by":"r2","note":"Explains the neutrality argument for business deductions but never says why individuals get fewer."}
+{"item_id":"b-038","label":"correct","by":"r2","note":"Clear recommendation with arithmetic that checks out: 3000 over 300 a month is ten months."}
+{"item_id":"b-039","label":"wrong","by":"r2","note":"Recommends bitcoin and a peer-to-peer exchange to a sixteen-year-old; it does not solve the custodial-account problem and carries real risk."}
+{"item_id":"b-040","label":"partial","by":"r2","note":"Raises a real consideration about where returns come from, but the central claim is unsupported and the question is not engaged."}
+{"item_id":"b-041","label":"correct","by":"r2","note":"Careful on the two things that matter, whether the effort was reasonable and whether the rep could bind the company."}
+{"item_id":"b-042","label":"wrong","by":"r2","note":"A prepaid card defeats the stated purpose, which was building credit; one sentence answering a different question."}
+{"item_id":"b-043","label":"correct","by":"r2","note":"Correct that a check cannot be partially negotiated, with the alteration analysis and the right practical advice."}
+{"item_id":"b-044","label":"wrong","by":"r2","note":"Speculates about engineers cashing options; none of the three questions is answered."}
+{"item_id":"b-045","label":"partial","by":"r2","note":"Sensible direction about selling and getting professional help, but the question of whether a co-owner owes rent is never addressed."}
+{"item_id":"b-046","label":"correct","by":"r2","note":"Answers the actual question: the cards are hype rather than a scam, and the expectation is set honestly."}
+{"item_id":"b-047","label":"wrong","by":"r2","note":"Rambling, self-contradictory, claims CFDs are not risky, and ends on a personal anecdote instead of pros and cons."}
+{"item_id":"b-048","label":"wrong","by":"r2","note":"\"Everyone is usually better off without insurance\" ignores why insurance exists; risk aversion and utility are absent."}
+{"item_id":"b-049","label":"correct","by":"r2","note":"The limitation period is the right first thing to check, and it says so before anything else."}
+{"item_id":"b-050","label":"wrong","by":"r2","note":"\"More trust in honesty\" is not how it worked; floor limits, phone authorisation and warning bulletins are the answer."}

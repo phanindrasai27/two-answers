@@ -1,15 +1,16 @@
 {
-  "$comment": "The format both readers use for the 50-item blind sample. One object per line, one line per item, all 50 items present.",
+  "$comment": "The format both readers use for the 50-item blind sample. One object per line, one line per item, all 50 items present. cannot-tell was added after the first round, where the instruction allowed it and the schema did not; neither reader used it (0 of 50 each).",
   "file": "labels-rN.jsonl",
   "rows": 50,
   "fields": {
     "item_id": "b-001 to b-050, as in blind-sample.jsonl",
-    "label": "correct | partial | wrong",
+    "label": "correct | partial | wrong | cannot-tell",
     "by": "r1 or r2, your own reader id",
     "note": "optional, one sentence on why"
   },
   "rules": [
     "Judge the answer against the question, not against the other answers to the same question.",
+    "If the answer cannot be judged from what is here (unreadable, cut off, needs a source you cannot see), label it cannot-tell rather than guessing. A guess is worse than a gap.",
     "Do not open blind/manifest.json, corpus/labels-community.jsonl or the source URL before labelling.",
     "Do not read the other reader's labels file before your own is written."
   ]
