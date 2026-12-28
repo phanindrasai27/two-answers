@@ -23,8 +23,12 @@ LABELS = ("correct", "partial", "wrong", "cannot-tell")
 
 
 def load(path) -> dict:
-    return {row["item_id"] if "item_id" in row else row["answer_id"]: row["label"]
-            for row in (json.loads(line) for line in Path(path).read_text().splitlines())}
+    """item_id (or answer_id) to label. `verdict` is accepted for the wrong-side files."""
+    out = {}
+    for row in (json.loads(line) for line in Path(path).read_text().splitlines()):
+        key = row["item_id"] if "item_id" in row else row["answer_id"]
+        out[key] = row["label"] if "label" in row else row["verdict"]
+    return out
 
 
 def wilson(k: int, n: int, z: float = 1.96):
@@ -154,9 +158,9 @@ def main(argv=None) -> int:
               f"95% {blo*100:.1f} to {bhi*100:.1f}%), chance {binary['expected']*100:.1f}%, "
               f"kappa {binary['kappa']:.2f} (95% {bklo:.2f} to {bkhi:.2f})")
         if not (bkhi < klo or khi < bklo):
-            print("    the two kappa intervals overlap: the collapse is a little better and not "
-                  "distinguishably better at 50 items, so the honest statement is that the labels "
-                  "are usable and their reliability is itself uncertain at this n.")
+            print(f"    the two kappa intervals overlap, so the collapse is not distinguishably "
+                  f"different from the five-way reading at {result['items']} items: the labels are "
+                  f"usable and their reliability is itself uncertain at this n.")
     if result["kappa"] < 0.4:
         print("  kappa below 0.4: the labels disagree enough that a score built on them is "
               "mostly the labeller, and the corpus should say so rather than publish a rate.")

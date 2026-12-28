@@ -279,6 +279,56 @@ with it. Pooling would describe a corpus that is half deliberately-bad items, wh
 corpus and not a number worth quoting. A pooled number would need a fresh random sample of the whole
 corpus, which is a different piece of work.
 
+## The wrong-side stratum: two readers, 107 answers, and a boundary dispute
+
+The second reader labelled the same 107 answers blind, under the five-value scheme. Its file is
+`blind/labels-r2-wrongside.jsonl` (sha256 5428a1ef...), committed verbatim; mine is
+`data/labels-wrongside-5.jsonl`. This figure stands on its own: it is the wrong-side stratum, it is
+never pooled with the 50-item sample, and pooling a stratum where every item was downvoted with a
+sample that is half good would describe a corpus that does not exist.
+
+```console
+$ python3 agreement.py --a data/labels-wrongside-5.jsonl --b blind/labels-r2-wrongside.jsonl --binary
+  65 of 107 items agree (60.7%, 95% 51.3 to 69.5%)
+  expected by chance 38.1%, kappa 0.37 (95% 0.23 to 0.50)
+  collapsed to correct against not-correct:
+    68 of 107 agree (63.6%, 95% 54.1 to 72.1%), chance 47.6%, kappa 0.31 (95% 0.15 to 0.46)
+```
+
+**65 of 107 agree (60.7%, 95% 51.3 to 69.5), kappa 0.37 (95% 0.23 to 0.50).** On the binary
+collapse, **68 of 107 (63.6%, 95% 54.1 to 72.1), kappa 0.31 (95% 0.15 to 0.46)**. Both intervals are
+wide and they overlap each other, so the honest reading is that the labels are usable and their
+reliability is uncertain even at 107 items.
+
+Two things about that number matter more than its size.
+
+**The dispute is not in the middle.** Collapsing to correct against not-correct barely moves
+agreement, and kappa does not improve: 0.37 five-way against 0.31 binary. So the disagreement is not
+readers quarrelling over dodge and non-answer while agreeing on whether an answer is any good. It is
+a dispute about the boundary that matters most, between a correct answer badly delivered and an
+answer that is wrong. My pass calls 70 answers correct, the second reader calls 45. Of its 45, my
+pass agrees on 38 (84.4%); of my 70, it agrees on 38 (54.3%). It is stricter than I am, consistently,
+and the difference is 32 answers I call fine and it calls not fine.
+
+**Neither reader is the measurement.** Two careful people who have both read all 107 answers and
+still disagree about a quarter of them means the label is the dominant source of uncertainty in any
+grader scored against this stratum. A checker measured here is measured against a label whose
+reproducibility is 60.7%, and no catch rate above that can be read as competence on its own.
+
+### What the two passes do not establish
+
+- **My pass is not independent of my first pass.** The same reader made both, so the second is a
+  correction of the first, not a fresh look. It is blind to the second reader's per-item file and it
+  was not blind to the aggregate: its totals were known before the pass was made.
+- **The first pass stays published with its hash.** `data/labels-wrongside.jsonl`, 4 non-answers, 3
+  dodges, 100 wrong, sha256 c83e2eaf... The same reader, the same 107 answers, 100 wrong then and 26
+  now. That pair is the strongest evidence in this corpus that a classification can manufacture its
+  own result, and it is worth more than any agreement figure on this page.
+- **The boundary rule is what makes the passes comparable.** `blind/wrongside-boundary.md` is the
+  second reader's own statement of it, committed beside the schema: name the question the text
+  answers; if it is not the asker's, it is a non-answer; if it starts on the asker's question and
+  leaves it, it is a dodge.
+
 ## What this does not settle
 
 - **Two readers are not a crowd.** 50 items give a kappa with a wide interval. A third reader

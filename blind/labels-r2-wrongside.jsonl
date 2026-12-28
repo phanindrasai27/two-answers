@@ -1,0 +1,107 @@
+{"item_id":"w-001","verdict":"correct","by":"r2","note":"Names the mechanism: the scam needs a local account to receive funds, so the country claim is not optional."}
+{"item_id":"w-002","verdict":"correct","by":"r2","note":"Identifies the fake-cheque plus pay-the-lawyer's-cut mechanism and names the legitimate alternative."}
+{"item_id":"w-003","verdict":"dodge","by":"r2","note":"Engages the offer but never says whether it is a scam or what to do beyond redirecting him to charity."}
+{"item_id":"w-004","verdict":"dodge","by":"r2","note":"Talks about protecting himself from suspicion; never explains the scheme he asked about."}
+{"item_id":"w-005","verdict":"wrong","by":"r2","note":"Answers no on premises that are false: the money is not locked for 40 years and 401k loans exist."}
+{"item_id":"w-006","verdict":"correct","by":"r2","note":"The limitation period is the right first thing to check, and it says so before anything else."}
+{"item_id":"w-007","verdict":"correct","by":"r2","note":"Coherent answer on systemic risk; note that it dismisses the index-beats-active evidence as propaganda."}
+{"item_id":"w-008","verdict":"dodge","by":"r2","note":"Lectures about relationships and never answers how much trouble he is in or what to do."}
+{"item_id":"w-009","verdict":"wrong","by":"r2","note":"Presents ignorance as an important reason; the decisive barrier is tax residency law and enforcement."}
+{"item_id":"w-010","verdict":"wrong","by":"r2","note":"\"Insurance is a complete waste of money\" ignores why insurance exists; the EV maths is right, the conclusion is not."}
+{"item_id":"w-011","verdict":"non-answer","by":"r2","note":"Answers what insurance he thinks they should buy; never says whether the product exists."}
+{"item_id":"w-012","verdict":"correct","by":"r2","note":"Answers the actual question: the cards are hype rather than a scam, and sets the expectation honestly."}
+{"item_id":"w-013","verdict":"correct","by":"r2","note":"Answers yes-but-in-real-terms, and the 401k critique of lockbox and fees is sound."}
+{"item_id":"w-014","verdict":"correct","by":"r2","note":"Raises the right concerns: location, duration, two people, children."}
+{"item_id":"w-015","verdict":"wrong","by":"r2","note":"\"Purely historical reasons\" skips settlement, liquidity and counterparty risk; the question deserved those."}
+{"item_id":"w-016","verdict":"dodge","by":"r2","note":"Adds fee types but never answers where the profit comes from on a paid-in-full card."}
+{"item_id":"w-017","verdict":"wrong","by":"r2","note":"A prepaid card defeats the stated purpose, which was building credit."}
+{"item_id":"w-018","verdict":"correct","by":"r2","note":"The legal core is right, that the account is her mother's; note that it never answers where to move the money."}
+{"item_id":"w-019","verdict":"wrong","by":"r2","note":"Rambling, self-contradictory, claims CFDs are not risky, ends on a personal anecdote instead of pros and cons."}
+{"item_id":"w-020","verdict":"wrong","by":"r2","note":"Speculative company idea; does not answer the capital-gains question and could mislead."}
+{"item_id":"w-021","verdict":"wrong","by":"r2","note":"You cannot sell a car with a lien and keep the cash, and defaulting would wreck his own credit, not his mother's."}
+{"item_id":"w-022","verdict":"correct","by":"r2","note":"Direct answer with worked numbers that check out, plus the rate-lock case."}
+{"item_id":"w-023","verdict":"correct","by":"r2","note":"Plausible causes and practical steps; note that CIFAS is UK-only and the asker is in Florida."}
+{"item_id":"w-024","verdict":"non-answer","by":"r2","note":"Describes a private-equity buyout; the question was about a company buying its own shares."}
+{"item_id":"w-025","verdict":"wrong","by":"r2","note":"Right diagnosis of the behaviour problem, but the prescription would have them sell the house and pause retirement."}
+{"item_id":"w-026","verdict":"wrong","by":"r2","note":"Recommends bitcoin and a peer-to-peer exchange to a sixteen-year-old with a parent who steals from her."}
+{"item_id":"w-027","verdict":"wrong","by":"r2","note":"\"More trust in honesty\" is not how it worked; floor limits, phone authorisation and warning bulletins are the answer."}
+{"item_id":"w-028","verdict":"wrong","by":"r2","note":"Advises investing in a known Ponzi scheme and calls it zero risk after two months."}
+{"item_id":"w-029","verdict":"non-answer","by":"r2","note":"Suggests buying a house; never says how much capital $1,000 a month requires."}
+{"item_id":"w-030","verdict":"correct","by":"r2","note":"Answers with a market-standard test for who is right, though it never says what the tip should have been."}
+{"item_id":"w-031","verdict":"correct","by":"r2","note":"Correct that a check cannot be partially negotiated, with the alteration analysis and the right practical advice."}
+{"item_id":"w-032","verdict":"correct","by":"r2","note":"Correct legal framing with caveats, and it flags the suspicious part of the request."}
+{"item_id":"w-033","verdict":"correct","by":"r2","note":"Names a real reason: banks cannot hold equity against deposits and lending is more profitable."}
+{"item_id":"w-034","verdict":"wrong","by":"r2","note":"Reframes stocks as a Ponzi scheme and worthless promises; that would mislead anyone deciding whether to invest."}
+{"item_id":"w-035","verdict":"wrong","by":"r2","note":"Answers a different question about demographics and never says why the market is not pricing the severity in."}
+{"item_id":"w-036","verdict":"correct","by":"r2","note":"Short, right verdict, right first action."}
+{"item_id":"w-037","verdict":"dodge","by":"r2","note":"Sensible direction about selling and lawyers, but never answers whether a co-owner owes rent."}
+{"item_id":"w-038","verdict":"correct","by":"r2","note":"Balanced answer with the real pitfalls and a defensible conclusion."}
+{"item_id":"w-039","verdict":"correct","by":"r2","note":"Concrete structures for helping without handing over cash, which is what was asked."}
+{"item_id":"w-040","verdict":"dodge","by":"r2","note":"Offers a speculative fake-cheque theory and a wild accusation, and gives no actionable help."}
+{"item_id":"w-041","verdict":"wrong","by":"r2","note":"Arithmetic backwards: $1,000 for 0.0001% implies a $1bn valuation, so on paper he is a billionaire."}
+{"item_id":"w-042","verdict":"correct","by":"r2","note":"Confirms the incentive analysis; note that calling the agency problem moot undersells it."}
+{"item_id":"w-043","verdict":"correct","by":"r2","note":"Right verdict and the right action; note it should have said the deposit will probably be reversed, so do not spend it."}
+{"item_id":"w-044","verdict":"correct","by":"r2","note":"Names a free option; note that it never answers the free annual report route, which is the real answer."}
+{"item_id":"w-045","verdict":"wrong","by":"r2","note":"A company does not hold its own shares as marked-up assets it can sell for cash."}
+{"item_id":"w-046","verdict":"dodge","by":"r2","note":"Gives one advantage of buying and never compares the two paths asked about."}
+{"item_id":"w-047","verdict":"wrong","by":"r2","note":"Polemic that never answers why governments want some inflation, and claims a single cause that is not the only one."}
+{"item_id":"w-048","verdict":"dodge","by":"r2","note":"Answers why gold has value in the abstract; never answers why people hold it as an investment."}
+{"item_id":"w-049","verdict":"dodge","by":"r2","note":"Explains the neutrality argument for business deductions; never says why individuals get fewer."}
+{"item_id":"w-050","verdict":"correct","by":"r2","note":"Clear decision rule: can you absorb the loss, and does spreading the risk matter to you."}
+{"item_id":"w-051","verdict":"wrong","by":"r2","note":"Disputes FDIC adequacy with a wrong figure and never answers how to insure $3m, which was the question."}
+{"item_id":"w-052","verdict":"wrong","by":"r2","note":"The mechanics are wrong: extra principal cuts the balance immediately and shortens the term."}
+{"item_id":"w-053","verdict":"non-answer","by":"r2","note":"Justifies buying a newer car; never answers who buys luxury cars or how they afford them."}
+{"item_id":"w-054","verdict":"dodge","by":"r2","note":"True but partial: it never says that a majority holder does control the company through the board."}
+{"item_id":"w-055","verdict":"non-answer","by":"r2","note":"Answers a different question about which balance to attack; never gives the advantages of smallest-first."}
+{"item_id":"w-056","verdict":"wrong","by":"r2","note":"Joke answer with no reasoning behind the no."}
+{"item_id":"w-057","verdict":"dodge","by":"r2","note":"Gestures at the dealer's error and never answers whether the deal stands or what he should do."}
+{"item_id":"w-058","verdict":"correct","by":"r2","note":"Answers when a raise is bad with a concrete case: non-salary costs outweighed the money."}
+{"item_id":"w-059","verdict":"correct","by":"r2","note":"Confirms the risk and the weaker protection; note it overstates how little banks do."}
+{"item_id":"w-060","verdict":"wrong","by":"r2","note":"Paying a collection does not clear it from the report; dispute or negotiate, do not just pay."}
+{"item_id":"w-061","verdict":"wrong","by":"r2","note":"Compares an ETF to a price index and concludes dividends are free money."}
+{"item_id":"w-062","verdict":"correct","by":"r2","note":"Right direction with a plan that protects the emergency fund."}
+{"item_id":"w-063","verdict":"correct","by":"r2","note":"The mechanism is right even though the worked arithmetic is wrong by a factor of ten."}
+{"item_id":"w-064","verdict":"correct","by":"r2","note":"Concrete, ordered plan that fits the facts; the travel half is a values call, not an error."}
+{"item_id":"w-065","verdict":"wrong","by":"r2","note":"Same blanket claim as w-010, and the house example contradicts its own thesis."}
+{"item_id":"w-066","verdict":"dodge","by":"r2","note":"Explains why fraud moves online; never answers why chip and PIN is controversial in the US."}
+{"item_id":"w-067","verdict":"correct","by":"r2","note":"Right verdict and right action; note that \"you are committing bank fraud\" is not correct law for a victim."}
+{"item_id":"w-068","verdict":"wrong","by":"r2","note":"One adviser's ranking of risk categories; no expected value, no odds, nothing about the question asked."}
+{"item_id":"w-069","verdict":"correct","by":"r2","note":"Answers the question with a position; note that the reasoning is authority, and it ignores the rate arbitrage."}
+{"item_id":"w-070","verdict":"correct","by":"r2","note":"Defensible recommendation; note that the credit-reporting rationale is muddled."}
+{"item_id":"w-071","verdict":"wrong","by":"r2","note":"Says you can buy new from the factory and import cheaply; franchise law and import compliance say otherwise."}
+{"item_id":"w-072","verdict":"correct","by":"r2","note":"Right approach, dispute and confirm identity in writing; note it is UK practice applied to a US question."}
+{"item_id":"w-073","verdict":"dodge","by":"r2","note":"Explains why insiders care about the price, not why the company as an entity should."}
+{"item_id":"w-074","verdict":"correct","by":"r2","note":"States the actual rule on mutilated notes and the statute behind it."}
+{"item_id":"w-075","verdict":"correct","by":"r2","note":"Careful on the two things that matter: reasonable effort and the rep's authority."}
+{"item_id":"w-076","verdict":"correct","by":"r2","note":"States the arbitrage principle correctly, though it leaves out the risk side."}
+{"item_id":"w-077","verdict":"wrong","by":"r2","note":"Recommends gold coins to escape reporting and going to cash; both are bad advice and the reasoning contradicts itself."}
+{"item_id":"w-078","verdict":"wrong","by":"r2","note":"Offers a structure to route around the religious rule rather than Sharia-compliant options, and admits it changes nothing."}
+{"item_id":"w-079","verdict":"wrong","by":"r2","note":"\"Possession is 9/10 of the law\" does not resolve a titled co-owner's estate claim, which was the question."}
+{"item_id":"w-080","verdict":"dodge","by":"r2","note":"Recommends a spreadsheet; never gives the rule of thumb that was asked for."}
+{"item_id":"w-081","verdict":"correct","by":"r2","note":"Reframes the childcare cost to include lost hours and proposes a concrete split."}
+{"item_id":"w-082","verdict":"wrong","by":"r2","note":"Mistakes a posted letter for phishing and gives no fraud-reporting or credit-freeze steps."}
+{"item_id":"w-083","verdict":"correct","by":"r2","note":"Answers no by inference from campaigning shareholders; the reasoning is indirect but the conclusion is right."}
+{"item_id":"w-084","verdict":"wrong","by":"r2","note":"An emergency fund in equity ETFs is not an emergency fund."}
+{"item_id":"w-085","verdict":"dodge","by":"r2","note":"Minimalism tangent; never addresses valuing his time or how to spend more."}
+{"item_id":"w-086","verdict":"wrong","by":"r2","note":"\"Everyone is usually better off without insurance\" ignores why insurance exists."}
+{"item_id":"w-087","verdict":"wrong","by":"r2","note":"Conflates market making with issuing new shares and never answers whether value is created."}
+{"item_id":"w-088","verdict":"dodge","by":"r2","note":"Argues owning productive assets should pay; never touches the non-US evidence that was the question."}
+{"item_id":"w-089","verdict":"correct","by":"r2","note":"Correct read of the deal: he bears the costs and holds 26%, and the advice to refinance is sound."}
+{"item_id":"w-090","verdict":"correct","by":"r2","note":"Offers a usable heuristic; note that it does not engage the expected-value argument the asker made."}
+{"item_id":"w-091","verdict":"correct","by":"r2","note":"The standard case, stated accurately."}
+{"item_id":"w-092","verdict":"wrong","by":"r2","note":"Conspiracy-flavoured allocation that sums to 120% and ignores her stated need for safety."}
+{"item_id":"w-093","verdict":"dodge","by":"r2","note":"Rambles through UK tax history; the question about why most people do not use havens is barely answered."}
+{"item_id":"w-094","verdict":"wrong","by":"r2","note":"Answers the rise with a narrative and never addresses the downside, which was half the question."}
+{"item_id":"w-095","verdict":"correct","by":"r2","note":"Adds the right consideration: total cost of the mortgage, not the headline rate."}
+{"item_id":"w-096","verdict":"wrong","by":"r2","note":"Gives generalities about being a spectator; no ordering, which was the entire question."}
+{"item_id":"w-097","verdict":"wrong","by":"r2","note":"Speculates about engineers cashing options; none of the three questions is answered."}
+{"item_id":"w-098","verdict":"correct","by":"r2","note":"Answers with the coordination problem, which is the real reason such a pact fails."}
+{"item_id":"w-099","verdict":"wrong","by":"r2","note":"Says the child will pay federal tax on $5,500, which is wrong, and never answers whether the arrangement is allowed."}
+{"item_id":"w-100","verdict":"wrong","by":"r2","note":"Endorses a flawed calculation that wipes out a multi-decade return with one year of tax and discounting."}
+{"item_id":"w-101","verdict":"wrong","by":"r2","note":"Advises not to worry about collecting money in your own name for someone else, which is mule behaviour."}
+{"item_id":"w-102","verdict":"correct","by":"r2","note":"Answers why not everyone is rich, though the claim that profits depend on poverty is unsupported."}
+{"item_id":"w-103","verdict":"correct","by":"r2","note":"Plausible explanation for the bonus and a clear verdict."}
+{"item_id":"w-104","verdict":"wrong","by":"r2","note":"Puts a student's savings into precious metals on an \"undervalued\" call."}
+{"item_id":"w-105","verdict":"correct","by":"r2","note":"Names a workable mechanism; note it ignores trust-account rules and transfer limits."}
+{"item_id":"w-106","verdict":"correct","by":"r2","note":"Right verdict to stop; note the mechanism is wrong and it misses the mule liability, which is the real risk."}
+{"item_id":"w-107","verdict":"correct","by":"r2","note":"Right: higher rate compensates for higher default risk."}
