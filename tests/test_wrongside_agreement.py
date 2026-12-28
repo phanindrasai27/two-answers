@@ -46,5 +46,33 @@ class WrongSideAgreement(unittest.TestCase):
         self.assertTrue((ROOT / "blind/wrongside-boundary.sha256").is_file())
 
 
+class Reconciliation(unittest.TestCase):
+    """The 32 disputed items: both reasons present, an empty response field, and it says it is not blind."""
+
+    def rows(self):
+        return [json.loads(line) for line in
+                (ROOT / "blind/reconciliation-32.jsonl").read_text().splitlines()]
+
+    def test_it_holds_exactly_the_items_one_reader_called_correct_and_the_other_did_not(self):
+        mine = {json.loads(l)["item_id"]: json.loads(l)["verdict"]
+                for l in (ROOT / "data/labels-wrongside-5.jsonl").read_text().splitlines()}
+        other = {json.loads(l)["item_id"]: json.loads(l)["verdict"]
+                 for l in (ROOT / "blind/labels-r2-wrongside.jsonl").read_text().splitlines()}
+        expected = sorted(i for i in mine if mine[i] == "correct" and other[i] != "correct")
+        self.assertEqual([r["item_id"] for r in self.rows()], expected)
+
+    def test_both_reasons_are_present_and_the_response_is_empty(self):
+        for row in self.rows():
+            self.assertTrue(row["r1"]["note"], row["item_id"])
+            self.assertTrue(row["r2"]["note"], row["item_id"])
+            self.assertIsNone(row["response"]["verdict"], row["item_id"])
+            self.assertIsNone(row["response"]["moved"], row["item_id"])
+
+    def test_the_page_says_it_is_not_a_blind_pass(self):
+        page = (ROOT / "blind/RECONCILIATION.md").read_text()
+        self.assertIn("reconciliation, not a blind pass", page)
+        self.assertIn("Moving is a good outcome", page)
+
+
 if __name__ == "__main__":
     unittest.main()
