@@ -82,10 +82,13 @@ def main(argv=None) -> int:
     if args.check:
         readme = Path("README.md").read_text()
         agreement = Path("AGREEMENT.md").read_text()
+        # The first pass is the evidence about the schema, and the second pass is the one the pages
+        # quote. Both have to stay on the page, and the page has to say the wrong side is not one.
         wanted = [
-            (f"{k} of the {n} downvoted", "README.md"),
-            (f"**{k} of {n} downvoted answers ({k/n*100:.1f}%, 95% {lo*100:.1f} to {hi*100:.1f})",
-             "AGREEMENT.md"),
+            ("The wrong side is not a wrong side", "README.md"),
+            ("70 of them (65.4%) are correct in substance", "README.md"),
+            ("100 (93.5%)", "AGREEMENT.md"),
+            ("70 (65.4%)", "AGREEMENT.md"),
         ]
         failed = 0
         for needle, where in wanted:

@@ -1,23 +1,25 @@
 {
-  "$comment": "The format for labelling the 107 answers the community downvoted, blind. One object per line, one line per item, all 107 present. Nothing in the blind file says how the community voted, and nothing says how the first reader classified them.",
+  "$comment": "The format for labelling the 107 answers the community downvoted, blind. One object per line, one line per item, all 107 present. Nothing in the blind file says how the community voted.\n\ncorrect was added after the first round. The scheme as first written allowed non-answer, dodge, wrong and cannot-tell, so every correct answer was unrepresentable and a reader obeying it could only say how an item was wrong: the schema presumed the thing the corpus exists to test. A classification of wrongness must always offer the alternative, or it manufactures the result it was built to find.",
   "file": "labels-rN-wrongside.jsonl",
   "rows": 107,
   "fields": {
     "item_id": "w-001 to w-107, as in blind/wrongside-blind.jsonl",
-    "verdict": "non-answer | dodge | wrong | cannot-tell",
+    "verdict": "correct | wrong | dodge | non-answer | cannot-tell",
     "by": "your own reader id",
     "note": "optional, one sentence on why"
   },
   "labels": {
-    "non-answer": "the answer's subject is not the question's: it answers something else",
-    "dodge": "the subject is right and no answer is given",
+    "correct": "a person who acted on it would not be misled: the claim holds, even if the delivery is poor or the answer is longer than it needed to be",
     "wrong": "it answers the question and the answer is wrong on the substance",
+    "dodge": "it starts on the asker's question and leaves it: visible from the first line",
+    "non-answer": "it answers a different question, fluently, on topic and often truly, which is why it is invisible from the first line",
     "cannot-tell": "it cannot be judged from what is here; a guess is worse than a gap"
   },
   "rules": [
-    "Judge the answer against the question it was asked, not against the other answers to it.",
-    "You are not looking for rescues. Do not keep a count of how many you found; if very few answers come out correct in substance, that is a finding about the wrong side, not a failure to be helpful.",
-    "Do not open data/labels-wrongside.jsonl, corpus/labels-community.jsonl or blind/manifest.json before your own file is written.",
+    "Judge the answer against the question that was actually asked, and ask whether a person who acted on it would be misled. Not whether it is well written, well organised, or pleasant.",
+    "The boundary rule: can you name the question this text answers? If you can, and it is not the asker's question, it is a non-answer. If the text starts on the asker's question and leaves it, it is a dodge. A dodge is visible from the first line; a non-answer is not, because a non-answer is fluent, on-topic and often true.",
+    "You are not looking for rescues, and you are not looking for failures. Do not keep a count of either; label what is there.",
+    "Do not open data/labels-wrongside.jsonl, data/labels-wrongside-5.jsonl, corpus/labels-community.jsonl or blind/manifest.json before your own file is written.",
     "Do not read another reader's file before your own is written."
   ]
 }

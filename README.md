@@ -37,6 +37,13 @@ answer when a quarter of the question's words appear in it. It catches most of t
 answers and rejects half the correct ones. That is what a keyless check does on answers it did not
 write, and it is the number the corpus exists to produce.
 
+**The wrong side is not a wrong side.** It is 107 answers the community downvoted, and on a second
+pass with `correct` as an allowed label, 70 of them (65.4%) are correct in substance: a downvote
+measures fit between an answer and its readers, not truth. So the 70.1% above is not 70.1% of wrong
+answers caught. Recomputed against the 26 answers that pass calls wrong it catches 19 (73.1%), and
+against the 70 it calls correct it rejects 48 (68.6%). Read every rate here as a rate against a
+candidate pool, and read `AGREEMENT.md` before quoting one.
+
 **Read any catch rate here against the ceiling, not against 100%.** Two careful readers labelling
 the same 50 items agree on 32 of 50 (64.0%, 95% 50.1 to 75.9), kappa 0.36 (95% 0.15 to 0.55).
 `score.py` prints that line with every score, computed from the two committed label files rather
@@ -99,10 +106,12 @@ published hash are the evidence that it was kept.
   0.36 (95% 0.15 to 0.55), and 1 of 18 items agree where either reader called an answer partial. A
   score against these labels inherits that, which is why `score.py` prints the ceiling with every
   rate; `AGREEMENT.md` is where the number lives.
-- **The wrong side is wrong, not mostly off-topic.** Read one by one, 7 of the 107 downvoted
-  answers (6.5%, 95% 3.2 to 12.9) do not address the question asked; the other 100 engage it and
-  are wrong on the substance (`data/labels-wrongside.jsonl`). So a grader is not being flattered by
-  topic failures, and a grader that only catches topic drift would score near zero here.
+- **The wrong side is a candidate pool, not a wrong side.** A downvote measures whether an answer
+  helped the person who read it, not whether it is true. Two passes over the same 107 answers show
+  the difference: with no `correct` option the first pass called 100 of them wrong, and with one the
+  second pass calls 70 correct (65.4%). Both files are published
+  (`data/labels-wrongside.jsonl`, `data/labels-wrongside-5.jsonl`); the first is the evidence that
+  the schema, not the answers, produced the hundred.
 - **The answers are dated.** Accepted answers go stale: a 2014 answer about savings rates can be
   right about 2014 and wrong now. Nothing here checks an answer against today.
 - **A correct answer is not a good answer.** Two answers can both be correct and disagree about

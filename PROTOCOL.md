@@ -92,3 +92,20 @@ Recorded, not edited away:
 2. **Partials are scored on the correct side.** A checker that rejects a partly right answer has
    rejected an answer a reader would not call wrong, so `partial` counts as a false alarm rather
    than as a catch. This is a choice, and `score.py` prints it every time.
+
+## The strata were defined by votes, and that has a consequence
+
+The corpus has two strata: 300 questions, each with an accepted or top-scored answer and a second
+answer by a different author, and a candidate pool of 107 answers the community downvoted. The first
+two are labelled `correct` because a reader judged them so against the question; the third is not a
+wrong side and never was. A downvote measures fit between an answer and its readers, not truth.
+
+Read the 107 one by one under a scheme that allows `correct`, and 70 of them (65.4%) are correct in
+substance. The honest description of this corpus is therefore: two strata of questions with two
+independent correct answers each, plus a candidate pool of downvoted answers of which roughly
+two-thirds are correct. Any rate computed against the pool is a rate against a selector, and must be
+printed with that sentence beside it.
+
+The next thing to build, if this corpus is to carry a wrong side at all, is a stratum of answers that
+are wrong in a way a careful reader would miss. That cannot come from votes, because nobody voted on
+wrongness. It has to be written or labelled, and it is a different piece of work from this one.

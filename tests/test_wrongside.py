@@ -49,3 +49,39 @@ class WrongSide(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SecondPass(unittest.TestCase):
+    """The five-value pass: 107 verdicts, correct allowed, and the counts the page quotes."""
+
+    def rows(self):
+        return [json.loads(line) for line in
+                (ROOT / "data/labels-wrongside-5.jsonl").read_text().splitlines()]
+
+    def test_every_one_of_the_107_has_one_verdict_from_the_five(self):
+        rows = self.rows()
+        self.assertEqual(len(rows), 107)
+        allowed = {"correct", "wrong", "dodge", "non-answer", "cannot-tell"}
+        self.assertTrue({r["verdict"] for r in rows} <= allowed)
+        self.assertIn("correct", {r["verdict"] for r in rows})
+        self.assertEqual(len({r["item_id"] for r in rows}), 107)
+
+    def test_every_verdict_that_is_not_correct_says_why(self):
+        missing = [r["item_id"] for r in self.rows()
+                   if r["verdict"] != "correct" and not r.get("why")]
+        self.assertEqual(missing, [])
+
+    def test_the_counts_in_the_page_match_the_file(self):
+        from collections import Counter
+        counts = Counter(r["verdict"] for r in self.rows())
+        page = (ROOT / "AGREEMENT.md").read_text()
+        self.assertIn(f"| correct | not representable | {counts['correct']} "
+                      f"({counts['correct']/107*100:.1f}%) |", page)
+        self.assertIn(f"| wrong | 100 (93.5%) | {counts['wrong']} ({counts['wrong']/107*100:.1f}%) |", page)
+
+    def test_the_first_pass_is_still_published_with_its_verdicts(self):
+        rows = [json.loads(line) for line in
+                (ROOT / "data/labels-wrongside.jsonl").read_text().splitlines()]
+        from collections import Counter
+        counts = Counter(r["verdict"] for r in rows)
+        self.assertEqual((counts["wrong"], counts["dodge"], counts["non-answer"]), (100, 3, 4))

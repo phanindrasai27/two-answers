@@ -171,6 +171,80 @@ the community did not vote on whether an answer is wrong; it has to be written o
 outside this window, and this page would rather say so than let the wrong side look harder than it
 is.
 
+## What a downvote means, and what the first pass got wrong
+
+A downvote on this set does not mean the answer was wrong. It means the answer did not help the
+person who read it, and those are different failures with different causes. The largest single cause
+here is not error but aim: the answer is fluent, confident, on-topic and true, and it is answering a
+neighbouring question, or an argument the answerer had in his head, or the version of the question he
+would have preferred to be asked. The second cause is delivery. Correct answers get downvoted for
+being badly organised, anecdotal where a number was asked for, buried under a lecture about the
+asker's morals, or right in a way that leaves the reader to do the work of extracting the point.
+Neither cause is a fact about whether the claim holds, so a vote total measures fit between an answer
+and its readers, not truth, and the two come apart most sharply on exactly the answers worth keeping:
+the correct one that annoyed people.
+
+Anyone building a corpus by sorting on votes is building a corpus of communication failures with an
+unknown number of true claims inside it, and will then find what the sort selected for. The same trap
+catches the taxonomy built on top: label the downvoted set only as kinds of wrongness and you have
+assumed the conclusion the corpus exists to test, and you will report a hundred percent failure rate
+on a set that is largely correct. The test that recovers the ground truth is not popularity and not a
+list of failure modes; it is reading each answer against the question that was actually asked and
+asking whether a person who acted on it would be misled.
+
+### The schema was the defect
+
+The first labelling scheme for this set allowed `non-answer`, `dodge`, `wrong` and `cannot-tell`. It
+did not allow `correct`, so every correct answer was unrepresentable and a reader obeying it could
+only say how an item was wrong. It presumed the thing the corpus exists to test.
+
+The first pass over the 107 is published as `data/labels-wrongside.jsonl` and it is the evidence that
+the schema was the problem rather than the reader: under a scheme with no `correct`, the same reader
+that later found 70 correct answers found 4 non-answers, 3 dodges and 100 wrong. Nothing about the
+answers changed between the two passes. The option did.
+
+`data/labels-wrongside-5.jsonl` is the second pass, under `correct`, `wrong`, `dodge`, `non-answer`
+and `cannot-tell`:
+
+| verdict | first pass | second pass |
+|---|---|---|
+| correct | not representable | 70 (65.4%) |
+| wrong | 100 (93.5%) | 26 (24.3%) |
+| dodge | 3 (2.8%) | 10 (9.3%) |
+| non-answer | 4 (3.7%) | 1 (0.9%) |
+| cannot-tell | 0 | 0 |
+
+Two things about that table are honest limits rather than findings. The second pass was made by the
+same reader as the first, so it is not independent of it. And before making it, that reader had been
+told the other reader's totals (45 correct, 40 wrong, 17 dodges, 5 non-answers) without seeing its
+per-item labels, so the aggregate was in the room. The two readers still differ a great deal: 65.4%
+correct against 42.1%, and the disagreement is concentrated exactly where this page said it would be,
+on the boundary between a correct answer that is badly delivered and an answer that is wrong. Their
+per-item agreement on this stratum is the number to publish when the second reader's file is in the
+repository, as its own figure and never pooled with the 50-item sample.
+
+The boundary rule, which a third reader can apply and which the second pass used: **can you name the
+question this text answers?** If you can, and it is not the asker's question, it is a non-answer. If
+the text starts on the asker's question and leaves it, it is a dodge. A dodge is visible from the
+first line; a non-answer is not, because a non-answer is fluent, on-topic and often true.
+
+### Every rate published against the wrong side is contaminated
+
+The wrong side was defined by votes, so it was never a wrong side. On this pass 70 of the 107
+downvoted answers are correct in substance, which means a checker scored against the set can look
+competent while flagging good answers.
+
+The overlap checker in `examples/` is the worked case. Against the community's labels it catches 75
+of 107 downvoted answers (70.1%) with precision 75 of 363 (20.7%). Recomputed against the answers
+this pass calls wrong, it catches **19 of 26 (73.1%)** - and against the 70 this pass calls correct
+it rejects **48 of 70 (68.6%)**. Two thirds of its rejections inside the downvoted set fall on
+answers that are correct. Its catch rate on the wrong side was never a measure of competence; it was
+a measure of how much of the downvoted set is badly written.
+
+`python3 score.py` still scores against the community's labels, because that is the only whole-corpus
+label set this repository has. It prints the label ceiling with every score, and the README now
+carries the caveat in the same breath as the rate.
+
 ### How this classification was made, and what it is worth
 
 One reader, the same one whose labels are in `blind/labels-r1.jsonl`, read each of the 107 with the

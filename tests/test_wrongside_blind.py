@@ -37,9 +37,13 @@ class WrongSideBlind(unittest.TestCase):
 
     def test_the_schema_names_the_labels_the_reader_may_use(self):
         schema = json.loads((ROOT / "blind/wrongside.schema.json").read_text())
-        self.assertEqual(set(schema["labels"]), {"non-answer", "dodge", "wrong", "cannot-tell"})
+        self.assertEqual(set(schema["labels"]),
+                         {"correct", "wrong", "dodge", "non-answer", "cannot-tell"})
         self.assertEqual(schema["rows"], 107)
         self.assertTrue(any("not looking for rescues" in rule for rule in schema["rules"]))
+        # a classification of wrongness that cannot say "correct" manufactures the answer it wants
+        self.assertIn("correct", schema["fields"]["verdict"])
+        self.assertIn("manufactures", schema["$comment"])
 
 
 if __name__ == "__main__":
