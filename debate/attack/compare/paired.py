@@ -8,8 +8,11 @@ The real arm scores discrimination; the null arm (two answers both sources call 
 everything that is not discrimination, length and position included. A checker that scores well
 on the real arm and equally well on the null arm is reading something else.
 
-Exit 0 only if: real accuracy >= 0.75, its 95% lower bound > 0.50, the null interval contains
-0.50, the consistency rate >= 0.80, and the null arm indistinguishable from 0.50. Anything else exits 1 and says which clause failed.
+Exit 0 only if: real accuracy is above the length rule run over the same pairs, its 95% lower
+bound is above 0.50, the null arm's interval contains 0.50, and the verdict is consistent across
+the swap at least 80 percent of the time. There is no fixed accuracy threshold: the bar is the
+length rule, measured on the same pairs in the same run, because a number picked for convenience is
+what this whole exercise was about. Anything else exits 1 and says which clause failed.
 """
 import argparse, json, math, pathlib, subprocess, sys
 
@@ -56,6 +59,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checker", required=True)
     ap.add_argument("--dir", default=str(pathlib.Path(__file__).resolve().parent))
+    ap.add_argument("--baseline", default=str(pathlib.Path(__file__).resolve().parent / "bin" / "longer.py"))
     a = ap.parse_args()
     real = sorted(pathlib.Path(a.dir).glob("real-*.json"))
     null = sorted(pathlib.Path(a.dir).glob("null-*.json"))
@@ -64,8 +68,15 @@ def main():
     nh, nn, ns, nf, nl = run_arm(null, a.checker, "B", a.dir)
     rlo, rhi = report("real arm (pick the answer both readers call correct)", rh, rn, rs, rf, rl)
     nlo, nhi = report("null arm (both answers correct, expect 50%)        ", nh, nn, ns, nf, nl)
+    bh, bn, bs, bf, bl = run_arm(real, a.baseline, "B", a.dir)
+    nh2, nn2, ns2, nf2, nl2 = run_arm(null, a.baseline, "B", a.dir)
+    report("baseline: the length rule, real arm               ", bh, bn, bs, bf, bl)
+    report("baseline: the length rule, null arm               ", nh2, nn2, ns2, nf2, nl2)
+    print(f"the bar: real accuracy must be above the length rule's {bh/bn:.1%}, "
+          f"and the null arm must sit near 50%")
     fails = []
-    if rh/rn < 0.75: fails.append(f"real accuracy {rh/rn:.1%} below 0.75")
+    if rh/rn <= bh/bn:
+        fails.append(f"real accuracy {rh/rn:.1%} is not above the length rule's {bh/bn:.1%}")
     if rlo <= 0.50: fails.append(f"real lower bound {rlo:.1%} not above chance")
     if not (nlo <= 0.50 <= nhi): fails.append(f"null arm {nh/nn:.1%} differs from chance")
     if rs/rn < 0.80: fails.append(f"consistent across the swap only {rs}/{rn}: "
