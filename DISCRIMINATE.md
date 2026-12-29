@@ -43,6 +43,26 @@ the readers' disagreement across all 107 is two quantities wearing one name, whi
 defect this whole morning was about. So the tool prints the facts and says plainly that it
 cannot separate a strict grader from a blind one without a statistic the run has not earned.
 
+## The nulls, in the same frame
+
+`--nulls` runs four rules that read no words, at the grader's own rejection count, over the same
+51 judged items - the 30 both readers call correct and the 21 neither calls correct:
+
+    $ python3 discriminate.py --nulls strata/writing/runs/grader-107-groq.jsonl
+      grader                                0.6095
+      reject the longest answers            0.5286
+      reject the shortest answers           0.6095
+      reject the longest average sentence   0.4881
+      reject answers with no question mark  0.6262
+      random at the same rejection count    median 0.4881, 5-95% 0.4071-0.5690, 4.5% at or above
+
+Rejecting the shortest answers ties the grader to four places, rejecting answers with no question
+mark beats it, and 4.5 percent of random rules at the same rejection count match it. The frame is
+the one where both sides are agreed by both readers; the alternative puts the 25 answers the pass
+of record calls correct but the independent read disputes onto the incorrect side, which encodes
+one reader's judgement as truth. A null also has to run at the grader's own rejection count: a rule
+that rejects 52 where the grader rejects 65 is not a null of this grader.
+
 ## Exit codes
 
 - `0` nothing to break: the interval excludes chance and no anchored claim is contradicted.

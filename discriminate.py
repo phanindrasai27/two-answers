@@ -7,6 +7,7 @@ statistic that would separate "strict" from "blind" if the run had the precision
 for it, with its interval.
 
     python3 discriminate.py strata/writing/runs/grader-107-groq.jsonl
+    python3 discriminate.py --nulls strata/writing/runs/grader-107-groq.jsonl
     python3 discriminate.py --ceiling
     python3 discriminate.py --entry strata/writing/runs/grader-107-groq.jsonl
 
@@ -91,12 +92,58 @@ def entry(root, path):
     }
     print(json.dumps(e, indent=2)); return 0
 
+def nulls(root, path):
+    """The same frame, the same rejection count, rules that read no words."""
+    import re, statistics
+    S = label_sets(root); v = [r for r in rows(path) if "verdict" in r]
+    pos, neg = S["both readers call correct"], S["neither reader calls correct"]
+    judged = [r for r in v if r["answer_id"] in pos or r["answer_id"] in neg]
+    P = [r["answer_id"] for r in judged if r["answer_id"] in pos]
+    N = [r["answer_id"] for r in judged if r["answer_id"] in neg]
+    k = sum(1 for r in judged if r["verdict"] == "fail")
+    text = {}
+    for l in open(root/"corpus/answers.jsonl"):
+        r = json.loads(l); text[r["answer_id"]] = r.get("text", "") or ""
+    def ba(s):
+        return (sum(1 for x in P if not s[x])/len(P) + sum(1 for x in N if s[x])/len(N)) / 2
+    g = {r["answer_id"]: (1 if r["verdict"] == "fail" else 0) for r in judged}
+    gv = ba(g)
+    print(f"nulls {path.name}  frame: {len(P)} agreed-correct, {len(N)} agreed-incorrect, {k} rejections")
+    print(f"  grader                                {gv:.4f}")
+    W = {x: len(text.get(x, "").split()) for x in P+N}
+    for name, rev in (("reject the longest answers", True), ("reject the shortest answers", False)):
+        order = sorted(P+N, key=lambda x: W[x], reverse=rev); s = {x: 0 for x in P+N}
+        for x in order[:k]: s[x] = 1
+        print(f"  {name:38s}{ba(s):.4f}")
+    S2 = {}
+    for x in P+N:
+        t = text.get(x, ""); n = len(re.findall(r"[.!?]", t))
+        S2[x] = len(t.split())/n if n else 0
+    order = sorted(P+N, key=lambda x: S2[x], reverse=True); s = {x: 0 for x in P+N}
+    for x in order[:k]: s[x] = 1
+    print(f"  {'reject the longest average sentence':38s}{ba(s):.4f}")
+    Q = {x: (0 if "?" in text.get(x, "") else 1) for x in P+N}
+    print(f"  {'reject answers with no question mark':38s}{ba(Q):.4f}")
+    random.seed(1); vals = []
+    for _ in range(3000):
+        s = {x: 0 for x in P+N}
+        for x in random.sample(P+N, k): s[x] = 1
+        vals.append(ba(s))
+    vals.sort()
+    print(f"  {'random at the same rejection count':38s}median {statistics.median(vals):.4f}, "
+          f"5-95% {vals[int(.05*len(vals))]:.4f}-{vals[int(.95*len(vals))]:.4f}, "
+          f"{100*sum(1 for x in vals if x >= gv)/len(vals):.1f}% at or above the grader")
+    return 0
+
 def main(argv):
     root = pathlib.Path(".")
     args = [a for a in argv[1:] if not a.startswith("--")]
     if "--root" in argv:
         root = pathlib.Path(argv[argv.index("--root") + 1]); args = [a for a in args if a != str(root)]
     if "--ceiling" in argv: ceiling(root); return 0
+    if "--nulls" in argv:
+        if not args: print("exit 3: --nulls needs a verdicts file"); return 3
+        return nulls(root, pathlib.Path(args[0]))
     if "--entry" in argv:
         if not args: print("exit 3: --entry needs a verdicts file"); return 3
         return entry(root, pathlib.Path(args[0]))
