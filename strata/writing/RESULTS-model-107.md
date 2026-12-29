@@ -51,5 +51,53 @@ now stops on that and records it rather than sleeping through it: a run that han
 a call hides the reason and leaves a record that looks like nothing happened. So 76 of 107 is where
 Groq ends today, and the remaining 31 are a continuation after the quota resets, not a decision.
 
-**Not done:** the 31 remaining items; the same run on FreeAI, which at ~40 to 60 seconds a call
-would take roughly an hour and a half; and any third provider, which is out of scope by instruction.
+**Not done:** the 31 remaining Groq items, which wait on the daily quota; the 90 remaining FreeAI
+items, which are a continuation and are counted in the section below; and any third provider,
+which is out of scope by instruction.
+
+## FreeAI on the same 107: 17 judged, 17 rejected, 90 to go
+
+29 December 2026, 08:45 to 08:57, in a window of its own. FreeAI `auto/chat:free`, the same frozen
+prompt, the same 107 answers, `max_tokens` 10000, pace 2, `request_timeout` 150. Record:
+`runs/grader-107-freeai-partial-17.jsonl`.
+
+| measure | Groq, 76 of 107 | FreeAI, 17 of 107 |
+|---|---|---|
+| verdicts | 76 (65 reject, 11 accept) | 17 (17 reject, 0 accept) |
+| false alarms, both readers call correct | **22 of 30 judged** (38 in the set) | **5 of 5 judged** (38 in the set) |
+| false alarms, my pass of record calls correct | 41 of 51 judged (70 in the set) | 12 of 12 judged (70 in the set) |
+| false alarms, either reader calls correct | 45 of 55 judged (77 in the set) | 12 of 12 judged (77 in the set) |
+| caught, not my pass of record | 24 of 25 judged (37 in the set) | 5 of 5 judged (37 in the set) |
+| caught, neither reader calls correct | 20 of 21 judged (30 in the set) | 5 of 5 judged (30 in the set) |
+
+`strata/writing/coverage.py` prints this table from the records, with Wilson intervals on every
+rate, so no number here is retyped by hand:
+`python3 strata/writing/coverage.py runs/grader-107-groq.jsonl runs/grader-107-freeai-partial-17.jsonl`.
+
+**The false-alarm half fails for both, and FreeAI fails it differently.** Groq rejected 22 of the
+30 answers it judged that both readers call correct - a high bar. FreeAI rejected all 17 it judged,
+including the 5 both readers call correct and the 12 my pass of record calls correct, and it has
+not accepted one answer yet: that is not a high bar but an absent one, and on this slice its
+precision is 5 of 12. Both fail the clause; they are not the same failure, and they are not
+averaged.
+
+**Is the strictness the model or the task?** Two providers, two models, one prompt, and both reject
+the answers careful readers accept: Groq 73% of the agreed-correct items it judged, FreeAI 100% of
+its five. The reading that survives both is that a one-line ACCEPT or REJECT over a long, fluent,
+mostly-correct answer pulls a model toward rejection - there is something to object to in nearly
+every answer, and the prompt asks for a verdict rather than a comparison against a rubric. What
+would separate the two explanations is a provider that accepts most of the agreed-correct set;
+neither has one yet. FreeAI's five agreed-correct items are too few to set a rate against, so its
+number is reported as a count and not as a rate.
+
+**Not finished: 90 FreeAI items.** FreeAI answers this prompt in 28 to 110 seconds a call, measured
+across the run; 107 items is about an hour of wall time against a 35-minute run window. The record
+is append-only and resumes by id, so the 90 are a continuation and not a rerun, and the three error
+rows (two items that hit the token budget with no answer, one transport failure) are retried by the
+next pass rather than counted as verdicts.
+
+**Two record notes.** `request_timeout` is per provider and written into the run row: 45 seconds
+for Groq, 150 for FreeAI, because a 45-second socket cut calls that were going to answer. It was
+raised before this run's first verdict, so the run is one run. Four items were asked twice in the
+first minutes by two processes racing over one file; both asks returned the same verdict, the
+duplicate rows are dropped from the record and kept beside it as `grader-107-freeai-dups.jsonl`.
