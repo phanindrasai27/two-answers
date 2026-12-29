@@ -141,7 +141,7 @@ def prompt_for(item: dict, qs: dict) -> str:
 def dry_run() -> int:
     qs = questions()
     problems = []
-    for item in pool:
+    for item in items():
         prompt = prompt_for(item, qs)
         if len(prompt) > PROMPT_CHARS:
             problems.append(f"{item['id']}: prompt is {len(prompt)} characters, over {PROMPT_CHARS}")
