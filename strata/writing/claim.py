@@ -108,7 +108,9 @@ def main():
                 r = json.loads(line)
                 # A row that answered NONE is done: span is present and null. Only an error row
                 # is retried, and a pass that re-asks a NONE burns a call against a hard quota.
-                if r.get("answer_id") and "span" in r and "error" not in r:
+                # Done means the model actually answered. An empty content with
+                # finish_reason=length is a truncation, not an answer, and must be re-asked.
+                if r.get("answer_id") and r.get("raw") and "error" not in r:
                     done.add(r["answer_id"])
     fresh = not path.exists() or not path.read_text().strip()
     out = open(path, "a", encoding="utf-8")
@@ -138,6 +140,15 @@ def main():
             ch = payload["choices"][0]
             text = (ch["message"].get("content") or "").strip()
             span, why = parse(text)
+            if not text and ch.get("finish_reason") == "length":
+                # The reasoning route can spend the whole budget before answering. Recorded as
+                # an error so the item is re-asked, never as a verdict about the answer.
+                out.write(json.dumps({"answer_id": item["answer_id"], "provider": a.provider,
+                                      "error": "truncated: empty content at finish_reason=length",
+                                      "max_tokens": spec["max_tokens"],
+                                      "tokens": (payload.get("usage") or {}).get("total_tokens", 0)}) + "\n")
+                out.flush(); print(f"  {item['answer_id']} truncated at {spec['max_tokens']} tokens")
+                continue
             out.write(json.dumps({"answer_id": item["answer_id"], "provider": a.provider,
                                   "model": spec["model"], "span": span, "why": why,
                                   "raw": text[:600], "finish_reason": ch.get("finish_reason"),
