@@ -92,8 +92,10 @@ def main():
     # FreeAI answers one item in 28 to 110 seconds. Sharding runs disjoint slices in parallel
     # processes; the record stays one file and resume-by-id makes the slices independent.
     ap.add_argument("--shard", default="0/1")
+    ap.add_argument("--max-tokens", type=int, default=None)
     a = ap.parse_args()
-    spec = PROVIDERS[a.provider]
+    spec = dict(PROVIDERS[a.provider])
+    if a.max_tokens: spec["max_tokens"] = a.max_tokens
     key = pathlib.Path(a.key_file).read_text().strip()
     items, qs = pool()
     k, n = (int(x) for x in a.shard.split("/"))
