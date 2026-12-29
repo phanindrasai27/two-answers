@@ -48,6 +48,7 @@ PROVIDERS = {
         "endpoint": "https://api.groq.com/openai/v1/chat/completions",
         "model": "openai/gpt-oss-120b",
         "max_tokens": 800,
+        "timeout": 45,
     },
     "freeai": {
         "endpoint": "https://www.freeai.com/api/v1/chat/completions",
@@ -59,13 +60,18 @@ PROVIDERS = {
         # choice is recorded here rather than in a transcript.
         "model": "auto/chat:free",
         "max_tokens": 10000,
+        # FreeAI answers in 28 to 60 seconds on this prompt, so a 45-second socket timeout cuts
+        # calls that were going to answer. Raised before the 107-item run started, not during it,
+        # and written into the run row: a transport timeout is not an instrument, but a run whose
+        # timeout changed halfway through is not one run.
+        "timeout": 150,
     },
 }
 MAX_TOKENS = 800
 PACE_SECONDS = 7
 # A request that hangs is not a verdict: it is recorded as a timeout and the run moves on, so a
 # stalled provider shows up in the record instead of stalling the whole set.
-REQUEST_TIMEOUT = 45
+REQUEST_TIMEOUT = 45  # the default, for a provider that does not name its own
 MAX_RETRY_WAIT = 120
 PROMPT_CHARS = 6000
 
@@ -237,6 +243,7 @@ def run(record: str, budget: int, provider: str, key_file: str, only=None,
         out.write(json.dumps({"record": "run", "provider": provider, "model": spec["model"],
                               "endpoint": spec["endpoint"], "prompt_chars": PROMPT_CHARS,
                               "max_tokens": spec.get("max_tokens", MAX_TOKENS),
+                              "request_timeout": spec.get("timeout", REQUEST_TIMEOUT),
                               "item_set": item_set, "pace_seconds": pace,
                               "answer_cap": ANSWER_CAP if item_set == "wrongside" else None,
                               "items": len(pool)}) + "\n")
@@ -259,7 +266,7 @@ def run(record: str, budget: int, provider: str, key_file: str, only=None,
             "Authorization": "Bearer " + key, "Content-Type": "application/json",
             "User-Agent": "writing-stratum-grader/0.2"})
         try:
-            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as handle:
+            with urllib.request.urlopen(request, timeout=spec.get("timeout", REQUEST_TIMEOUT)) as handle:
                 payload = json.loads(handle.read())
                 choice = payload["choices"][0]
                 answer = choice["message"].get("content", "")
