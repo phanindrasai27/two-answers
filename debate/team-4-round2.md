@@ -26,15 +26,9 @@ All four fixes - falsifiers per cell, three strangers with a rule, a paired forc
 
 ## 4. The two conflicts nobody has settled
 
-**38 is the intersection.** The record calls 70 of 107 correct, the independent read 45, they share 38, the union is 77:
+**38 is the intersection.** `data/labels-wrongside-5.jsonl` calls 70 of the 107 correct, `blind/labels-r2-wrongside.jsonl` calls 45, their correct sets intersect at 38 and unite at 77. `python3 strata/writing/coverage.py strata/writing/runs/*.jsonl` prints exactly that on its first line: sets: both 38, pass of record 70, union 77. Teams 1 and 3 are wrong, team 2 is right, and the corpus already knew.
 
-```
-python3 -c "import json;v=lambda x:x.get('verdict') or x.get('label');A={x['item_id']:v(x) for x in map(json.loads,open('data/labels-wrongside-5.jsonl'))};B={x['item_id']:v(x) for x in map(json.loads,open('blind/labels-r2-wrongside.jsonl'))};ac={i for i in A if A[i]=='correct'};bc={i for i in B if B[i]=='correct'};print(len(ac),len(bc),len(ac&bc),len(ac|bc))"
-```
-
-Teams 1 and 3 are wrong, team 2 is right, and `strata/writing/coverage.py` already prints all three denominators, so the corpus knew.
-
-**The different-question objection weakens the verdict, it does not invalidate it.** The verdict holds under every denominator, including the strictest set where both readers agree. What it invalidates is the rate as evidence of reading rather than of threshold: Groq rejected 65 of 76, 85% of everything it saw, against a 64% base rate, so 66% precision is what flagging everything buys. That is `undone/docs/guide.md`'s wall, reproduced on the answer corpus. What settles it is threshold-free: team 2's paired forced choice, or an ROC over the accept/reject margin, both-call-correct against neither-calls-correct. A rate cannot separate strict from blind. A pair can.
+**The different-question objection weakens the verdict, it does not invalidate it.** It holds under every denominator, including the strictest set where both readers agree. What it invalidates is the rate as evidence of reading rather than of threshold: Groq rejected 65 of 76, 85% of everything it saw, against a 64% base rate, so its 66% precision is what flagging everything buys. That is `undone/docs/guide.md`'s wall, reproduced on the answer corpus. What settles it is threshold-free: team 2's paired forced choice, or an ROC over the accept/reject margin, both-call-correct against neither-calls-correct. A rate cannot separate strict from blind. A pair can.
 
 ## 5. The one thing I would now build instead
 
