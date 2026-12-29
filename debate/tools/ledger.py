@@ -39,16 +39,18 @@ def main():
 
     # 2. evidence/control/README.md:89 the basis-control reading
     line = stated(fam/"evidence/control/README.md", 89)
-    want = re.search(r"\((\d+)/(\d+)", line)
-    rc, out = run(["python3", "control/score.py"], fam/"evidence")
-    checkers = re.findall(r"checker: (\S+)[\s\S]*?catch rate\s+(\d+)/(\d+)", out)
-    names = [c[0] for c in checkers]
-    committed = subprocess.run(["git", "ls-files"], cwd=fam/"evidence", capture_output=True, text=True).stdout
-    if not any(v in committed for v in ("verdict", "reading")):
-        reds.append(("evidence/control/README.md:89",
-                     f"states {want.group(1)}/{want.group(2)} caught for basis-control@v5-one-rule",
-                     f"`python3 control/score.py` prints only {', '.join(f'{n} {c}/{t}' for n,c,t in checkers)}; no verdict file is committed, so no command in this repository prints the stated number",
-                     "cd evidence && python3 control/score.py"))
+    want = [(int(a), int(b)) for a, b in re.findall(r"(\d+)/(\d+),", line)]
+    reading = fam/"evidence/control/readings/basis-control-v5-one-rule.json"
+    if not reading.exists():
+        reds.append(("evidence/control/README.md:89", f"states {want[0][0]}/{want[0][1]} caught, {want[1][0]}/{want[1][1]} flagged, {want[2][0]}/{want[2][1]} precision",
+                     "no verdict file is committed, and `python3 control/score.py` alone prints only the three reference checkers", "cd evidence && python3 control/score.py"))
+    else:
+        rc, out = run(["python3", "control/score.py", "--checker", "control/readings/basis-control-v5-one-rule.json"], fam/"evidence")
+        got = [tuple(map(int, m)) for m in re.findall(r"(?:catch rate|false-alarm rate|precision)\s+(\d+)/(\d+)", out)]
+        if got != want:
+            reds.append(("evidence/control/README.md:89", f"states {want}", f"`score.py --checker control/readings/basis-control-v5-one-rule.json` prints {got}", "cd evidence && python3 control/score.py --checker control/readings/basis-control-v5-one-rule.json"))
+        else:
+            print(f"GREEN  evidence/control/README.md:89  {want[0][0]}/{want[0][1]}, {want[1][0]}/{want[1][1]}, {want[2][0]}/{want[2][1]} re-derived from the committed verdicts")
 
     # 3. two-answers RESULTS-model-107.md:23 "precision is 24 of 46"
     line = stated(ta/"strata/writing/RESULTS-model-107.md", 23)
