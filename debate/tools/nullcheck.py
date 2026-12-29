@@ -65,18 +65,36 @@ def main():
     best_short = max((ba({i: j < k for j, i in enumerate(asc)}), k) for k in range(len(items) + 1))
     best, direction = (best_short, "shortest") if best_short[0] > best_long[0] else (best_long, "longest")
     diff = ba(base) - best[0]
-    rng = random.Random(7); boots = []
+    rng = random.Random(7)
+    from collections import Counter
+    d_long, d_short, d_max = [], [], []
     for _ in range(a.boot):
-        s = [rng.choice(items) for _ in items]
-        w = [i for i in s if i not in correct]
-        def ba_s(flags):
-            t = sum(1 for i in w if flags[i]) / max(1, len(w))
-            n = sum(1 for i in s if i in correct and not flags[i]) / max(1, len(s) - len(w))
+        samp = Counter(rng.choice(items) for _ in items)
+        uniq = list(samp)
+        w = [i for i in uniq if i not in correct]
+        c = [i for i in uniq if i in correct]
+        tw = sum(samp[i] for i in w)
+        tc = sum(samp[i] for i in c)
+        if not tw or not tc:
+            continue
+        def ba_w(flags):
+            t = sum(samp[i] for i in w if flags[i]) / tw
+            n = sum(samp[i] for i in c if not flags[i]) / tc
             return (t + n) / 2
-        o = sorted(s, key=lambda i: -feat[i])
-        b2 = max(ba_s({i: j < k for j, i in enumerate(o)}) for k in range(len(s) + 1))
-        boots.append(ba_s({i: got[i] for i in s}) - b2)
-    boots.sort(); lo, hi = boots[int(.025 * len(boots))], boots[int(.975 * len(boots))]
+        cb = ba_w({i: got[i] for i in uniq})
+        o = sorted(uniq, key=lambda i: -feat[i])
+        bl = max(ba_w({i: j < k for j, i in enumerate(o)}) for k in range(len(o) + 1))
+        s2 = sorted(uniq, key=lambda i: feat[i])
+        bs = max(ba_w({i: j < k for j, i in enumerate(s2)}) for k in range(len(s2) + 1))
+        d_long.append(cb - bl)
+        d_short.append(cb - bs)
+        d_max.append(cb - max(bl, bs))
+    def ci(v):
+        v = sorted(v)
+        return v[int(.025 * len(v))], v[int(.975 * len(v))], sum(v) / len(v)
+    lo_l, hi_l, m_l = ci(d_long)
+    lo_s, hi_s, m_s = ci(d_short)
+    lo, hi, m_max = ci(d_max)
 
     passed = [i for i in items if not got[i]]
     admitted_wrong = [i for i in passed if i not in correct]
@@ -92,7 +110,10 @@ def main():
           f"{direction}), against {best_long[0]:.4f} the other way")
     if abs(best[0] - ba(base)) < 5e-5:
         print("             it ties the checker exactly at that threshold")
-    print(f"difference   {diff:+.4f}   95% interval [{lo:+.4f}, {hi:+.4f}]  ({a.boot} bootstrap draws)")
+    print(f"difference   {diff:+.4f}   ({a.boot} draws, resampled with replacement; per-draw max is the null claimed above)")
+    print(f"  interval   per-draw max of both directions  [{lo:+.4f}, {hi:+.4f}]  mean {m_max:+.4f}   <- reported")
+    print(f"             longest only                     [{lo_l:+.4f}, {hi_l:+.4f}]  mean {m_l:+.4f}")
+    print(f"             shortest only                    [{lo_s:+.4f}, {hi_s:+.4f}]  mean {m_s:+.4f}")
     kk0 = sum(1 for i in items if got[i])
     fixed_long = ba({i: j < kk0 for j, i in enumerate(order)})
     fixed_short = ba({i: j < kk0 for j, i in enumerate(asc)})

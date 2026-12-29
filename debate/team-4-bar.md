@@ -10,7 +10,10 @@ frame        agreed: 30 both-correct against 21 neither-correct
 checker      balanced accuracy 0.6095  (51 judged)
 null (length) balanced accuracy 0.6095  at its best threshold (reject the 42 shortest), against 0.5738 the other way
              it ties the checker exactly at that threshold
-difference   +0.0000   95% interval [-0.1250, +0.1346]  (2000 bootstrap draws)
+difference   +0.0000   (2000 draws, resampled with replacement; per-draw max is the null claimed above)
+  interval   per-draw max of both directions  [-0.1591, +0.0671]  mean -0.0407   <- reported
+             longest only                     [-0.1250, +0.1346]  mean +0.0097
+             shortest only                    [-0.1500, +0.1095]  mean -0.0170
 null at the checker's own count (42 of 51): longest 0.5286, shortest 0.6095   (the published convention)
 as a filter  per 100 items: 17.6 reviews skipped, 2.0 wrong answers admitted unreviewed
 break-even   at 5 minutes a review, 88 minutes saved against 2.0 escaped wrong answers
@@ -19,6 +22,8 @@ verdict      not established: the null is inside the interval
 ```
 
 **My headline changes.** Not "+0.0036 against 0.5971" but: the checker's 0.6095 is tied exactly by a rule that rejects the 42 shortest answers. The tie is in the statistic, not in the verdicts - the two rules disagree on 12 of the 51 items and land on the same TPR 0.952 and TNR 0.267. Word count ties it the same way (it orders the items identically); average sentence length reaches 0.5500; flagging every answer with a question mark reaches 0.3738; and a random rule rejecting 42 of 51 does as well or better **1 time in 22** (mean 0.5001, 95th percentile 0.5690, 4.5% at or above the checker).
+
+**The interval bug, fixed 29 December (issue #2).** The point estimate reported the null's best direction while the bootstrap rebuilt only the longest one, and the resample silently dropped duplicates. Both are fixed: the resample now carries multiplicities, and the reported interval is the per-draw max of both directions, which is the null the point estimate claims. All three intervals print beside each other. The verdict is unchanged - not established - and it is now stronger, because under the null actually claimed the mean draw favours the null (-0.0407) rather than the checker. My longest-only and shortest-only intervals reproduce the reviewer's numbers exactly (+0.0097 and -0.0170 mean), which is how I know the resampling is right.
 
 **Both discrepancies are reconciled in the tool, and neither was an error.** Reject-the-longest is 0.5286 at the checker's own rejection count of 42, which is team two's 0.529 and team three's 0.5286; my 0.5738 was the same rule given its own best threshold, the more generous comparison for the null. The tool prints both lines. The question-mark figure is the same rule with the sign flipped: 0.3738 rejecting answers that contain a question mark, 0.6262 rejecting those that contain none, and 1 - 0.3738 = 0.6262 exactly.
 
