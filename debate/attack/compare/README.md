@@ -7,7 +7,8 @@ sides are fine and any signal is length or position.
 
     python3 debate/attack/compare/pairs_run.py --arm real --log /tmp/pairs-real.jsonl
     python3 debate/attack/compare/pairs_run.py --arm null --log /tmp/pairs-null.jsonl
-    python3 debate/attack/compare/paired.py --checker debate/attack/compare/bin/model.py   # both arms, scored
+    GROQ_KEY_FILE=~/.groq-key python3 debate/attack/compare/paired.py \
+        --checker debate/attack/compare/bin/model.py      # both arms, scored; the key file is required
 
 Each pair is asked twice with the letters swapped, so a checker that reads position is caught, and
 the run prints three numbers beside accuracy: how often it picked the answer shown first, how often
