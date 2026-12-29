@@ -4,6 +4,12 @@
 answers that make up the wrong side of this corpus. This is the second clause of the pass line: at
 most one false alarm on the answers two readers call correct.
 
+**Five numbers in this file were corrected on 29 December, in place and marked.** The precision in
+the third paragraph, the token count in the table, FreeAI's precision on its first slice, and two
+counts in the FreeAI-49 snapshot. Each correction sits beside the sentence it corrects, with the
+command that recomputes it. None of the five changes the verdict, and two of them - the two
+precisions - were wrong in the direction that flatters the grader.
+
 **It fails, and not narrowly.** Of the 30 items judged so far that both readers call correct, Groq
 rejected **22**. On the 51 judged items my own pass of record calls correct, it rejected **41**. On
 the 25 judged items that pass calls wrong, a dodge or a non-answer, it caught **24**.
@@ -16,6 +22,12 @@ the 25 judged items that pass calls wrong, a dodge or a non-answer, it caught **
 | caught, wrong/dodge/non-answer | 24 of 25 judged (37 in the set) |
 | tokens | 107-call run, ~650 per call |
 
+**Corrected the same day: tokens are 696 per call on average, 52,891 across the 76 verdicts**, not
+~650. Nothing printed that figure, so it was an impression with a number's clothes on. It is now a
+command:
+`python3 -c "import json;v=[json.loads(l) for l in open('strata/writing/runs/grader-107-groq.jsonl') if l.strip()];t=[r['tokens'] for r in v if 'verdict' in r];print(len(t),sum(t),round(sum(t)/len(t)))"`
+prints `76 52891 696`.
+
 **The verdict does not depend on the 31 items not yet run.** The clause allows one false alarm; 22
 have already been recorded. Finishing the run cannot bring it back under the line.
 
@@ -25,6 +37,14 @@ and rejects 22 of 30 answers two readers call correct: on this stratum precision
 measurements together say something the eight could not: the model errs toward rejection when the
 answer is long, fluent and mostly right, which is exactly the population this corpus's wrong side
 turns out to be - 70 of the 107 downvoted answers are correct in substance on my pass of record.
+
+**Corrected the same day: the precision in that paragraph is 24 of 65, 36.9 percent, not 24 of 46.**
+The 24 is a caught count on the pass of record's wrong side; the 22 it was divided by is a
+false-alarm count on the agreed-correct set. Those are two partitions of the 76 judged items, so 52
+percent is a ratio of two populations and belongs to neither. On the pass of record, the partition
+the run reports, precision is **24 of 65, 36.9 percent** (95% 26.2 to 49.1); on the agreed sets it
+is 20 of 42, 47.6 percent. `python3 strata/writing/precision.py runs/grader-107-groq.jsonl` prints
+both, and the script is new today because the figure had no command behind it.
 
 **A defect in the pass line, found by running the clause rather than by reading it.** The clause
 said "at most one false alarm on the **67** answers two readers called correct". **No label file
@@ -81,6 +101,11 @@ not accepted one answer yet: that is not a high bar but an absent one, and on th
 precision is 5 of 12. Both fail the clause; they are not the same failure, and they are not
 averaged.
 
+**Corrected the same day: precision on that slice is 5 of 17, 29.4 percent.** "5 of 12" is the
+caught count over the false-alarm count, which is not a precision - a precision's denominator
+includes the caught items. `python3 strata/writing/precision.py runs/grader-107-freeai-partial-17.jsonl`
+prints 5/17 on the pass of record and 5/10 on the agreed sets.
+
 **Is the strictness the model or the task?** Two providers, two models, one prompt, and both reject
 the answers careful readers accept: Groq 73% of the agreed-correct items it judged, FreeAI 100% of
 its five. The reading that survives both is that a one-line ACCEPT or REJECT over a long, fluent,
@@ -111,6 +136,16 @@ correction is in the record rather than in a transcript: it does accept, rarely 
 and both of those are answers two careful readers call correct, which is the one place its
 acceptance was safe. The clause still fails by a wide margin: 14 false alarms against a line of
 one, on 16 of the 38 items that make up its denominator.
+
+**Corrected the same day: two counts in that snapshot are stale, and one of them is two snapshots
+blended.** Recomputed at 49 verdicts the record holds **7 error rows on 5 distinct items**
+(`a-102013` three times), and `coverage.py` reports the 5 items rather than the 7 rows. The file's
+"5 error rows on 3 items" is the 49-snapshot item count joined to the 17-snapshot row count, which
+had 3 rows on 2 items. Second: "of the 33 it judged that neither reader calls correct it rejected
+33" attaches the union's rejection count to the neither set, which has 30 items and cannot have 33
+judged. The counts that hold: of the 35 it judged that either reader calls correct it rejected 33,
+and of the 14 it judged that neither calls correct it rejected 14.
+`python3 strata/writing/coverage.py runs/grader-107-freeai-partial-49.jsonl` prints the row.
 
 ## Three sentences the record did not carry
 
