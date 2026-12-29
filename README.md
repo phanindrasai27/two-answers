@@ -23,7 +23,9 @@ written by us.
 - **What has not.** No model has been run on the comparison in `debate/attack/compare/`: 32 real
   pairs, 31 null pairs, 126 calls, and no provider in this repository. The one rule there that
   clears the bar, at 71.9%, was fitted on the same pairs it is scored on, and `MUTATIONS.md` says
-  so in the file rather than leaving it to a reader.
+  so in the file rather than leaving it to a reader. Running the model arm needs `GROQ_KEY_FILE`
+  pointing at a file that holds the key, and `bin/model.py` exits with that requirement if it is
+  unset.
 - **What would move it.** A third reader on the 50-item sample, a checker that clears the bar for a
   reason that is not length, and items written by someone who has not read the stratum. Each one is
   a file and a command in [CONTRIBUTING.md](CONTRIBUTING.md).
