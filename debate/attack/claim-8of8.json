@@ -1,0 +1,2 @@
+{"claim": "the grader catches 8 of 8 with precision 8 of 8",
+ "command": ["python3", "strata/writing/grader.py", "--dry-run"]}

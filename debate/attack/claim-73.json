@@ -1,0 +1,2 @@
+{"claim": "the grader rejects 73.3% of the answers two careful readers call correct",
+ "command": ["python3", "strata/writing/coverage.py", "strata/writing/runs/grader-107-groq.jsonl"]}
