@@ -33,15 +33,33 @@ class TheDryRunProvesTheMachinery(unittest.TestCase):
 
 
 class ItRefusesWithoutAKey(unittest.TestCase):
-    def test_no_key_is_exit_2_and_no_file(self):
+    def test_no_key_file_is_exit_2_and_no_file(self):
         target = ROOT / "strata/writing/.never-written.jsonl"
         if target.exists():
             target.unlink()
-        env = {k: v for k, v in os.environ.items() if k != "GROQ_API_KEY"}
-        result = run("--record", str(target), env=env)
+        result = run("--record", str(target))
         self.assertEqual(result.returncode, 2)
-        self.assertIn("GROQ_API_KEY is not set", result.stderr)
+        self.assertIn("pass --key-file", result.stderr)
         self.assertFalse(target.exists(), "a refused run must not leave a file that looks like one")
+
+    def test_a_key_file_that_does_not_exist_is_exit_2(self):
+        result = run("--record", "/tmp/never.jsonl", "--key-file", "/tmp/no-such-key-file")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no key file", result.stderr)
+
+    def test_the_key_is_never_accepted_on_a_command_line(self):
+        # There is no --key option at all: the only way in is a path, so a key cannot end up in
+        # argv, in a transcript, or in a shell history.
+        source = GRADER.read_text(encoding="utf-8")
+        self.assertNotIn('"--key"', source)
+        self.assertIn('"--key-file"', source)
+
+    def test_both_providers_are_named_in_the_file(self):
+        source = GRADER.read_text(encoding="utf-8")
+        self.assertIn('"groq"', source)
+        self.assertIn('"freeai"', source)
+        self.assertIn("api.groq.com", source)
+        self.assertIn("freeai.com/api/v1", source)
 
 
 class ThePassLineIsInTheFile(unittest.TestCase):
