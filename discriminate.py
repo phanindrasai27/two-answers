@@ -33,8 +33,8 @@ BAR_TOKEN = "balanced accuracy"
 CLAIMS = {
     "grader-107-groq.jsonl": ("strata/writing/RESULTS-model-107.md", 22,
         "'The shape of the failure is a strict grader, not a blind one'"),
-    "grader-107-freeai-partial-49.jsonl": ("strata/writing/RESULTS-model-107.md", 84,
-        "'Is the strictness the model or the task?'"),
+    "grader-107-freeai-partial-49.jsonl": ("strata/writing/RESULTS-model-107.md", 58,
+        "'FreeAI on the same 107: 17 judged, 17 rejected' - a reject rate quoted as a result"),
 }
 
 def rows(p): return [json.loads(l) for l in open(p) if l.strip()]
