@@ -44,3 +44,18 @@ That the quoted span is the false one. A model that wants to reject can quote a 
 reject on it; checking that would need a second judge, which is the thing under test. So a pass here
 means the shape stopped rejections with nothing to point at. It does not mean the model found the
 right sentence, and the result is reported with that limit beside it rather than under it.
+
+## How the run is executed, recorded rather than left in a transcript
+
+FreeAI answered this prompt in 28 to 110 seconds a call during the morning of 29 December and in
+two to five minutes a call by that evening, so a single stream over 107 items did not fit the time
+available before the 31 December report. From 21:41 on the 29th the run is executed as **two
+parallel streams over disjoint id sets**, each item asked once, same prompt, same provider, same
+`max_tokens`, same answer cap. Nothing about the instrument changed; the streams are disjoint by
+construction (`--only` over alternating ids of the unjudged set), so no item can be asked twice, and
+the record is append-only and resumes by id.
+
+This does not change what the run measures. It does change one thing that is worth stating: the
+provider sees two concurrent requests rather than one, so if a rate limit ever bites, it bites both
+streams. A slow run is reported as slow, and an unfinished run is reported as unfinished with its
+count judged - neither is a reason to move the line.
