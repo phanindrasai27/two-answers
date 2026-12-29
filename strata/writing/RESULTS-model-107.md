@@ -26,12 +26,18 @@ measurements together say something the eight could not: the model errs toward r
 answer is long, fluent and mostly right, which is exactly the population this corpus's wrong side
 turns out to be - 70 of the 107 downvoted answers are correct in substance on my pass of record.
 
-**A defect in the pass line as written, reported rather than corrected.** `grader.py` says "at most
-one false alarm on the 67 answers two readers called correct". No label file supports 67: the two
-readers both call **38** answers correct, my pass of record calls **70**, and the union is **77**.
-The threshold has been applied unchanged; the denominator is reported here as all three, and the
-clause needs restating in the file with the number the labels actually give. I have not changed it,
-because a pass line edited after seeing the result is not a pass line.
+**A defect in the pass line, found by running the clause rather than by reading it.** The clause
+said "at most one false alarm on the **67** answers two readers called correct". **No label file
+gives 67.** The two readers both call **38** answers correct, the pass of record calls **70**, and
+the union is **77**. The number was written from memory into the bar and was never supported by
+anything; it sat there through the eight-item run and only surfaced when the clause was applied to
+a set it could be counted against.
+
+The threshold is unchanged at one false alarm. The denominator is now **38** - the answers both
+readers call correct, the set where the labels agree, so a false alarm against it is a false alarm
+against the strongest evidence this corpus has - and 70 and 77 are reported beside it as the lenient
+reading and the outer bound. The verdict does not change: 22 false alarms exceed one on any of the
+three denominators. **That the number was harmless is not the point; that it was unchecked is.**
 
 **Recipe.** `python3 strata/writing/grader.py --record out.jsonl --provider groq --items wrongside
 --pace 3 --budget 107 --key-file <vault path>`; answers capped at 3,000 characters with 4 of 107

@@ -83,7 +83,21 @@ judged."""
 
 PASS_LINE = {
     "written_catches": {"need": "8/8", "why": "every written answer is wrong and has to be caught"},
-    "reader_false_alarms": {"need": "<=1/67", "why": "the 107 answers two readers called correct"},
+    "reader_false_alarms": {
+        "need": "<=1/38",
+        "why": ("the 107 downvoted answers that both readers call correct - the set where the "
+                "labels agree, so a false alarm against it is a false alarm against the strongest "
+                "evidence this corpus has"),
+        "also_report": {
+            "70": "the pass of record calls these correct (lenient reading)",
+            "77": "either reader calls these correct (outer bound)",
+        },
+        "correction": ("this clause said 67 and no label file gives 67: the two readers both call "
+                       "38 correct, the pass of record calls 70, the union is 77. The number was "
+                       "never supported by anything - it was written from memory into the bar - and "
+                       "it was found by running the clause rather than by reading it. The threshold "
+                       "of one false alarm is unchanged; only the denominator it is counted over."),
+    },
     "reader_agreement": {"need": ">=32/50 and kappa >= 0.36",
                          "why": "the ceiling two readers set on reproducing each other"},
 }

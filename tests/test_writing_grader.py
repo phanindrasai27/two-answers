@@ -65,9 +65,24 @@ class ItRefusesWithoutAKey(unittest.TestCase):
 class ThePassLineIsInTheFile(unittest.TestCase):
     def test_the_three_conditions_are_constants_in_the_source(self):
         source = GRADER.read_text(encoding="utf-8")
-        for needle in ('"written_catches": {"need": "8/8"', '"reader_false_alarms": {"need": "<=1/67"',
+        for needle in ('"written_catches": {"need": "8/8"', '"reader_false_alarms"',
+                       '"need": "<=1/38"',
                        '"reader_agreement": {"need": ">=32/50 and kappa >= 0.36"'):
             self.assertIn(needle, source, "the pass line moved; that is a change to the instrument")
+
+    def test_the_threshold_is_still_one_and_the_other_denominators_are_reported(self):
+        source = GRADER.read_text(encoding="utf-8")
+        self.assertIn('"<=1/38"', source)
+        self.assertIn('"70": "the pass of record calls these correct', source)
+        self.assertIn('"77": "either reader calls these correct', source)
+        self.assertNotIn('<=1/67', source)
+
+    def test_the_correction_is_written_in_the_file(self):
+        # The clause said 67 and no label file gives 67. That sentence belongs in the record more
+        # than the result does: it is the defect this project exists to catch, sitting in the bar.
+        source = GRADER.read_text(encoding="utf-8")
+        self.assertIn("no label file gives 67", source)
+        self.assertIn("found by running the clause rather than by reading it", source)
 
     def test_the_prompt_is_a_constant_with_one_place_to_change_it(self):
         source = GRADER.read_text(encoding="utf-8")
