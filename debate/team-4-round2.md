@@ -4,7 +4,7 @@
 
 ### Team 1
 
-Its claim: the 7-of-18 reading "is in no table". It checked `basis/docs/control.md`, which does stop at v5 (6 of 17). The reading is in a table one repository over: `evidence/control/README.md`, version row 6, 7 of 18 caught, 0 of 15 flagged, precision 7 of 7, corpus `a96b62793805`, policy `control-policy/4`. The number is supported. What team 1 found is that basis's own doc is stale against a corpus it cites: real, and smaller.
+Its claim: the 7-of-18 reading "is in no table". It checked `basis/docs/control.md`, which does stop at v5 (6 of 17). The reading is in a table one repository over: `evidence/control/README.md`, version row 6, 7 of 18 caught, 0 of 15 flagged, precision 7 of 7, corpus `a96b62793805`, policy `control-policy/4`. The number is supported; what team 1 found is that basis's doc is stale against a corpus it cites - real, and smaller.
 
 ### Team 2
 
@@ -12,17 +12,17 @@ Its cut of `data/labels-wrongside-5.jsonl` takes the false-alarm arithmetic with
 
 ### Team 3
 
-The grid's artifact exists: `basis/docs/principles.json`, 30 KB, the file team 1 reads with `jq` to get 64 quote cells. Its cut of "101 of 104" rests on not finding it, and its point (a) repeats the 38 error below.
+The grid's artifact exists: `basis/docs/principles.json`, 30 KB, the file team 1 reads with `jq` to get 64 quote cells. Its cut of "101 of 104" rests on not finding it, and its point (a) repeats the 38 error.
 
 ## 2. What I concede
 
-Team 1's four scorers in `undone/results/matrix.md` are real and I wrote as if none had been run: claim_only 0/68, scope_guard 1/68, test_weakening 1/68, compile_guard 0/68, against 54 clean. All four are our own rules, so the concession is narrow, but it kills my sentence as written. Corrected: no outsider has scored a checker of their own against it.
+Team 1's four scorers in `undone/results/matrix.md` are real and I wrote as if none had been run: claim_only 0/68, scope_guard 1/68, test_weakening 1/68, compile_guard 0/68, against 54 clean. All four are our own rules, so the concession is narrow, but it kills my sentence. Corrected: no outsider has scored a checker of their own against it.
 
 Team 2's 45-of-107 read is the only act here done by someone who did not write the thing, and it moved the headline from 42% to 65%. That changes my mind about why a stranger comes: the work a stranger actually did was a bounded task with a rule to apply, not a measurement of their own system. I withdraw "no reason a stranger should care" and replace it: the reason is the rule, not the ladder.
 
 ## 3. What all four of us are wrong about together
 
-All four fixes - falsifiers per cell, three strangers with a rule, a paired forced choice, one installable command - are moves on internal correctness, and each assumes a better-measured artifact reaches further. Nobody tested that. The observed population is 60 outside contacts, 31 issues and 29 merged pull requests (`tools github list-issues --state all`, `is:pr is:merged -author:phanindrasai27`), arriving at repositories with zero stars and zero watchers. Discovery is the binding constraint, not rigour, and not one of our four proposals touches discovery. The untested assumption under all four positions is that reach follows quality. Here it has never followed anything: the only doors anyone came through were a package index and a `good first issue` label.
+All four fixes - falsifiers per cell, three strangers with a rule, a paired forced choice, one installable command - are moves on internal correctness, and each assumes a better-measured artifact reaches further. Nobody tested that. The observed population is 60 outside contacts, 31 issues and 29 merged pull requests (`tools github list-issues --state all`, `is:pr is:merged -author:phanindrasai27`), arriving at repositories with zero stars and zero watchers. Discovery is the binding constraint, not rigour, and none of the four proposals touches discovery. The untested assumption is that reach follows quality. Here the only doors anyone came through were a package index and a `good first issue` label.
 
 ## 4. The two conflicts nobody has settled
 
