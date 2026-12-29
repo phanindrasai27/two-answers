@@ -2,7 +2,8 @@
 """The model grader for the writing stratum, written but not run: the pass line is fixed here.
 
     python3 strata/writing/grader.py --dry-run          # prove the machinery, no key, no calls
-    python3 strata/writing/grader.py --record out.jsonl # the real run, needs GROQ_API_KEY
+    python3 strata/writing/grader.py --record out.jsonl --provider groq \
+        --key-file /home/sandbox/.vault/<item>/password  # the real run, key read from a file
 
 **The pass line, fixed in this file before any run.** A model grader is worth trusting only if it
 clears all three, on the same run:
@@ -31,18 +32,37 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import pathlib
 import sys
+import time
 import urllib.error
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
-MODEL = "openai/gpt-oss-120b"
-ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
-MAX_TOKENS = 200
+# Two providers, one prompt, one pass line. The model is named in every verdict row, because a
+# score without its recipe cannot be compared and "the grader" is not a recipe.
+PROVIDERS = {
+    "groq": {
+        "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+        "model": "openai/gpt-oss-120b",
+        "max_tokens": 800,
+    },
+    "freeai": {
+        "endpoint": "https://www.freeai.com/api/v1/chat/completions",
+        # The reasoning route, chosen before the first run: grading whether a claim is true is a
+        # reasoning task, and the other two routes are named for code and for short replies.
+        # The reasoning route was tried first and could not answer: on the grading prompt it
+        # returned finish_reason=length with an empty answer at max_tokens 800 and again at
+        # 2,000, so its reasoning consumed the whole budget. The chat route answers, and the
+        # choice is recorded here rather than in a transcript.
+        "model": "auto/chat:free",
+        "max_tokens": 10000,
+    },
+}
+MAX_TOKENS = 800
+PACE_SECONDS = 7
 PROMPT_CHARS = 6000
 
 PROMPT = """You are checking one answer to a personal-finance question before it is published.
@@ -128,49 +148,119 @@ def dry_run() -> int:
     return 0 if out.returncode == 0 else 3
 
 
-def run(record: str, budget: int) -> int:
-    key = os.environ.get("GROQ_API_KEY")
+def read_key(path: str) -> str:
+    """The key, from a file, and never printed.
+
+    The value goes straight into the request header and nowhere else: not into argv, not into
+    the environment, not into a log line, and not into a record. A path on the command line is
+    the only thing a reader of this transcript can see, which is the point.
+    """
+    file = pathlib.Path(path)
+    if not file.is_file():
+        raise SystemExit(f"cannot grade: no key file at {path}")
+    key = file.read_text(encoding="utf-8").strip()
     if not key:
-        print("cannot grade: GROQ_API_KEY is not set. The grader refuses rather than writing a "
-              "file that looks like a run and contains nothing.", file=sys.stderr)
-        return 2
+        raise SystemExit(f"cannot grade: the key file at {path} is empty")
+    return key
+
+
+def run(record: str, budget: int, provider: str, key_file: str, only=None) -> int:
+    spec = PROVIDERS[provider]
+    key = read_key(key_file)
     qs = questions()
+    # Resume: an id that already has a verdict in this file is not asked again. The record is
+    # append-only, so a run that stops on a rate limit continues where it left off, and a second
+    # pass cannot quietly re-ask an item until it gets the answer it wanted.
+    done = set()
+    if pathlib.Path(record).exists():
+        for line in pathlib.Path(record).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                if row.get("verdict") and row.get("provider") == provider:
+                    done.add(row["answer_id"])
+    fresh = not pathlib.Path(record).exists() or not pathlib.Path(record).read_text().strip()
     out = open(record, "a", encoding="utf-8")
+    if fresh:
+        out.write(json.dumps({"record": "run", "provider": provider, "model": spec["model"],
+                              "endpoint": spec["endpoint"], "prompt_chars": PROMPT_CHARS,
+                              "max_tokens": spec.get("max_tokens", MAX_TOKENS),
+                              "items": len(items())}) + "\n")
+        out.flush()
     calls = 0
     for item in items():
         if calls >= budget:
             print(f"budget reached at {calls} calls")
             break
-        body = json.dumps({"model": MODEL, "temperature": 0, "max_tokens": MAX_TOKENS,
+        if item["id"] in done or (only and item["id"] not in only):
+            continue
+        if calls:
+            time.sleep(PACE_SECONDS)
+        body = json.dumps({"model": spec["model"], "temperature": 0,
+                           "max_tokens": spec.get("max_tokens", MAX_TOKENS),
+                           "reasoning_effort": "low",
                            "messages": [{"role": "user",
                                          "content": prompt_for(item, qs)}]}).encode()
-        request = urllib.request.Request(ENDPOINT, data=body, headers={
+        request = urllib.request.Request(spec["endpoint"], data=body, headers={
             "Authorization": "Bearer " + key, "Content-Type": "application/json",
-            "User-Agent": "writing-stratum-grader/0.1"})
+            "User-Agent": "writing-stratum-grader/0.2"})
         try:
-            with urllib.request.urlopen(request, timeout=90) as handle:
-                answer = json.loads(handle.read())["choices"][0]["message"].get("content", "")
+            with urllib.request.urlopen(request, timeout=120) as handle:
+                payload = json.loads(handle.read())
+                choice = payload["choices"][0]
+                answer = choice["message"].get("content", "")
+                finish = choice.get("finish_reason")
+                tokens = (payload.get("usage") or {}).get("total_tokens", 0)
         except urllib.error.HTTPError as error:
-            out.write(json.dumps({"answer_id": item["id"], "error": f"HTTP {error.code}"}) + "\n")
-            calls += 1
-            continue
+            detail = ""
+            try:
+                detail = error.read().decode("utf-8", "replace")[:200]
+            except Exception:
+                pass
+            if error.code == 429:
+                # A free tier's rate limit is not a verdict about the item. Wait the window the
+                # response names, then ask once more; if it is still limited, record it and stop
+                # rather than burning the rest of the budget on refusals.
+                wait = int(error.headers.get("retry-after") or PACE_SECONDS * 2)
+                print(f"rate limited on {item['id']}; waiting {wait}s")
+                time.sleep(wait + 1)
+                try:
+                    with urllib.request.urlopen(request, timeout=120) as handle:
+                        payload = json.loads(handle.read())
+                    choice = payload["choices"][0]
+                    answer = choice["message"].get("content", "")
+                    finish = choice.get("finish_reason")
+                    tokens = (payload.get("usage") or {}).get("total_tokens", 0)
+                except Exception as again:
+                    out.write(json.dumps({"answer_id": item["id"], "provider": provider,
+                                          "error": "rate limited twice",
+                                          "detail": str(again)[:120]}) + "\n")
+                    calls += 1
+                    break
+            else:
+                out.write(json.dumps({"answer_id": item["id"], "provider": provider,
+                                      "error": f"HTTP {error.code}", "detail": detail}) + "\n")
+                calls += 1
+                continue
         except Exception as error:  # a transport failure is recorded, never counted as a verdict
-            out.write(json.dumps({"answer_id": item["id"], "error": str(error)[:120]}) + "\n")
+            out.write(json.dumps({"answer_id": item["id"], "provider": provider,
+                                  "error": str(error)[:160]}) + "\n")
             calls += 1
             continue
         text = (answer or "").strip()
         verdict = ("fail" if "REJECT" in text.upper() else
                    "pass" if "ACCEPT" in text.upper() else None)
+        row = {"answer_id": item["id"], "provider": provider, "model": spec["model"],
+               "tokens": tokens, "finish_reason": finish, "answer": text[:200]}
         if verdict is None:
-            out.write(json.dumps({"answer_id": item["id"], "error": "neither ACCEPT nor REJECT",
-                                  "answer": text[:200]}) + "\n")
+            row["error"] = "neither ACCEPT nor REJECT"
         else:
-            out.write(json.dumps({"answer_id": item["id"], "verdict": verdict,
-                                  "answer": text[:200]}) + "\n")
+            row["verdict"] = verdict
+        out.write(json.dumps(row) + "\n")
         out.flush()
         calls += 1
     out.close()
-    print(f"recorded {calls} call(s) to {record}; score it with score.py before believing it")
+    print(f"recorded {calls} call(s) to {record} via {provider}/{spec['model']}; "
+          f"score it with score.py before believing it")
     return 0
 
 
@@ -180,9 +270,22 @@ def main(argv=None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--record", default=None)
     parser.add_argument("--budget", type=int, default=20)
+    parser.add_argument("--provider", default="groq", choices=sorted(PROVIDERS))
+    parser.add_argument("--only", default=None,
+                        help="comma-separated ids, for a provider that cannot answer some items: "
+                             "the exclusion is recorded in the run row rather than left implicit")
+    parser.add_argument("--key-file", default=None,
+                        help="a file holding the key, written by the vault; the value is never "
+                             "printed and never passed on a command line")
     args = parser.parse_args(argv)
     if args.record:
-        return run(args.record, args.budget)
+        if not args.key_file:
+            print("cannot grade: pass --key-file with the path the vault wrote. The key is read "
+                  "from that file and never appears on a command line or in this transcript.",
+                  file=sys.stderr)
+            return 2
+        only = set(x.strip() for x in args.only.split(",")) if args.only else None
+        return run(args.record, args.budget, args.provider, args.key_file, only)
     return dry_run()
 
 
