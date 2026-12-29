@@ -101,3 +101,9 @@ for Groq, 150 for FreeAI, because a 45-second socket cut calls that were going t
 raised before this run's first verdict, so the run is one run. Four items were asked twice in the
 first minutes by two processes racing over one file; both asks returned the same verdict, the
 duplicate rows are dropped from the record and kept beside it as `grader-107-freeai-dups.jsonl`.
+
+**The run continued after this section was written.** The newest snapshot is
+`runs/grader-107-freeai-partial-19.jsonl`: 19 verdicts, all reject, 4 error rows on 2 items, of
+which 7 of the 7 it judged that both readers call correct were rejected and 14 of 14 that my pass
+of record calls correct. The counts above are the 17-verdict snapshot and are left as they were
+taken; the direction has not changed, and the 90 unjudged items are still the 90 that remain.
