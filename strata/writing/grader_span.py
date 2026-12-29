@@ -92,6 +92,13 @@ PASS_LINE = {
     "first_instrument": {"false_alarms_both_correct": "32 of 37 judged (86.5%, 95% 72.0-94.1)",
                          "catches_wrong_side": "36 of 36 judged (100%)"},
 }
+# The socket timeout for this instrument. 150 seconds, the first instrument's value, was timing out
+# roughly half of all calls from 21:40 on 29 December: the provider was answering in two to five
+# minutes, and a call that was going to answer was being cut. Raised to 240 seconds at 22:12 on the
+# 29th, mid-run, with the change recorded in PASS-LINE-span.md and in the run rows that follow it -
+# a transport timeout is not the instrument, but a run whose timeout moved is two runs unless it is
+# written down.
+TIMEOUT = 240
 QUOTE_MIN_WORDS = 6
 ANSWER_CAP = grader.ANSWER_CAP
 PROMPT_CHARS = grader.PROMPT_CHARS
@@ -178,7 +185,7 @@ def run(record: str, budget: int, key_file: str, pace=None, only=None) -> int:
                               "prompt_chars": PROMPT_CHARS, "max_tokens": spec.get("max_tokens"),
                               "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest()[:12],
                               "prompt_template_chars": len(PROMPT),
-                              "request_timeout": spec.get("timeout"),
+                              "request_timeout": TIMEOUT,
                               "quote_min_words": QUOTE_MIN_WORDS, "answer_cap": ANSWER_CAP,
                               "pace_seconds": pace, "items": len(pool),
                               "pass_line": {k: v for k, v in PASS_LINE.items()
@@ -201,7 +208,7 @@ def run(record: str, budget: int, key_file: str, pace=None, only=None) -> int:
             "Authorization": "Bearer " + key, "Content-Type": "application/json",
             "User-Agent": "writing-stratum-grader-span/0.1"})
         try:
-            with urllib.request.urlopen(request, timeout=spec.get("timeout", 150)) as handle:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as handle:
                 payload = json.loads(handle.read())
                 choice = payload["choices"][0]
                 answer = choice["message"].get("content", "")

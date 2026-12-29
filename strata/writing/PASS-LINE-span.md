@@ -59,3 +59,15 @@ This does not change what the run measures. It does change one thing that is wor
 provider sees two concurrent requests rather than one, so if a rate limit ever bites, it bites both
 streams. A slow run is reported as slow, and an unfinished run is reported as unfinished with its
 count judged - neither is a reason to move the line.
+
+## A transport timeout raised mid-run, recorded
+
+The socket timeout was 150 seconds, the first instrument's value. From 21:40 on 29 December roughly
+half of all calls were ending in `The read operation timed out`: the provider was answering in two
+to five minutes, so calls that were going to answer were being cut and re-asked. At 22:12 the
+timeout was raised to **240 seconds** for this instrument only. It is a transport setting and not
+the instrument - the prompt, the route, `max_tokens`, the item set and the pass line are untouched -
+but a run whose transport changed halfway is two runs unless the change is written down, so it is
+here, with the time it happened. Every row written from 22:12 is under the 240-second setting; the
+rows before it were under 150, and the record's run row still carries 150 because the header was
+written once at the start.
