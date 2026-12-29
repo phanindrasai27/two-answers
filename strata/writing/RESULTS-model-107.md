@@ -103,7 +103,11 @@ first minutes by two processes racing over one file; both asks returned the same
 duplicate rows are dropped from the record and kept beside it as `grader-107-freeai-dups.jsonl`.
 
 **The run continued after this section was written.** The newest snapshot is
-`runs/grader-107-freeai-partial-19.jsonl`: 19 verdicts, all reject, 4 error rows on 2 items, of
-which 7 of the 7 it judged that both readers call correct were rejected and 14 of 14 that my pass
-of record calls correct. The counts above are the 17-verdict snapshot and are left as they were
-taken; the direction has not changed, and the 90 unjudged items are still the 90 that remain.
+`runs/grader-107-freeai-partial-49.jsonl`: 49 verdicts, 5 error rows on 3 items, 58 unjudged. Of
+the 16 it judged that both readers call correct it rejected 14 and accepted 2; of the 31 it judged
+that my pass of record calls correct it rejected 29; of the 33 it judged that neither reader calls
+correct it rejected 33. So the earlier reading that it accepts nothing was wrong, and the
+correction is in the record rather than in a transcript: it does accept, rarely - 2 of the 49 -
+and both of those are answers two careful readers call correct, which is the one place its
+acceptance was safe. The clause still fails by a wide margin: 14 false alarms against a line of
+one, on 16 of the 38 items that make up its denominator.
