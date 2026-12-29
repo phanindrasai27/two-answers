@@ -144,10 +144,20 @@ and a rendered prompt is longer; 6,000 was never the prompt's size. The frozen-p
 holds, but it rested on git history rather than on the rows. The rows now carry the fingerprint:
 `prompt_sha256` and `prompt_template_chars` are written into every new run row. This template hashes
 to **3791da5dcff7** (sha256 of the `PROMPT` constant, first 12 hex characters) and is byte-identical
-at 445fb3f, b6d7108, ce22afc and 3d1c9d6. The review quoted 362354a7 for the same template; I cannot
-reproduce that digest from the `PROMPT` constant and report the value I can compute, with the
-command, rather than adopting a number I did not measure:
-`git show <rev>:strata/writing/grader.py` piped through the regex for the `PROMPT` literal.
+at 445fb3f, b6d7108, ce22afc and 3d1c9d6.
+
+**Two digests for one template, and both are right.** The review quoted 362354a7 for the same
+template and neither of us could reproduce the other's number. The difference is six characters.
+`prompt_sha256` hashes the text of the constant, 606 bytes, quotes excluded: 3791da5dcff7. Hashing
+the literal as written, its own `"""` on both sides included, 612 bytes, gives 362354a7bd03 - the
+review's number, reproduced here. So the template never differed; the two lanes hashed it with and
+without its delimiters. The lesson is in the field, not only in this paragraph: a fingerprint that
+does not say what it covers is two fingerprints. `prompt_sha256` covers the constant's text without
+its quotes, `prompt_template_chars` is that same 606, and the quoted form is the 612 the review
+reported. Reproduce either:
+`python3 -c "import hashlib,re,pathlib; s=pathlib.Path('strata/writing/grader.py').read_text(); print(hashlib.sha256(re.search(r'PROMPT = (\"\"\".*?\"\"\")', s, re.S).group(1).encode()).hexdigest()[:12])"`
+prints the 612-byte digest, and the same expression with the capture's `[3:-3]` prints the 606-byte
+one.
 
 **A methods note, not a defect.** The labelling schema calls an answer correct if a person acting on
 it would not be misled, while the grader's prompt rejects any false load-bearing claim "even when
