@@ -3,60 +3,69 @@
 Does the checker read, or does it only reject?
 
     python3 discriminate.py strata/writing/runs/grader-107-groq.jsonl
-    python3 discriminate.py --bar
+    python3 discriminate.py --ceiling
     python3 discriminate.py --entry strata/writing/runs/grader-107-groq.jsonl
 
-No dependencies, no key, no network, no clones. It reads the verdicts files and the
-label files that are already committed.
+No dependencies, no key, no network, no clones. It reads the verdicts files and the label
+files already committed.
 
-## What it measures, and why not a rate
+## What it prints
 
-A reject rate answers "how often does it say no". A wall that rejects everything answers
-that perfectly, so the rate cannot tell a heavy-handed reader from a broken one.
+Two facts that need no bar, each over a named set with its Wilson interval:
 
-Balanced accuracy answers "given one correct answer and one incorrect answer, how often does
-it call the incorrect one wrong". A wall answers that at chance. It is `(TPR + TNR) / 2`.
-For a yes/no verdict the area under that single point's ROC is the same number, so both names
-are true here; the reason to say balanced accuracy is that there is one operating point and no
-curve to integrate.
+- how much of everything the checker rejects;
+- how much of the answers two careful readers call correct it rejects;
+- and the same for the pass of record, the neither-correct set and the union, so no rate
+  travels without its set, and unjudged items are printed and never counted as passes.
 
-Every rate is printed over a named set, with the unjudged items counted and never counted as
-passes: the two sets that carry the question are "both readers call correct" (38) and "neither
-reader calls correct" (30), and the pass of record (70) and the union (77) are printed beside
-them so no rate travels without its set.
+Then the one statistic that would separate "strict" from "blind": balanced accuracy, "given
+one answer both readers call correct and one neither calls correct, how often does it call the
+incorrect one wrong". A wall answers that at chance, so unlike a reject rate it can fail. For
+a yes/no verdict the area under that single point's ROC is the same number, so both names are
+true; the reason to say balanced accuracy is that there is one operating point and no curve to
+integrate.
 
-## The bar, and where it comes from
+## Why there is no bar
 
-`--bar` prints it: the two label sources' balanced accuracy against each other on the same 107,
-0.677 one way and 0.664 the other, and the bar is the lower of the two, so it cannot be cleared
-by choosing the flattering direction. A checker that does not reach the readers' own
-reproducibility has not been shown to read, whatever its catch rate.
+An earlier version failed a run below 0.664, the two label sources' balanced accuracy against
+each other on the same 107. That number is not a ceiling for a grader and the tool now prints
+why:
 
-This is deliberately not a convenient number. An earlier draft used 0.60 because it was round.
+    $ python3 discriminate.py --ceiling
+      pass of record scored against the agreed sets:   balanced accuracy 1.000 (38/38, 30/30)
+      independent read scored against the agreed sets: balanced accuracy 1.000
+      disputed items excluded by construction: 39
+
+The agreed sets are defined by the two readers agreeing, so each reader is perfect on them by
+construction. The only ceiling on this data is 1.000, and 0.664 is their disagreement across
+all 107, including the 39 they dispute. Comparing a grader's separation on the agreed 68 with
+the readers' disagreement across all 107 is two quantities wearing one name, which is the
+defect this whole morning was about. So the tool prints the facts and says plainly that it
+cannot separate a strict grader from a blind one without a statistic the run has not earned.
 
 ## Exit codes
 
-- `0` clears the bar.
-- `1` below the bar, and the output names the file, the line and the claim the number is quoted
-  in support of. Today that is `strata/writing/RESULTS-model-107.md:22`, "The shape of the
-  failure is a strict grader, not a blind one": the run cannot separate that from a checker that
-  rejects long, fluent answers.
+- `0` nothing to break: the interval excludes chance and no anchored claim is contradicted.
+- `1` either the interval includes chance, so the run establishes nothing about reading
+  (FreeAI: 0.500-0.656), or the anchored line asserts a shape and the file reports no
+  discrimination statistic (`RESULTS-model-107.md:22`, "The shape of the failure is a strict
+  grader, not a blind one"). Both print which, and the two facts above stand regardless.
 - `3` cannot score: a side has no judged items, or a file is missing.
 
 ## The ledger entry
 
-`--entry` prints the record a numbers ledger can carry: the value, the population, both
-denominators, the command, the token to read the number from (`balanced accuracy`), the bar and
-its own command, and the file, line and claim the number is quoted for. A ledger that matches a
-number to a command by the token before it, rather than by position, can carry this unchanged.
+`--entry` prints the record a ledger can carry: the value, the population, both denominators,
+the command, the token to read the number from (`balanced accuracy`), `"bar": null`, and the
+file, line and claim the number is quoted for. A ledger that matches a number to a command by
+the token before it, rather than by position, can carry this unchanged.
 
 ## What would make it wrong
 
-- **If the two label sources are not independent enough to set a bar.** They are the author's
-  pass and one independent read; their agreement is the ceiling, and a shared blind spot lowers
-  the bar rather than raising it.
-- **If 30 judged of 38 is a biased subset.** The eight unjudged are not random, they are the ones
-  the run did not reach. The interval is wide because of that, and it is reported.
+- **If the agreed sets are wrong.** They are two reads, not ground truth; the 39 disputed items
+  are excluded by construction, and `blind/RECONCILIATION.md` is where they get resolved. Until
+  that happens, every number here is conditional on the 68.
+- **If 30 judged of 38 is a biased subset.** The eight unjudged are the ones the run never
+  reached, which is what widens the interval to 0.517-0.700.
 - **If the claim it reds on is right for another reason.** The tool reds on the sentence, not on
   the pass line: the pass-line failure stands on any denominator, because 22 false alarms exceed
   one by 21.

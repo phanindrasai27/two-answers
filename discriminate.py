@@ -1,47 +1,42 @@
 #!/usr/bin/env python3
 """Does a checker read, or does it only reject?
 
-Scores a verdicts file against the named label sets in this corpus, and reports
-balanced accuracy at the single operating point a yes/no verdict gives, against
-the reproducibility of the two label sources on the same 107 answers.
+Prints two facts that need no bar - how much of everything it rejects, and how
+much of the answers two careful readers call correct it rejects - then the one
+statistic that would separate "strict" from "blind" if the run had the precision
+for it, with its interval.
 
     python3 discriminate.py strata/writing/runs/grader-107-groq.jsonl
-    python3 discriminate.py --bar
-    python3 discriminate.py --entry
+    python3 discriminate.py --ceiling
+    python3 discriminate.py --entry strata/writing/runs/grader-107-groq.jsonl
 
-exit 0  the checker clears the bar
-exit 1  below the bar, or not shown to reach it: the claim the number is
-        quoted for is named in the output
-exit 3  cannot score: a set has no judged items, or an input file is missing
+There is no pass mark here. --ceiling prints why the two readers' agreement
+cannot serve as one: scored against the sets their agreement defines, each
+reader is perfect by construction, so the only ceiling on this data is 1.000 and
+it says nothing. A bar that looks like a ceiling and is not is the defect this
+tool exists to find.
 
-Why balanced accuracy and not a rate: a reject rate answers "how often does it
-say no", which a wall answers perfectly. Balanced accuracy answers "given one
-correct and one incorrect answer, how often does it prefer the incorrect one",
-which a wall answers at chance. It is (TPR + TNR) / 2. For a two-valued verdict
-the area under that single point's ROC is the same number, so the two names
-agree here; the reason to say balanced accuracy is that there is one operating
-point and no curve to integrate.
-
-The bar is not chosen here. It is the two label sources' balanced accuracy
-against each other on the same 107 (--bar prints both directions and takes the
-lower one), so it cannot be cleared by picking the flattering direction.
+exit 0  nothing to break: the interval excludes chance and no claim is anchored
+exit 1  a claim is asserted that no number in the file supports, or the interval
+        includes chance so the run establishes nothing
+exit 3  cannot score: a set has no judged items, or a file is missing
 """
-import json, sys, random, pathlib
+import json, sys, math, random, pathlib
 
-BAR_TOKEN = "balanced accuracy"
 # The claim each run is quoted in support of. Named so a red says what it breaks.
 CLAIMS = {
     "grader-107-groq.jsonl": ("strata/writing/RESULTS-model-107.md", 22,
         "'The shape of the failure is a strict grader, not a blind one'"),
-    "grader-107-freeai-partial-49.jsonl": ("strata/writing/RESULTS-model-107.md", 58,
-        "'FreeAI on the same 107: 17 judged, 17 rejected' - a reject rate quoted as a result"),
+    "grader-107-freeai-partial-49.jsonl": ("strata/writing/RESULTS-model-107.md", 84,
+        "'Is the strictness the model or the task?' - a question the file answers with reject rates alone"),
 }
+# A claim of shape needs a statistic that measures shape.
+DISCRIMINATION_TOKENS = ("balanced accuracy", "auroc", "auc", "discrimination", "roc curve", "rank correlation")
 
 def rows(p): return [json.loads(l) for l in open(p) if l.strip()]
 
 def label_sets(root):
-    a = rows(root/"data/labels-wrongside-5.jsonl")
-    b = rows(root/"blind/labels-r2-wrongside.jsonl")
+    a = rows(root/"data/labels-wrongside-5.jsonl"); b = rows(root/"blind/labels-r2-wrongside.jsonl")
     ia = {r["item_id"]: (r["verdict"], r["answer_id"]) for r in a}
     ib = {r["item_id"]: r["verdict"] for r in b}
     return {
@@ -51,71 +46,74 @@ def label_sets(root):
         "either reader calls correct": {ia[i][1] for i in ia if ia[i][0] == "correct" or ib[i] == "correct"},
     }
 
+def wilson(k, n, z=1.959964):
+    if n == 0: return (0.0, 0.0)
+    p = k / n; d = 1 + z*z/n
+    c = (p + z*z/(2*n)) / d
+    h = z * math.sqrt(p*(1-p)/n + z*z/(4*n*n)) / d
+    return (max(0.0, c-h), min(1.0, c+h))
+
 def balanced_accuracy(v, pos, neg):
-    pc = [r for r in v if r["answer_id"] in pos]
-    nc = [r for r in v if r["answer_id"] in neg]
+    pc = [r for r in v if r["answer_id"] in pos]; nc = [r for r in v if r["answer_id"] in neg]
     if not pc or not nc: return None
     rej_c = sum(1 for r in pc if r["verdict"] == "fail"); acc_c = len(pc) - rej_c
     rej_i = sum(1 for r in nc if r["verdict"] == "fail"); acc_i = len(nc) - rej_i
-    # score is "says the answer is wrong"; higher score should belong to the incorrect set
     num = rej_i * acc_c + 0.5 * (rej_i * rej_c + acc_i * acc_c)
     return num / (len(pc) * len(nc)), len(pc), len(nc), rej_c, rej_i
 
-def bar(root):
-    a = rows(root/"data/labels-wrongside-5.jsonl")
-    b = rows(root/"blind/labels-r2-wrongside.jsonl")
-    ia = {r["item_id"]: r["verdict"] for r in a}
-    ib = {r["item_id"]: r["verdict"] for r in b}
-    def ba(pred, truth):
-        pos = {k for k, x in truth.items() if x == "correct"}; neg = set(truth) - pos
-        tp = sum(1 for k in pos if pred[k] == "correct"); tn = sum(1 for k in neg if pred[k] != "correct")
-        return (tp / len(pos) + tn / len(neg)) / 2
-    x, y = ba(ib, ia), ba(ia, ib)
-    print("bar  reproducibility of the two label sources on the same 107")
-    print(f"  the independent read scored against the pass of record: {BAR_TOKEN} {x:.3f}")
-    print(f"  the pass of record scored against the independent read: {BAR_TOKEN} {y:.3f}")
-    print(f"  bar {min(x, y):.3f}, the lower direction, so it cannot be cleared by choosing the flattering one")
-    return min(x, y)
+def ceiling(root):
+    a = rows(root/"data/labels-wrongside-5.jsonl"); b = rows(root/"blind/labels-r2-wrongside.jsonl")
+    ia = {r["item_id"]: r["verdict"] for r in a}; ib = {r["item_id"]: r["verdict"] for r in b}
+    A = {k for k in ia if ia[k] == "correct" and ib[k] == "correct"}
+    C = {k for k in ia if ia[k] != "correct" and ib[k] != "correct"}
+    def ba(pred):
+        tp = sum(1 for k in A if pred[k] == "correct"); tn = sum(1 for k in C if pred[k] != "correct")
+        return (tp/len(A) + tn/len(C)) / 2
+    print("ceiling  why the readers' agreement cannot be a bar for a grader")
+    print(f"  pass of record scored against the agreed sets:   balanced accuracy {ba(ia):.3f} ({len(A)}/{len(A)}, {len(C)}/{len(C)})")
+    print(f"  independent read scored against the agreed sets: balanced accuracy {ba(ib):.3f}")
+    print(f"  disputed items excluded by construction: {len(ia) - len(A) - len(C)}")
+    print("  each reader is perfect on the sets its own agreement defines, so the only ceiling is 1.000,")
+    print("  and the 0.664 figure is their disagreement over all 107 - a different quantity. No bar.")
 
 def entry(root, path):
-    S = label_sets(root); b = bar(root)
-    v = [r for r in rows(path) if "verdict" in r]
+    S = label_sets(root); v = [r for r in rows(path) if "verdict" in r]
     r = balanced_accuracy(v, S["both readers call correct"], S["neither reader calls correct"])
     doc, line, claim = CLAIMS.get(path.name, ("", 0, ""))
     e = {
-        "number": BAR_TOKEN, "value": round(r[0], 3),
-        "population": "the 107 downvoted answers, correct against incorrect",
+        "number": "balanced accuracy", "value": round(r[0], 3),
+        "population": "the 107 downvoted answers, agreed-correct against agreed-incorrect",
         "n": {"correct": r[1], "incorrect": r[2]},
-        "command": f"python3 discriminate.py {path}",
-        "read_token": BAR_TOKEN,
-        "bar": {"value": round(b, 3), "command": "python3 discriminate.py --bar",
-                "why": "the two label sources' balanced accuracy against each other on the same 107"},
+        "command": f"python3 discriminate.py {path}", "read_token": "balanced accuracy",
+        "bar": None,
         "quoted_in": {"file": doc, "line": line, "claim": claim},
-        "verdict": "below the bar" if r[0] < b else "clears the bar",
+        "verdict": "no bar on this data; see --ceiling",
     }
-    print(json.dumps(e, indent=2))
-    return 0
+    print(json.dumps(e, indent=2)); return 0
 
 def main(argv):
     root = pathlib.Path(".")
     args = [a for a in argv[1:] if not a.startswith("--")]
     if "--root" in argv:
-        root = pathlib.Path(argv[argv.index("--root") + 1])
-        args = [a for a in args if a != str(root)]
-    if "--bar" in argv: bar(root); return 0
+        root = pathlib.Path(argv[argv.index("--root") + 1]); args = [a for a in args if a != str(root)]
+    if "--ceiling" in argv: ceiling(root); return 0
     if "--entry" in argv:
         if not args: print("exit 3: --entry needs a verdicts file"); return 3
         return entry(root, pathlib.Path(args[0]))
-    if not args: print("exit 3: give a verdicts file, or --bar, or --entry FILE"); return 3
+    if not args: print("exit 3: give a verdicts file, or --ceiling, or --entry FILE"); return 3
     path = pathlib.Path(args[0])
     if not path.exists(): print(f"exit 3: no such verdicts file: {path}"); return 3
-    S = label_sets(root); b = bar(root)
-    v = [r for r in rows(path) if "verdict" in r]
+    S = label_sets(root); v = [r for r in rows(path) if "verdict" in r]
     judged = {r["answer_id"] for r in v}
-    print(f"score {path.name} against named sets")
+    print(f"facts {path.name}")
+    rej = sum(1 for r in v if r["verdict"] == "fail")
+    lo, hi = wilson(rej, len(v))
+    print(f"  rejected overall: {rej} of {len(v)} = {rej/len(v):.0%} (95% {lo:.0%}-{hi:.0%})")
     for name, s in S.items():
-        if s & judged:
-            print(f"  {name}: {len(s & judged)} of {len(s)} judged, {len(s - judged)} unjudged (not counted as passes)")
+        if not (s & judged): continue
+        k = sum(1 for r in v if r["answer_id"] in s and r["verdict"] == "fail")
+        lo, hi = wilson(k, len(s & judged))
+        print(f"  rejected among '{name}': {k} of {len(s & judged)} judged of {len(s)} = {k/len(s & judged):.0%} (95% {lo:.0%}-{hi:.0%})")
     r = balanced_accuracy(v, S["both readers call correct"], S["neither reader calls correct"])
     if not r: print("exit 3: one side has no judged items, nothing to score"); return 3
     a, nc, ni, rc, ri = r
@@ -124,18 +122,21 @@ def main(argv):
         s = [random.choice(v) for _ in v]
         x = balanced_accuracy(s, S["both readers call correct"], S["neither reader calls correct"])
         if x: bs.append(x[0])
-    bs.sort(); lo, hi = bs[100], bs[3900]
-    base = sum(1 for x in v if x["verdict"] == "fail") / len(v)
-    print(f"  reject rate: correct {rc}/{nc}, incorrect {ri}/{ni}, everything {base:.0%} of {len(v)}")
-    print(f"  {BAR_TOKEN} {a:.3f} (95% {lo:.3f}-{hi:.3f}), bar {b:.3f}")
+    bs.sort(); alo, ahi = bs[100], bs[3900]
+    print(f"  balanced accuracy {a:.3f} (95% {alo:.3f}-{ahi:.3f}), n {nc} correct / {ni} incorrect")
     doc, line, claim = CLAIMS.get(path.name, ("", 0, ""))
-    if a < b:
-        print(f"exit 1: below the bar - {BAR_TOKEN} {a:.3f} does not clear {b:.3f}")
-        if doc:
-            print(f"  defect: {doc}:{line} claims {claim},")
-            print(f"  and this run cannot separate that from a checker that rejects long, fluent answers.")
+    reds = []
+    if alo <= 0.5 <= ahi:
+        reds.append(f"the interval {alo:.3f}-{ahi:.3f} includes chance: this run establishes nothing about reading")
+    if doc and pathlib.Path(root/doc).exists():
+        text = pathlib.Path(root/doc).read_text(encoding="utf-8").lower()
+        if not any(t in text for t in DISCRIMINATION_TOKENS):
+            reds.append(f"{doc}:{line} asserts {claim}, and the file reports no discrimination statistic")
+    if reds:
+        for x in reds: print(f"exit 1: {x}")
+        print("  the two facts above stand on their own; the claim of shape does not")
         return 1
-    print(f"exit 0: clears the bar at {a:.3f}")
+    print("exit 0: no anchored claim broken, interval excludes chance")
     return 0
 
 sys.exit(main(sys.argv))
