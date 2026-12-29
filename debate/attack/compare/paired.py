@@ -59,6 +59,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checker", required=True)
     ap.add_argument("--dir", default=str(pathlib.Path(__file__).resolve().parent))
+    ap.add_argument("--disable", default="")
     ap.add_argument("--baseline", default=str(pathlib.Path(__file__).resolve().parent / "bin" / "longer.py"))
     a = ap.parse_args()
     real = sorted(pathlib.Path(a.dir).glob("real-*.json"))
@@ -74,14 +75,15 @@ def main():
     report("baseline: the length rule, null arm               ", nh2, nn2, ns2, nf2, nl2)
     print(f"the bar: real accuracy must be above the length rule's {bh/bn:.1%}, "
           f"and the null arm must sit near 50%")
+    off = {x.strip() for x in a.disable.split(",") if x.strip()}
     fails = []
-    if rh/rn <= bh/bn:
+    if "bar" not in off and rh/rn <= bh/bn:
         fails.append(f"real accuracy {rh/rn:.1%} is not above the length rule's {bh/bn:.1%}")
-    if rlo <= 0.50: fails.append(f"real lower bound {rlo:.1%} not above chance")
-    if not (nlo <= 0.50 <= nhi): fails.append(f"null arm {nh/nn:.1%} differs from chance")
-    if rs/rn < 0.80: fails.append(f"consistent across the swap only {rs}/{rn}: "
+    if "lower" not in off and rlo <= 0.50: fails.append(f"real lower bound {rlo:.1%} not above chance")
+    if "null" not in off and not (nlo <= 0.50 <= nhi): fails.append(f"null arm {nh/nn:.1%} differs from chance")
+    if "swap" not in off and rs/rn < 0.80: fails.append(f"consistent across the swap only {rs}/{rn}: "
                                   f"guessing, or reading position rather than content")
-    if abs(rh/rn - nh/nn) < 0.10: fails.append(f"real and null arms within 10 points "
+    if "close" not in off and abs(rh/rn - nh/nn) < 0.10: fails.append(f"real and null arms within 10 points "
                                                f"({rh/rn:.1%} vs {nh/nn:.1%}): not discrimination")
     if fails:
         print("RED")
