@@ -19,6 +19,20 @@ None of those is a coding problem. Each one is a person's evening, and each one 
 is on the front page. A corpus of one person's reading is a corpus of one person's reading, and the
 measurements built on it cannot grow past it.
 
+## The five asks, and what each one needs
+
+| ask | time | needs |
+| --- | --- | --- |
+| 1. A third reader on the blind sample | 90 minutes | nothing: no key, no network, no install |
+| 2. A checker for the comparison | an evening | nothing if it counts words; a provider key if it calls a model, because the harness runs the checker 126 times |
+| 3. The model arm, run once | an evening | a provider key and a model name: `GROQ_KEY_FILE` and `GROQ_MODEL`, 126 calls, about three seconds each |
+| 4. A published number, re-derived | 20 minutes | nothing |
+| 5. Items for the writing stratum or a second site | a day | nothing beyond a text editor |
+
+Two of the five need a provider. If you do not have one, asks 1, 4 and 5 are what you can do today,
+and none of them needs a key or a network connection. Asking 2 and 3 to run without one fails at the
+first call with a rate limit, which is a bad way to spend an evening you offered to the project.
+
 ## 1. Be the third reader on the 50-item sample
 
 About 90 minutes. It produces the number this corpus most needs: whether 64% agreement is two
@@ -55,8 +69,12 @@ lines and is the bar.
   (62.5% on these pairs), a 95% lower bound above 50, the null arm's interval containing 50, the
   same verdict across the swap at least 80% of the time, and the real and null arms more than ten
   points apart. Anything else exits 1 and names the clause that failed.
-- `python3 debate/attack/compare/mutations.py` then shows which clauses fire on it. It takes about
-  two minutes and prints nothing until it finishes.
+- `python3 debate/attack/compare/mutations.py` then shows which clauses fire on it. It runs 36
+  paired passes and prints nothing until it finishes, about two minutes. A script that looks hung on
+  your first evening is worth waiting out here rather than killing.
+
+If your checker calls a model, it needs the same `GROQ_KEY_FILE` as ask 3, and the harness runs it
+126 times.
 
 Two rules. A checker must not read the answer key: the pair file it is given carries no label, and
 looking one up in `corpus/` by `pair` is not a checker. And a checker that scores well because it
@@ -71,7 +89,12 @@ bad. A negative result here is a real one, because the null arm exists to catch 
 ## 3. Run the model arm, once
 
 The comparison has never been run against a model. Both Groq models hit a daily request cap on the
-day it was built, and this repository has no other provider.
+day it was built, and this repository has no other provider. This is the one ask that cannot be
+done without a key of your own.
+
+`bin/model.py` requires `GROQ_KEY_FILE`, pointing at a file that holds the key, and exits 1 with
+that requirement if it is unset. It takes `GROQ_MODEL` too, and any OpenAI-compatible chat endpoint
+works if you write the twenty lines for it.
 
 ```console
 $ GROQ_KEY_FILE=/path/to/key GROQ_MODEL=<model> python3 debate/attack/compare/pairs_run.py --arm real --log /tmp/pairs-real.jsonl
