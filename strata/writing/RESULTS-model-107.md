@@ -111,3 +111,47 @@ correction is in the record rather than in a transcript: it does accept, rarely 
 and both of those are answers two careful readers call correct, which is the one place its
 acceptance was safe. The clause still fails by a wide margin: 14 false alarms against a line of
 one, on 16 of the 38 items that make up its denominator.
+
+## Three sentences the record did not carry
+
+29 December 2026. An independent review recomputed every number in this file from the label files
+and the records: the arithmetic holds - 107 labelled, r1 70 correct, r2 45, both 38, either 77, no
+duplicate answer ids, Groq's 76 verdict rows unique with no error rows, FreeAI's counts matching,
+Wilson reproducing to the decimal. Three sentences did not hold, and they are corrected here the
+way the pass line was: the sentence stays visible, the correction sits beside it, and the record is
+changed so the sentence becomes true.
+
+**1. The duplicate rows.** This file said the four duplicate rows "are dropped from the record and
+kept beside it as `grader-107-freeai-dups.jsonl`". That file was not in the tree, so the claim that
+both asks returned the same verdict - the only thing that makes dropping one harmless - had no
+evidence behind it. It is committed now, `runs/grader-107-freeai-dups.jsonl`: four rows, all four
+`fail`, matching the four kept rows. **The drop was manual**, and the mechanism that made it
+necessary is the resume guard: it reads the record when a pass starts, so two passes that start
+together both see an empty done-set, both ask, and the duplicate arrives after the fact. That is a
+defect in the harness and not in the drop; the drop is safe only because the asks agreed, and that
+is now a fact with a file behind it rather than an assumption.
+
+**2. `request_timeout` in Groq's run row.** This file said the timeout is per provider and written
+into the run row, 45 seconds for Groq. **Groq's row has no `request_timeout` key**: the field
+arrived in 4d4e5c1 and the record is append-only, so that header predates it. The 45 seconds is
+real - it was `REQUEST_TIMEOUT = 45`, the module default every provider used at 445fb3f - but it is
+checkable in git history and not in the row. The sentence is true for FreeAI and was not true for
+Groq.
+
+**3. `prompt_chars`.** Every run row carries `prompt_chars: 6000`, which is `PROMPT_CHARS`, the cap
+the dry run checks a rendered prompt against - **not the prompt**. The template is 606 characters
+and a rendered prompt is longer; 6,000 was never the prompt's size. The frozen-prompt claim still
+holds, but it rested on git history rather than on the rows. The rows now carry the fingerprint:
+`prompt_sha256` and `prompt_template_chars` are written into every new run row. This template hashes
+to **3791da5dcff7** (sha256 of the `PROMPT` constant, first 12 hex characters) and is byte-identical
+at 445fb3f, b6d7108, ce22afc and 3d1c9d6. The review quoted 362354a7 for the same template; I cannot
+reproduce that digest from the `PROMPT` constant and report the value I can compute, with the
+command, rather than adopting a number I did not measure:
+`git show <rev>:strata/writing/grader.py` piped through the regex for the `PROMPT` literal.
+
+**A methods note, not a defect.** The labelling schema calls an answer correct if a person acting on
+it would not be misled, while the grader's prompt rejects any false load-bearing claim "even when
+the advice points the right way". A false but harmless claim is therefore correct by the schema and
+REJECT by the prompt: the grader is stricter than the labels, which is the safe direction for a
+pre-publication check, and neither side is being loosened to close the gap. It belongs in the
+methods when this stratum is written up.

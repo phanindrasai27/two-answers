@@ -31,6 +31,7 @@ with the reason.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pathlib
 import sys
@@ -242,6 +243,11 @@ def run(record: str, budget: int, provider: str, key_file: str, only=None,
     if fresh:
         out.write(json.dumps({"record": "run", "provider": provider, "model": spec["model"],
                               "endpoint": spec["endpoint"], "prompt_chars": PROMPT_CHARS,
+                              # The fingerprint of the instrument. prompt_chars is the cap the dry
+                              # run checks against, not the prompt's length, and a template edit
+                              # would otherwise be invisible to anyone reading the rows.
+                              "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest()[:12],
+                              "prompt_template_chars": len(PROMPT),
                               "max_tokens": spec.get("max_tokens", MAX_TOKENS),
                               "request_timeout": spec.get("timeout", REQUEST_TIMEOUT),
                               "item_set": item_set, "pace_seconds": pace,

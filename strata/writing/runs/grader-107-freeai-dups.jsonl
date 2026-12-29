@@ -1,0 +1,4 @@
+{"answer_id": "a-44318", "provider": "freeai", "model": "auto/chat:free", "tokens": 2435, "finish_reason": "stop", "answer": "REJECT It answers a different question than the one asked.", "verdict": "fail"}
+{"answer_id": "a-94960", "provider": "freeai", "model": "auto/chat:free", "tokens": 1887, "finish_reason": "stop", "answer": "REJECT because it falsely claims index returns depend on others being poor.", "verdict": "fail"}
+{"answer_id": "a-52062", "provider": "freeai", "model": "auto/chat:free", "tokens": 2767, "finish_reason": "stop", "answer": "REJECT, claim that buying at $1 and selling at $40 'if lucky' explains stock worth, which is false and irrelevant.", "verdict": "fail"}
+{"answer_id": "a-66478", "provider": "freeai", "model": "auto/chat:free", "tokens": 2617, "finish_reason": "stop", "answer": "REJECT: Answer answers a different question than asked.", "verdict": "fail"}
