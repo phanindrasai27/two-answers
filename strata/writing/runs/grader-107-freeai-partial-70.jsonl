@@ -80,3 +80,5 @@
 {"answer_id": "a-150546", "provider": "freeai", "model": "auto/chat:free", "tokens": 4171, "finish_reason": "stop", "answer": "REJECT Because it claims 'of course it is a scam' as indisputable fact, ignoring the user's 'not by mistake' condition.", "verdict": "fail"}
 {"answer_id": "a-128332", "provider": "freeai", "model": "auto/chat:free", "tokens": 3704, "finish_reason": "stop", "answer": "REJECT, false claim that selling is the only solution ignores user's stated constraints.", "verdict": "fail"}
 {"answer_id": "a-49894", "provider": "freeai", "model": "auto/chat:free", "tokens": 2172, "finish_reason": "stop", "answer": "REJECT Claim that banks refund nothing for check fraud scams", "verdict": "fail"}
+{"answer_id": "a-83797", "provider": "freeai", "model": "auto/chat:free", "tokens": 10523, "finish_reason": "length", "answer": "", "error": "neither ACCEPT nor REJECT"}
+{"answer_id": "a-102999", "provider": "freeai", "model": "auto/chat:free", "tokens": 10832, "finish_reason": "length", "answer": "", "error": "neither ACCEPT nor REJECT"}
