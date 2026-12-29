@@ -24,7 +24,10 @@ def main():
     ap.add_argument("--labels2", default="blind/labels-r2-wrongside.jsonl", help="independent read; truth is the intersection")
     ap.add_argument("--manifest", default="blind/wrongside-manifest.json")
     ap.add_argument("--answers", default="blind/wrongside-blind.jsonl")
-    ap.add_argument("--feature", default="length", choices=["length"], help="the null's only feature today")
+    ap.add_argument("--feature", default="length", choices=["length", "words"], help="the null's feature")
+    ap.add_argument("--frame", default="agreed", choices=["agreed", "full"],
+                    help="agreed: the 30 both-correct against the 21 neither-correct (the published frame); "
+                         "full: the 30 both-correct against every judged answer not both-correct")
     ap.add_argument("--review-minutes", type=float, default=5.0)
     ap.add_argument("--boot", type=int, default=2000)
     a = ap.parse_args()
@@ -36,15 +39,18 @@ def main():
     if not correct:
         print("cannot tell: the two label files share no correct items"); return 3
     a2i = {r["answer_id"]: k for k, r in json.load(open(a.manifest)).items()}
-    feat = {r["item_id"]: len(r["answer"]) for r in load(a.answers)}
+    feat = ({r["item_id"]: len(r["answer"]) for r in load(a.answers)} if a.feature == "length"
+            else {r["item_id"]: len(r["answer"].split()) for r in load(a.answers)})
     got = {}
     for r in load(a.verdicts):
         if isinstance(r, dict) and r.get("verdict") in ("pass", "fail"):
             i = a2i.get(r.get("item_id") or r.get("answer_id"), r.get("item_id"))
             if i in A: got[i] = r["verdict"] == "fail"
-    items = [i for i in got if i in feat]
+    neither = {i for i in A if A[i] != "correct" and B[i] != "correct"}
+    keep = (correct | neither) if a.frame == "agreed" else (correct | (set(A) - correct))
+    items = [i for i in got if i in feat and i in keep]
     if len(items) < 20:
-        print(f"cannot tell: {len(items)} judged items with a feature"); return 3
+        print(f"cannot tell: {len(items)} judged items in the {a.frame} frame"); return 3
     wrong = [i for i in items if i not in correct]
 
     def ba(flags):
@@ -54,7 +60,10 @@ def main():
 
     base = {i: got[i] for i in items}
     order = sorted(items, key=lambda i: -feat[i])
-    best = max((ba({i: j < k for j, i in enumerate(order)}), k) for k in range(len(items) + 1))
+    best_long = max((ba({i: j < k for j, i in enumerate(order)}), k) for k in range(len(items) + 1))
+    asc = sorted(items, key=lambda i: feat[i])
+    best_short = max((ba({i: j < k for j, i in enumerate(asc)}), k) for k in range(len(items) + 1))
+    best, direction = (best_short, "shortest") if best_short[0] > best_long[0] else (best_long, "longest")
     diff = ba(base) - best[0]
     rng = random.Random(7); boots = []
     for _ in range(a.boot):
@@ -76,8 +85,13 @@ def main():
     minutes_saved = per100_skip * a.review_minutes
     breakeven = minutes_saved / per100_wrong if per100_wrong else float("inf")
 
-    print(f"checker      balanced accuracy {ba(base):.4f}  ({len(items)} judged, {len(wrong)} wrong, {len(items)-len(wrong)} correct)")
-    print(f"null ({a.feature:>6}) balanced accuracy {best[0]:.4f}  at its best threshold (reject the {best[1]} longest)")
+    print(f"frame        {a.frame}: {len(items)-len(wrong)} both-correct against {len(wrong)} "
+          f"{'neither-correct' if a.frame == 'agreed' else 'not-both-correct'}")
+    print(f"checker      balanced accuracy {ba(base):.4f}  ({len(items)} judged)")
+    print(f"null ({a.feature:>6}) balanced accuracy {best[0]:.4f}  at its best threshold (reject the {best[1]} "
+          f"{direction}), against {best_long[0]:.4f} the other way")
+    if abs(best[0] - ba(base)) < 5e-5:
+        print("             it ties the checker exactly at that threshold")
     print(f"difference   {diff:+.4f}   95% interval [{lo:+.4f}, {hi:+.4f}]  ({a.boot} bootstrap draws)")
     print(f"as a filter  per 100 items: {per100_skip:.1f} reviews skipped, {per100_wrong:.1f} wrong answers admitted unreviewed")
     print(f"break-even   at {a.review_minutes:g} minutes a review, {minutes_saved:.0f} minutes saved against {per100_wrong:.1f} escaped wrong answers")

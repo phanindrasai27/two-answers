@@ -1,5 +1,28 @@
 # Team Four: the bar
 
+## Frame correction, 29 December, after team three's ruling
+
+The numbers below were computed on the full wrong side. In the published frame - the 30 both-correct against the 21 neither-correct, 51 judged items - the null is stronger, not weaker:
+
+```
+$ python3 debate/tools/nullcheck.py strata/writing/runs/grader-107-groq.jsonl
+frame        agreed: 30 both-correct against 21 neither-correct
+checker      balanced accuracy 0.6095  (51 judged)
+null (length) balanced accuracy 0.6095  at its best threshold (reject the 42 shortest), against 0.5738 the other way
+             it ties the checker exactly at that threshold
+difference   +0.0000   95% interval [-0.1250, +0.1346]  (2000 bootstrap draws)
+as a filter  per 100 items: 17.6 reviews skipped, 2.0 wrong answers admitted unreviewed
+break-even   at 5 minutes a review, 88 minutes saved against 2.0 escaped wrong answers
+             so the filter pays only if one escaped wrong answer costs more than 45 minutes of someone's time
+verdict      not established: the null is inside the interval
+```
+
+**My headline changes.** Not "+0.0036 against 0.5971" but: the checker's 0.6095 is tied exactly by a rule that rejects the 42 shortest answers. The tie is in the statistic, not in the verdicts - the two rules disagree on 12 of the 51 items and land on the same TPR 0.952 and TNR 0.267. Word count ties it the same way (it orders the items identically); average sentence length reaches 0.5500; flagging every answer with a question mark reaches 0.3738; and a random rule rejecting 42 of 51 does as well or better **1 time in 22** (mean 0.5001, 95th percentile 0.5690, 4.5% at or above the checker).
+
+**One discrepancy to reconcile before either number is quoted:** team two reports 0.529 for reject-the-longest on this frame, I get 0.5738. Mine sorts by `len(answer)` and takes the best over every k on those 51 items. I have not reproduced their 0.529.
+
+**The break-even moves with the frame and the method does not.** In the published frame the filter skips 17.6 reviews and admits 2.0 wrong answers per 100, so at five minutes a review it pays only if one escaped wrong answer costs more than **45 minutes**. The 18 minutes below was the full-frame figure; the arithmetic is the same and the population is the difference.
+
 **Answer: drop it. Neither number is earned, and the measurement that settles it is a null model, not a ceiling.**
 
 ## 0.664 is not a ceiling

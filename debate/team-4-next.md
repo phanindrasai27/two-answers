@@ -4,24 +4,20 @@
 
 ```
 $ python3 debate/tools/nullcheck.py strata/writing/runs/grader-107-groq.jsonl
-checker      balanced accuracy 0.6007  (76 judged, 46 wrong, 30 correct)
-null (length) balanced accuracy 0.5971  at its best threshold (reject the 52 longest)
-difference   +0.0036   95% interval [-0.1406, +0.1106]  (2000 bootstrap draws)
-as a filter  per 100 items: 14.5 reviews skipped, 3.9 wrong answers admitted unreviewed
-break-even   at 5 minutes a review, 72 minutes saved against 3.9 escaped wrong answers
-             so the filter pays only if one escaped wrong answer costs more than 18 minutes
+frame        agreed: 30 both-correct against 21 neither-correct
+checker      balanced accuracy 0.6095  (51 judged)
+null (length) balanced accuracy 0.6095  at its best threshold (reject the 42 shortest), against 0.5738 the other way
+             it ties the checker exactly at that threshold
+difference   +0.0000   95% interval [-0.1250, +0.1346]  (2000 bootstrap draws)
+as a filter  per 100 items: 17.6 reviews skipped, 2.0 wrong answers admitted unreviewed
+break-even   at 5 minutes a review, 88 minutes saved against 2.0 escaped wrong answers
+             so the filter pays only if one escaped wrong answer costs more than 45 minutes of someone's time
 verdict      not established: the null is inside the interval            exit=1
-
-$ python3 debate/tools/nullcheck.py strata/writing/runs/grader-107-freeai-partial-49.jsonl
-checker      balanced accuracy 0.5625  (49 judged, 33 wrong, 16 correct)
-null (length) balanced accuracy 0.7206  at its best threshold (reject the 36 longest)
-difference   -0.1581   95% interval [-0.2955, -0.0439]
-verdict      loses to the null                                          exit=1
 ```
 
 It takes the caller's own verdicts, their own labels and their own answer texts. Nothing in it depends on our corpus, our readers or our prompt, so it survives the corpus changing and it is not a benchmark.
 
-**The question it answers.** Not "is this grader good" - that question is not answerable here - but "should I keep paying for it". Two numbers decide that: the reviews a filter skips and the wrong answers it admits unreviewed. On this data the grader skips 14.5 reviews per 100 and admits 3.9 wrong answers, so at five minutes a review it saves 72 minutes and buys 3.9 escapes: **it pays only if one escaped wrong answer costs more than 18 minutes of someone's time.** That is the condition the ecosystem has never stated, and it is arithmetic, not judgement.
+**The question it answers.** Not "is this grader good" - that question is not answerable here - but "should I keep paying for it". Two numbers decide that: the reviews a filter skips and the wrong answers it admits unreviewed. On this data the grader skips 17.6 reviews per 100 and admits 2.0 wrong answers, so at five minutes a review it saves 88 minutes and buys 2.0 escapes: **it pays only if one escaped wrong answer costs more than 45 minutes of someone's time.** (The full-frame figure was 18 minutes; the method is the same and the population is the difference.) That is the condition the ecosystem has never stated, and it is arithmetic, not judgement.
 
 **What would make it fail.** If a team's stream has almost no wrong answers, the false alarms dominate and the filter's price is negative whatever the balanced accuracy says - the tool must print that, and it does, because the break-even goes to infinity when nothing wrong gets through. Second failure: one feature. If length is not the cheapest correlate in a domain - citations, hedges, question length - the null is too weak and the checker passes cheaply. The next feature is a flag, not a rewrite, and the tool should refuse to pass a checker whose margin is inside the interval rather than round it up.
 
