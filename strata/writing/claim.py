@@ -104,7 +104,9 @@ def main():
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
-                if r.get("answer_id") and (r.get("span") or r.get("error") == "NONE"):
+                # A row that answered NONE is done: span is present and null. Only an error row
+                # is retried, and a pass that re-asks a NONE burns a call against a hard quota.
+                if r.get("answer_id") and "span" in r and "error" not in r:
                     done.add(r["answer_id"])
     fresh = not path.exists() or not path.read_text().strip()
     out = open(path, "a", encoding="utf-8")
