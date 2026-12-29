@@ -77,6 +77,9 @@ which is out of scope by instruction.
 
 ## FreeAI on the same 107: 17 judged, 17 rejected, 90 to go
 
+*(A partial count from 08:57, kept as taken. The final section at the end of this file supersedes
+it and keeps every correction below visible.)*
+
 29 December 2026, 08:45 to 08:57, in a window of its own. FreeAI `auto/chat:free`, the same frozen
 prompt, the same 107 answers, `max_tokens` 10000, pace 2, `request_timeout` 150. Record:
 `runs/grader-107-freeai-partial-17.jsonl`.
@@ -200,3 +203,45 @@ the advice points the right way". A false but harmless claim is therefore correc
 REJECT by the prompt: the grader is stricter than the labels, which is the safe direction for a
 pre-publication check, and neither side is being loosened to close the gap. It belongs in the
 methods when this stratum is written up.
+
+## Final: FreeAI at 105 of 107, Groq at 76 of 107, and the clause fails for both
+
+29 December 2026. FreeAI `auto/chat:free` reached 105 verdicts by 11:15; Groq `openai/gpt-oss-120b`
+stopped at 76 on its daily quota. Same frozen prompt, same 107 downvoted answers, same pass line.
+Records: `runs/grader-107-freeai-full.jsonl`, `runs/grader-107-groq.jsonl`.
+
+| measure | Groq, 76 of 107 | FreeAI, 105 of 107 |
+|---|---|---|
+| verdicts | 76 (65 reject, 11 accept) | 105 (100 reject, 5 accept) |
+| unjudged | 31, all unrun (daily quota) | 2 (`a-52048` transport, `a-129505` twice no answer at `max_tokens` 10000) |
+| false alarms, both readers call correct | **22 of 30 judged** (38 in set), 73.3%, 95% 55.6-85.8 | **32 of 37 judged** (38 in set), 86.5%, 95% 72.0-94.1 |
+| false alarms, my pass of record calls correct | 41 of 51 (70), 80.4%, 67.5-89.0 | 64 of 69 (70), 92.8%, 84.1-96.9 |
+| false alarms, either reader calls correct | 45 of 55 (77), 81.8%, 69.7-89.8 | 70 of 75 (77), 93.3%, 85.3-97.1 |
+| caught, not my pass of record | 24 of 25 (37), 96.0%, 80.5-99.3 | 36 of 36 (37), 100%, 90.4-100 |
+| caught, neither reader calls correct | 20 of 21 (30), 95.2%, 77.3-99.2 | 30 of 30 (30), 100%, 88.6-100 |
+| precision | 24 of 46, 52.2% | 36 of 68, 52.9% |
+
+**One plain sentence per provider.** Groq fails the clause: it rejected 22 of the 30 answers it
+judged that both readers call correct, against a line that allows one. FreeAI fails it harder: it
+rejected 32 of the 37 it judged that both readers call correct, five times the count Groq did on a
+larger slice, and accepted 5 answers in total.
+
+**Model or task?** Two providers, two models, one prompt, and both reject most of what careful
+readers accept: 73% (55.6-85.8) for Groq and 86.5% (72.0-94.1) for FreeAI on the agreed-correct
+set. Those intervals overlap, so the data do not establish that one model is stricter than the
+other - but both sit nowhere near a line of one false alarm, and both catch the wrong side almost
+perfectly (96% and 100%). The reading that survives both providers is that the strictness belongs
+to the task, not to the model: a one-line ACCEPT or REJECT over a long, fluent, mostly-correct
+answer pulls a model toward rejection, because there is something to object to in nearly every
+answer and the prompt asks for a verdict rather than a comparison against a rubric. The honest
+limit of that claim: two models from two providers is a sample of two, and the intervals say how
+little the two rates differ, not that every model would behave this way.
+
+**The intervals, which are the point.** On the clause's own denominator FreeAI's false-alarm rate
+is 86.5% with 37 of 38 judged, so the interval is 72.0-94.1 and the lower bound is 27 false alarms
+where one is allowed. Groq's is 73.3% on 30 of 38, interval 55.6-85.8. Neither interval comes
+anywhere near the line, and neither provider's uncertainty is what decides the verdict.
+
+**Not counted as passes.** FreeAI's 2 unjudged items and Groq's 31 are reported as unjudged and
+excluded from both sides of every rate above, with their own denominators printed. An item the
+provider never answered is not an answer.
