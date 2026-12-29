@@ -13,7 +13,16 @@ Each pair is asked twice with the letters swapped, so a checker that reads posit
 the run prints three numbers beside accuracy: how often it picked the answer shown first, how often
 it picked the longer answer, and how often it gave the same verdict across the swap.
 
-**The free rules, measured with a rule that counts characters** (`--checker longer.py`):
+**The pairs are written by a command, and so is the null arm** - the gap issue #3 named:
+
+    python3 debate/attack/compare/make_pairs.py
+    wrote 32 real pairs and 31 null pairs to debate/attack/compare
+
+The null pair is two community-accepted answers to the same question, so both sides are fine and
+anything the checker scores there is length or position. Both arms are committed as `real-*.json`
+and `null-*.json`, so the numbers below are reproducible from the tree with no key and no model.
+
+**The free rules, measured with a rule that counts characters** (`--checker bin/longer.py --dir .`):
 
     real arm: 20/32 = 62.5% (95% 45.3 to 77.1), consistent across the swap 32/32
         picked the answer shown first 12/32; picked the longer answer 32/32
