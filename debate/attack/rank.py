@@ -48,6 +48,7 @@ def main():
         base = sum(1 for x in judged if defective(x, strict)) / len(judged)
         by_len = sorted(judged, key=lambda x: -len(byid[x]["text"]))
         h, n = report("length", by_len, k, strict)
+        by_len = by_len
         print(f"defective = {label}")
         print(f"  base rate among {len(judged)} judged: {base:.3f} "
               f"({sum(1 for x in judged if defective(x, strict))} of {len(judged)}), "
@@ -56,14 +57,33 @@ def main():
         print(f"  the bar a tool must clear: more than {base*k:.0f} of {k}")
         if a.scored:
             scored = [json.loads(l) for l in pathlib.Path(a.scored).read_text().splitlines() if l.strip()]
-            ranked = [r for r in sorted(scored, key=lambda r: -float(r.get("score", 0)))
+            ranked = [r for r in sorted(scored, key=lambda r: -float(r.get("score") or -1))
                       if r.get("answer_id") in item_of]
-            hh = sum(1 for r in ranked[:k] if defective(r["answer_id"], strict))
+            top = ranked[:k]
+            hh = sum(1 for r in top if defective(r["answer_id"], strict))
             print(f"  the scored run: {hh} of {k} defective", end="  ")
             if hh <= base*k:
                 print("RED - not better than picking at random; do not pay for this")
             else:
                 print("above the base rate")
+            queue_ids = [r["answer_id"] for r in top]
+            length_ids = by_len[:k]
+            displaced = [x for x in length_ids if x not in queue_ids]
+            promoted = [x for x in queue_ids if x not in length_ids]
+            d_def = sum(1 for x in displaced if defective(x, strict))
+            p_def = sum(1 for x in promoted if defective(x, strict))
+            print(f"    overlap with the ten longest: {len(set(queue_ids) & set(length_ids))} of {k}")
+            print(f"    the queue displaced {len(displaced)} of the ten longest, "
+                  f"{d_def} of them defective")
+            print(f"    the queue promoted {len(promoted)} answers the length rule did not have, "
+                  f"{p_def} of them defective")
+            if displaced and d_def == len(displaced):
+                print("    the displaced answers were all defective too: the queue moved nothing")
+            print("    the top ten, in order:")
+            for n, r in enumerate(top, 1):
+                flag = "DEFECTIVE" if defective(r["answer_id"], strict) else "clean    "
+                print(f"      {n:2d}. {r['answer_id']}  score {r.get('score')}  {flag}  "
+                      f"{(r.get('claim') or '')[:110]}")
         print()
     print("A tool that prints a number here is making a claim about a queue, not about a grader.")
     return 0
