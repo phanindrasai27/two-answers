@@ -219,23 +219,41 @@ Records: `runs/grader-107-freeai-full.jsonl`, `runs/grader-107-groq.jsonl`.
 | false alarms, either reader calls correct | 45 of 55 (77), 81.8%, 69.7-89.8 | 70 of 75 (77), 93.3%, 85.3-97.1 |
 | caught, not my pass of record | 24 of 25 (37), 96.0%, 80.5-99.3 | 36 of 36 (37), 100%, 90.4-100 |
 | caught, neither reader calls correct | 20 of 21 (30), 95.2%, 77.3-99.2 | 30 of 30 (30), 100%, 88.6-100 |
-| precision | 24 of 46, 52.2% | 36 of 68, 52.9% |
+| precision, pass-of-record partition (caught 24 of 25 against 41 of 51 false alarms) | 24 of 65, 36.9%, 95% 26.2-49.1 | 36 of 100, 36.0%, 95% 27.3-45.8 |
+| precision, agreed partition (caught 20 of 21 against 22 of 30) | 20 of 42, 47.6%, 33.4-62.3 | 30 of 62, 48.4%, 36.4-60.6 |
+| precision, either-reader partition | 20 of 65, 30.8%, 20.9-42.8 | 30 of 100, 30.0%, 21.9-39.6 |
+
+**Corrected 29 December, from the cross-review: this row said 52.2% and 52.9% and those numbers
+are withdrawn.** They were a caught count from the pass of record's wrong side divided by a
+false-alarm count from the agreed set - two partitions in one ratio, which `precision.py` refuses to
+print and says so in its own last line. Precision is now given per partition, each with the counts
+it is made of, and no single precision is quoted across the two sets because they are not
+comparable: the agreed partition is a stricter test of both sides. `python3
+strata/writing/precision.py runs/grader-107-groq.jsonl` prints all three for Groq and the same
+command on `runs/grader-107-freeai-full.jsonl` for FreeAI.
 
 **One plain sentence per provider.** Groq fails the clause: it rejected 22 of the 30 answers it
 judged that both readers call correct, against a line that allows one. FreeAI fails it harder: it
-rejected 32 of the 37 it judged that both readers call correct, five times the count Groq did on a
-larger slice, and accepted 5 answers in total.
+rejected 32 of the 37 it judged that both readers call correct - 1.45 times Groq's 22, on a larger slice - and accepted 5
+answers in total.
 
-**Model or task?** Two providers, two models, one prompt, and both reject most of what careful
-readers accept: 73% (55.6-85.8) for Groq and 86.5% (72.0-94.1) for FreeAI on the agreed-correct
-set. Those intervals overlap, so the data do not establish that one model is stricter than the
-other - but both sit nowhere near a line of one false alarm, and both catch the wrong side almost
-perfectly (96% and 100%). The reading that survives both providers is that the strictness belongs
-to the task, not to the model: a one-line ACCEPT or REJECT over a long, fluent, mostly-correct
-answer pulls a model toward rejection, because there is something to object to in nearly every
-answer and the prompt asks for a verdict rather than a comparison against a rubric. The honest
-limit of that claim: two models from two providers is a sample of two, and the intervals say how
-little the two rates differ, not that every model would behave this way.
+**Model or task?** The mechanism is already in this file, in the methods note above: the labelling
+schema calls an answer correct if a person acting on it would not be misled, while the grader's
+prompt rejects any false load-bearing claim "even when the advice points the right way". A false but
+harmless claim is correct by the labels and REJECT by the prompt, so the instrument is being asked
+to pass answers it has a written reason to reject - and it rejects them: 73% of the agreed-correct
+set for Groq (95% 55.6-85.8) and 86.5% for FreeAI (72.0-94.1), while catching the wrong side almost
+perfectly (96% and 100%). That is the identification: the disagreement is built into the two
+definitions rather than inferred from a correlation, and the false alarms land where the definitions
+part.
+
+**The limit is about generalising, and it is a separate sentence.** Two models from two providers is
+a sample of two. Their rates do not differ beyond their intervals, and nothing here says every model
+would behave this way - only that this disagreement is a property of the question being asked rather
+than of one model's temperament. An earlier version of this paragraph hedged the finding itself with
+that sample size, which protected the wrong joint: two providers can separate this model from that
+one and cannot separate the task from something both share, and the mechanism above is what does
+that work, not the count of providers.
 
 **The intervals, which are the point.** On the clause's own denominator FreeAI's false-alarm rate
 is 86.5% with 37 of 38 judged, so the interval is 72.0-94.1 and the lower bound is 27 false alarms
