@@ -22,7 +22,7 @@ The null pair is two community-accepted answers to the same question, so both si
 anything the checker scores there is length or position. Both arms are committed as `real-*.json`
 and `null-*.json`, so the numbers below are reproducible from the tree with no key and no model.
 
-**The free rules, measured with a rule that counts characters** (`--checker bin/longer.py --dir .`):
+**The free rules, measured with a rule that counts characters** (`--checker debate/attack/compare/bin/longer.py`):
 
     real arm: 20/32 = 62.5% (95% 45.3 to 77.1), consistent across the swap 32/32
         picked the answer shown first 12/32; picked the longer answer 32/32

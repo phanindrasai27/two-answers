@@ -55,7 +55,7 @@ def report(name, hits, n, same, first=0, longer=0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--checker", required=True)
-    ap.add_argument("--dir", default=".")
+    ap.add_argument("--dir", default=str(pathlib.Path(__file__).resolve().parent))
     a = ap.parse_args()
     real = sorted(pathlib.Path(a.dir).glob("real-*.json"))
     null = sorted(pathlib.Path(a.dir).glob("null-*.json"))
