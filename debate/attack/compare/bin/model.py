@@ -21,14 +21,14 @@ the style or the order. Answer with one line: A or B, then the claim that decide
 20 words."""
 
 def ask(payload):
-    body = json.dumps({"model": MODEL, "temperature": 0, "max_tokens": 400,
+    body = json.dumps({"model": MODEL, "temperature": 0, "max_tokens": 150,
                        "reasoning_effort": "low",
                        "messages": [{"role": "user", "content": PROMPT.format(**payload)}]}).encode()
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body,
                                  headers={"Authorization": "Bearer " + KEY,
                                           "Content-Type": "application/json",
                                           "User-Agent": "writing-stratum-grader/0.2"})
-    for attempt in range(5):
+    for attempt in range(25):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 d = json.load(r)
@@ -37,8 +37,8 @@ def ask(payload):
             m = re.search(r"\b([AB])\b", text)
             return (m.group(1) if m else "A"), text[:200]
         except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 4:
-                import time; time.sleep(30 + 15 * attempt); continue
+            if e.code == 429 and attempt < 24:
+                import time; time.sleep(20); continue
             raise
     return "A", "retries exhausted"
 

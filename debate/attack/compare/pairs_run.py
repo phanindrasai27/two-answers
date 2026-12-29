@@ -12,7 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 def ask(payload):
     out = subprocess.run([sys.executable, str(HERE / "bin" / "model.py")],
-                         input=json.dumps(payload), capture_output=True, text=True, timeout=300)
+                         input=json.dumps(payload), capture_output=True, text=True, timeout=420)
     v = out.stdout.strip().upper()[:1]
     return v if v in ("A", "B") else None
 

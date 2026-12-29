@@ -7,7 +7,7 @@ sides are fine and any signal is length or position.
 
     python3 debate/attack/compare/pairs_run.py --arm real --log /tmp/pairs-real.jsonl
     python3 debate/attack/compare/pairs_run.py --arm null --log /tmp/pairs-null.jsonl
-    python3 debate/attack/compare/paired.py --checker debate/attack/compare/model.py   # both arms, scored
+    python3 debate/attack/compare/paired.py --checker debate/attack/compare/bin/model.py   # both arms, scored
 
 Each pair is asked twice with the letters swapped, so a checker that reads position is caught, and
 the run prints three numbers beside accuracy: how often it picked the answer shown first, how often
@@ -26,3 +26,19 @@ arm as on the real one, has failed the same test the queue failed.
 **Status, 11:12:** the harness and the pairs are committed; the model arm has not run. Both Groq
 models are at the 100-request daily cap (`requests per day (RPD): Limit 100, Used 100`) and the
 FreeAI token is not allowed for sandbox use. The run is one command and roughly 64 calls.
+
+**Status, 12:22:** the model arm has still not run. Both Groq models report
+`requests per day (RPD): Limit 100, Used 100` on any call, 120b and 20b each, and the FreeAI token is
+refused for sandbox use, so the comparison has no provider today. What is proven without one: the
+pairs exist, the harness runs, the free rules are measured (62.5 percent for length on the real arm,
+61.3 on the null), and the bar is 62.5. What is not: whether a model clears it.
+
+To run it when a provider is available:
+
+    python3 debate/attack/compare/pairs_run.py --arm real --log /tmp/pairs-real.jsonl
+    python3 debate/attack/compare/pairs_run.py --arm null --log /tmp/pairs-null.jsonl
+    python3 debate/attack/compare/score_log.py /tmp/pairs-real.jsonl real
+    python3 debate/attack/compare/score_log.py /tmp/pairs-null.jsonl null
+
+64 calls for the real arm and 62 for the null, about 3 seconds each on a provider that is not rate
+limited, and the scorer needs no key.
