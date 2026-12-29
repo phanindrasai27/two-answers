@@ -1,0 +1,2 @@
+{"record": "run", "provider": "freeai", "model": "auto/chat:free", "endpoint": "https://www.freeai.com/api/v1/chat/completions", "item_set": "wrongside", "items": 107, "shard": "1/2", "answer_cap": 3000, "prompt_sha256": "4c2fa88257de", "prompt_template_chars": 876, "max_tokens": 4000, "request_timeout": 150}
+{"answer_id": "a-94960", "provider": "freeai", "error": "truncated: empty content at finish_reason=length", "max_tokens": 4000, "tokens": 4392}
