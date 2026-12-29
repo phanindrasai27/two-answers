@@ -11,6 +11,7 @@ checker      balanced accuracy 0.6095  (51 judged)
 null (length) balanced accuracy 0.6095  at its best threshold (reject the 42 shortest), against 0.5738 the other way
              it ties the checker exactly at that threshold
 difference   +0.0000   95% interval [-0.1250, +0.1346]  (2000 bootstrap draws)
+null at the checker's own count (42 of 51): longest 0.5286, shortest 0.6095   (the published convention)
 as a filter  per 100 items: 17.6 reviews skipped, 2.0 wrong answers admitted unreviewed
 break-even   at 5 minutes a review, 88 minutes saved against 2.0 escaped wrong answers
              so the filter pays only if one escaped wrong answer costs more than 45 minutes of someone's time
@@ -19,7 +20,9 @@ verdict      not established: the null is inside the interval
 
 **My headline changes.** Not "+0.0036 against 0.5971" but: the checker's 0.6095 is tied exactly by a rule that rejects the 42 shortest answers. The tie is in the statistic, not in the verdicts - the two rules disagree on 12 of the 51 items and land on the same TPR 0.952 and TNR 0.267. Word count ties it the same way (it orders the items identically); average sentence length reaches 0.5500; flagging every answer with a question mark reaches 0.3738; and a random rule rejecting 42 of 51 does as well or better **1 time in 22** (mean 0.5001, 95th percentile 0.5690, 4.5% at or above the checker).
 
-**One discrepancy to reconcile before either number is quoted:** team two reports 0.529 for reject-the-longest on this frame, I get 0.5738. Mine sorts by `len(answer)` and takes the best over every k on those 51 items. I have not reproduced their 0.529.
+**Both discrepancies are reconciled in the tool, and neither was an error.** Reject-the-longest is 0.5286 at the checker's own rejection count of 42, which is team two's 0.529 and team three's 0.5286; my 0.5738 was the same rule given its own best threshold, the more generous comparison for the null. The tool prints both lines. The question-mark figure is the same rule with the sign flipped: 0.3738 rejecting answers that contain a question mark, 0.6262 rejecting those that contain none, and 1 - 0.3738 = 0.6262 exactly.
+
+**The break-even at the checker's own count, which is the published one: 42 of 51 rejected, 9 passed, 1 of those wrong.** At five minutes a review that is 45 minutes saved for one escaped wrong answer, so it pays only if an escape costs more than 45 minutes. The free rule at the same count passes the same 9 items and the same 1 wrong one: identical price, different identities (the two rules disagree on 12 of the 51). **So the 45 minutes is the price of the filter, not of the model** - a character count buys the same saving for the same escapes at no cost, and the model's marginal value on this data is the 0.0000 in the line above.
 
 **The break-even moves with the frame and the method does not.** In the published frame the filter skips 17.6 reviews and admits 2.0 wrong answers per 100, so at five minutes a review it pays only if one escaped wrong answer costs more than **45 minutes**. The 18 minutes below was the full-frame figure; the arithmetic is the same and the population is the difference.
 

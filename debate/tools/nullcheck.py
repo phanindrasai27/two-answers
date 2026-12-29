@@ -93,9 +93,25 @@ def main():
     if abs(best[0] - ba(base)) < 5e-5:
         print("             it ties the checker exactly at that threshold")
     print(f"difference   {diff:+.4f}   95% interval [{lo:+.4f}, {hi:+.4f}]  ({a.boot} bootstrap draws)")
+    kk0 = sum(1 for i in items if got[i])
+    fixed_long = ba({i: j < kk0 for j, i in enumerate(order)})
+    fixed_short = ba({i: j < kk0 for j, i in enumerate(asc)})
+    print(f"null at the checker's own count ({kk0} of {len(items)}): longest {fixed_long:.4f}, shortest {fixed_short:.4f}"
+          f"   (the published convention; the line above gives the null its best threshold instead)")
     print(f"as a filter  per 100 items: {per100_skip:.1f} reviews skipped, {per100_wrong:.1f} wrong answers admitted unreviewed")
     print(f"break-even   at {a.review_minutes:g} minutes a review, {minutes_saved:.0f} minutes saved against {per100_wrong:.1f} escaped wrong answers")
     print(f"             so the filter pays only if one escaped wrong answer costs more than {breakeven:.0f} minutes of someone's time")
+    kk = sum(1 for i in items if got[i])
+    src = asc if direction == "shortest" else order
+    nullflags = {i: j < kk for j, i in enumerate(src)}
+    np_ = [i for i in items if not nullflags[i]]
+    nw = [i for i in np_ if i not in correct]
+    ns, nw100 = 100 * len(np_) / len(items), 100 * len(nw) / len(items)
+    print(f"the null at the same count: {len(np_)} of {len(items)} passed, {len(nw)} of them wrong "
+          f"-> {ns:.1f} skipped and {nw100:.1f} admitted per 100, break-even "
+          f"{(ns * a.review_minutes / nw100) if nw100 else float('inf'):.0f} minutes")
+    if len(np_) == len(passed) and len(nw) == len(admitted_wrong):
+        print("             identical price: the free rule buys the same saving for the same escapes")
     if lo <= 0 <= hi:
         print("verdict      not established: the null is inside the interval"); return 1
     print("verdict      beats the null" if diff > 0 else "verdict      loses to the null")
