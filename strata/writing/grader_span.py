@@ -38,6 +38,7 @@ so beside the number rather than under it.
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import pathlib
@@ -191,6 +192,14 @@ def run(record: str, budget: int, key_file: str, pace=None, only=None) -> int:
                               "pass_line": {k: v for k, v in PASS_LINE.items()
                                             if not isinstance(v, dict)}}) + "\n")
         out.flush()
+    # Every pass records the settings it ran under, so a recomputation from the record alone can see
+    # when the transport or the stream count changed instead of having to trust a paragraph.
+    out.write(json.dumps({"record": "setting", "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+                          "pass_started": True, "request_timeout": TIMEOUT,
+                          "provider": PROVIDER, "model": spec["model"],
+                          "max_tokens": spec.get("max_tokens"), "quote_min_words": QUOTE_MIN_WORDS,
+                          "prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest()[:12]}) + "\n")
+    out.flush()
     calls = 0
     for item in pool:
         if calls >= budget:

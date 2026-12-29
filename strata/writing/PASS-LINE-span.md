@@ -71,3 +71,38 @@ but a run whose transport changed halfway is two runs unless the change is writt
 here, with the time it happened. Every row written from 22:12 is under the 240-second setting; the
 rows before it were under 150, and the record's run row still carries 150 because the header was
 written once at the start.
+
+## What the line can and cannot tell apart, written before any verdict I had not seen
+
+The cross-review classified the false alarms the first instrument raised, and they are not one kind
+of failure. On the agreed-correct set FreeAI's 32 split **26 rejected for a named false claim and 6
+for answering a different question**; Groq's 22 split **20 and 2**. Eight of the 54 are relevance
+disagreements, which the labels-versus-prompt gap does not explain.
+
+That matters for this line, and it is written down now rather than explained afterwards. **The quote
+requirement is expected to act on the first class and not on the second**: a model that thinks an
+answer is off-topic can quote a sentence and reject on it, so requiring a quote gives it nothing to
+stop for. If the requirement removes the false-claim rejections and leaves the relevance ones, this
+instrument lands at about **7 false alarms of 38** on those six items alone - under the line of 8,
+with no headroom, having fixed the mechanism named and not the failures it did not name.
+
+So the line is read for both things at once, in advance:
+
+- **If the false alarms collapse to the relevance ones alone** - roughly 7 of 38, all of them
+  answers rejected for the wrong question rather than for a false claim - then the mechanism is
+  confirmed, the residual is a separate finding about the task, and this instrument passes with no
+  headroom and says so.
+- **If they do not collapse** - if false-claim rejections survive in numbers - then asking for a
+  bare verdict was not the cause, the diagnosis in `RESULTS-model-107.md` is wrong, and this
+  instrument fails its line at 8.
+
+The failure is reported with the split printed, by class, for every provider, so a reader can see
+which kind of false alarm survived rather than only how many.
+
+## The record carries its own settings
+
+A number that cannot be re-derived from the artefact is unverified, so the record itself now holds a
+`setting` row for each change, with the time: the timeout going 150 to 240 at 22:12, the stream
+count, and a settings row at the start of every pass naming the timeout, the model, `max_tokens`,
+the quote threshold and the prompt fingerprint. The prose above says what happened; the record can
+be recomputed without it.
