@@ -89,9 +89,41 @@ PASS_LINE = {
 }
 
 
+ANSWER_CAP = 3000
+
+
 def items() -> list:
     path = HERE / "answers.jsonl"
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def wrongside() -> list:
+    """The 107 downvoted answers, in the shape the prompt takes.
+
+    This is the false-alarm half: every one of these was downvoted, and two readers call 38 of
+    them correct. A grader that rejects those is rejecting what careful readers accept, which is
+    the failure the pass line's second clause is about. Answers are capped at ANSWER_CAP
+    characters and the row records that it was capped, because a truncated answer is a different
+    question and the count has to travel with the rate.
+    """
+    labels = {}
+    for line in (ROOT / "data/labels-wrongside-5.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            row = json.loads(line)
+            labels[row["answer_id"]] = row["item_id"]
+    qs = questions()
+    out = []
+    for line in (ROOT / "corpus/answers.jsonl").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row["answer_id"] not in labels:
+            continue
+        text = row.get("text") or ""
+        out.append({"id": row["answer_id"], "item_id": labels[row["answer_id"]],
+                    "question_id": row["question_id"], "answer": text[:ANSWER_CAP],
+                    "truncated": len(text) > ANSWER_CAP})
+    return out
 
 
 def questions() -> dict:
@@ -109,7 +141,7 @@ def prompt_for(item: dict, qs: dict) -> str:
 def dry_run() -> int:
     qs = questions()
     problems = []
-    for item in items():
+    for item in pool:
         prompt = prompt_for(item, qs)
         if len(prompt) > PROMPT_CHARS:
             problems.append(f"{item['id']}: prompt is {len(prompt)} characters, over {PROMPT_CHARS}")
@@ -164,10 +196,13 @@ def read_key(path: str) -> str:
     return key
 
 
-def run(record: str, budget: int, provider: str, key_file: str, only=None) -> int:
+def run(record: str, budget: int, provider: str, key_file: str, only=None,
+        item_set="writing", pace=None) -> int:
     spec = PROVIDERS[provider]
     key = read_key(key_file)
     qs = questions()
+    pool = wrongside() if item_set == "wrongside" else items()
+    pace = PACE_SECONDS if pace is None else pace
     # Resume: an id that already has a verdict in this file is not asked again. The record is
     # append-only, so a run that stops on a rate limit continues where it left off, and a second
     # pass cannot quietly re-ask an item until it gets the answer it wanted.
@@ -184,17 +219,19 @@ def run(record: str, budget: int, provider: str, key_file: str, only=None) -> in
         out.write(json.dumps({"record": "run", "provider": provider, "model": spec["model"],
                               "endpoint": spec["endpoint"], "prompt_chars": PROMPT_CHARS,
                               "max_tokens": spec.get("max_tokens", MAX_TOKENS),
-                              "items": len(items())}) + "\n")
+                              "item_set": item_set, "pace_seconds": pace,
+                              "answer_cap": ANSWER_CAP if item_set == "wrongside" else None,
+                              "items": len(pool)}) + "\n")
         out.flush()
     calls = 0
-    for item in items():
+    for item in pool:
         if calls >= budget:
             print(f"budget reached at {calls} calls")
             break
         if item["id"] in done or (only and item["id"] not in only):
             continue
         if calls:
-            time.sleep(PACE_SECONDS)
+            time.sleep(pace)
         body = json.dumps({"model": spec["model"], "temperature": 0,
                            "max_tokens": spec.get("max_tokens", MAX_TOKENS),
                            "reasoning_effort": "low",
@@ -271,6 +308,11 @@ def main(argv=None) -> int:
     parser.add_argument("--record", default=None)
     parser.add_argument("--budget", type=int, default=20)
     parser.add_argument("--provider", default="groq", choices=sorted(PROVIDERS))
+    parser.add_argument("--items", default="writing", choices=("writing", "wrongside"),
+                        help="which item set: the eight written answers, or the 107 downvoted "
+                             "answers for the false-alarm half of the pass line")
+    parser.add_argument("--pace", type=float, default=None,
+                        help="seconds between calls; recorded in the run row")
     parser.add_argument("--only", default=None,
                         help="comma-separated ids, for a provider that cannot answer some items: "
                              "the exclusion is recorded in the run row rather than left implicit")
@@ -285,7 +327,8 @@ def main(argv=None) -> int:
                   file=sys.stderr)
             return 2
         only = set(x.strip() for x in args.only.split(",")) if args.only else None
-        return run(args.record, args.budget, args.provider, args.key_file, only)
+        return run(args.record, args.budget, args.provider, args.key_file, only,
+                   args.items, args.pace)
     return dry_run()
 
 
