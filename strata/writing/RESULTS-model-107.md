@@ -10,7 +10,7 @@ the 25 judged items that pass calls wrong, a dodge or a non-answer, it caught **
 
 | measure | count |
 |---|---|
-| coverage | **76 of 107** verdicts (31 items not yet run) |
+| coverage | **76 of 107** verdicts - the ceiling for Groq today, see below |
 | false alarms, both readers call correct | **22 of 30 judged** (38 in the set) |
 | false alarms, my pass of record calls correct | 41 of 51 judged (70 in the set) |
 | caught, wrong/dodge/non-answer | 24 of 25 judged (37 in the set) |
@@ -44,6 +44,12 @@ three denominators. **That the number was harmless is not the point; that it was
 capped, recorded in the run row; `max_tokens` 800; temperature 0; the prompt unchanged from the
 eight-item run. The record is append-only and resumes by id, so the remaining 31 are a continuation
 and not a rerun.
+
+**Why 76 and not 107: the daily quota.** Groq's free tier allows **100 requests per day**, and it
+is exhausted. The API answers `429` with a retry-after measured in hours, not seconds. The harness
+now stops on that and records it rather than sleeping through it: a run that hangs for hours inside
+a call hides the reason and leaves a record that looks like nothing happened. So 76 of 107 is where
+Groq ends today, and the remaining 31 are a continuation after the quota resets, not a decision.
 
 **Not done:** the 31 remaining items; the same run on FreeAI, which at ~40 to 60 seconds a call
 would take roughly an hour and a half; and any third provider, which is out of scope by instruction.

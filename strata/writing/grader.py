@@ -63,6 +63,10 @@ PROVIDERS = {
 }
 MAX_TOKENS = 800
 PACE_SECONDS = 7
+# A request that hangs is not a verdict: it is recorded as a timeout and the run moves on, so a
+# stalled provider shows up in the record instead of stalling the whole set.
+REQUEST_TIMEOUT = 45
+MAX_RETRY_WAIT = 120
 PROMPT_CHARS = 6000
 
 PROMPT = """You are checking one answer to a personal-finance question before it is published.
@@ -255,7 +259,7 @@ def run(record: str, budget: int, provider: str, key_file: str, only=None,
             "Authorization": "Bearer " + key, "Content-Type": "application/json",
             "User-Agent": "writing-stratum-grader/0.2"})
         try:
-            with urllib.request.urlopen(request, timeout=120) as handle:
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as handle:
                 payload = json.loads(handle.read())
                 choice = payload["choices"][0]
                 answer = choice["message"].get("content", "")
@@ -272,6 +276,17 @@ def run(record: str, budget: int, provider: str, key_file: str, only=None,
                 # response names, then ask once more; if it is still limited, record it and stop
                 # rather than burning the rest of the budget on refusals.
                 wait = int(error.headers.get("retry-after") or PACE_SECONDS * 2)
+                if wait > MAX_RETRY_WAIT:
+                    # A daily quota is not a pause: sleeping through it inside a call hangs the
+                    # run for hours and hides the reason. Record it and stop, so the next reader
+                    # sees "quota" rather than an empty record.
+                    out.write(json.dumps({"answer_id": item["id"], "provider": provider,
+                                          "error": "rate limited beyond the retry window",
+                                          "detail": f"retry-after {wait}s: {detail[:120]}"}) + "\n")
+                    out.flush()
+                    print(f"stopping: {provider} asks for a {wait}s wait on {item['id']} - a daily "
+                          f"quota, not a pause. {calls} call(s) made this pass.")
+                    break
                 print(f"rate limited on {item['id']}; waiting {wait}s")
                 time.sleep(wait + 1)
                 try:
