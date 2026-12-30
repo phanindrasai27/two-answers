@@ -358,6 +358,16 @@ objection is then counted in the false-claim column. That is what `PASS-LINE-spa
 before the run - "a model that thinks an answer is off-topic can quote a sentence and reject on it" -
 and the opposite of the sentence this file carried for an hour.
 
+**One instance, not two - a claim withdrawn on 30 December.** Two working updates that evening said
+this was the second time a pre-registered sentence had caught a later write-up. Re-checked against
+the files, only this one can be cited end to end. The other - that the pass line itself caught the
+diagnosis - is not a second catch: no other sentence written before a run contradicted a later
+write-up in this tree, and the nearest case runs the other way, the bar itself being wrong about its
+own clause count until a reviewer read the code. The claim is withdrawn here rather than dropped,
+beside the passage it was made about, because a claim that cannot be re-derived is unverified rather
+than passing, and a record that shows its own retraction is worth more than one that shows only the
+catch.
+
 **Both things are true at once, and the report carries both.** The false-claim class shrank from 26
 to 19, so the requirement cut real rejections; and the shape of the reasoning changed rather than
 only the count, so three of the six relevance objections survived wearing a quote. The rate fell
