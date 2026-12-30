@@ -206,6 +206,9 @@ methods when this stratum is written up.
 
 ## Final: FreeAI at 105 of 107, Groq at 76 of 107, and the clause fails for both
 
+*(Groq's 31 unrun items were finished on the morning of 30 December; the section at the end of this
+file carries the full-coverage numbers. The 76-item figures here are kept as taken.)*
+
 29 December 2026. FreeAI `auto/chat:free` reached 105 verdicts by 11:15; Groq `openai/gpt-oss-120b`
 stopped at 76 on its daily quota. Same frozen prompt, same 107 downvoted answers, same pass line.
 Records: `runs/grader-107-freeai-full.jsonl`, `runs/grader-107-groq.jsonl`.
@@ -263,3 +266,42 @@ anywhere near the line, and neither provider's uncertainty is what decides the v
 **Not counted as passes.** FreeAI's 2 unjudged items and Groq's 31 are reported as unjudged and
 excluded from both sides of every rate above, with their own denominators printed. An item the
 provider never answered is not an answer.
+
+## Groq at 107 of 107: the quota reset, the last 31, and the same verdict
+
+30 December 2026, 05:47 to 05:51. Groq's free tier allows 100 requests a day and resets at UTC
+midnight, 05:30 IST. A single probe answered, so the 31 remaining items were run with the same
+prompt, the same model and `max_tokens` 800, paced at 3 seconds. Record:
+`runs/grader-107-groq-full.jsonl`, 107 verdicts, 0 error rows, 0 unjudged.
+
+| measure | Groq, 107 of 107 | FreeAI, 105 of 107 |
+|---|---|---|
+| verdicts | 107 (91 reject, 16 accept) | 105 (100 reject, 5 accept) |
+| unjudged | none | 2 (`a-52048` transport, `a-129505` twice no answer at `max_tokens` 10000) |
+| false alarms, both readers call correct | **27 of 38** (38 in set), 71.1%, 95% 55.2-83.0 | **32 of 37 judged** (38 in set), 86.5%, 95% 72.0-94.1 |
+| false alarms, my pass of record calls correct | 57 of 70, 81.4%, 70.8-88.8 | 64 of 69, 92.8%, 84.1-96.9 |
+| false alarms, either reader calls correct | 63 of 77, 81.8%, 71.8-88.8 | 70 of 75, 93.3%, 85.3-97.1 |
+| caught, not my pass of record | 33 of 37, 89.2%, 75.3-95.7 | 36 of 36, 100%, 90.4-100 |
+| caught, neither reader calls correct | 27 of 30, 90.0%, 74.4-96.5 | 30 of 30, 100%, 88.6-100 |
+| precision, pass-of-record partition | 33 of 90, 36.7%, 27.4-47.0 | 36 of 100, 36.0%, 27.3-45.8 |
+| precision, agreed partition | 27 of 54, 50.0%, 37.1-62.9 | 30 of 62, 48.4%, 36.4-60.6 |
+| precision, either-reader partition | 27 of 90, 30.0%, 21.5-40.1 | 30 of 100, 30.0%, 21.9-39.6 |
+
+**One plain sentence per provider.** Groq fails the clause at full coverage: 27 of the 38 answers
+both readers call correct were rejected, against a line that allows one, and the interval's lower
+bound of 55.2% is 21 false alarms where one is allowed. FreeAI fails it too: 32 of the 37 it judged
+that both readers call correct.
+
+**What full coverage changed, and what it did not.** Groq's false-alarm rate moved from 22 of 30
+judged (73.3%) to 27 of 38 (71.1%), and its catches moved from 24 of 25 to 33 of 37: the last 31
+items behaved like the first 76. The verdict was never in doubt - as the cross-review put it, 22
+false alarms on 30 of 38 cannot be lowered by judging the rest, only added to - and the value of
+finishing was to make the interval tight rather than provisional: 71.1% (55.2-83.0) on the full
+denominator instead of 73.3% (55.6-85.8) on 30 of 38.
+
+**The diagnosis is unchanged and now rests on the mechanism, with two providers at full and near
+full coverage.** The labelling schema calls an answer correct if a person acting on it would not be
+misled; the prompt rejects any false load-bearing claim even when the advice points the right way.
+A false but harmless claim is correct by the labels and REJECT by the prompt, and the false alarms
+land where the two definitions part: 71.1% for Groq, 86.5% for FreeAI, with catches at 89% and
+100%. The sample-of-two limit is a separate sentence about generalising to other models.
