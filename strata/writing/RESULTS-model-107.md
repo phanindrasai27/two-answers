@@ -336,27 +336,34 @@ against a floor of 95. **The falsification number was 8 and the result is 19**, 
 written - that asking for a bare verdict is the cause of the rejections - is falsified. That is the
 finding, and it is reported as a failure of this instrument's line, not softened.
 
-**The split by class, which was written down before the verdicts arrived.** Of the 19 rejections on
-the agreed-correct set, **all 19 are false-claim objections and none is a wrong-question objection**:
-the quoted spans name a claim the model says is false ("the profit calculation is mathematically
-incorrect", "Interest rates are not the lowest in history", "no reliable data supports this"). The
-prediction in `PASS-LINE-span.md` was that the quote requirement would act on the false-claim class
-and leave the relevance class, landing at about 7 of 38. The relevance class did not appear at all,
-and the false-claim class did not collapse: it fell from 26 rejections to 19.
+**The split by class, which was written down before the verdicts arrived.** None of the 19
+rejections on the agreed-correct set states a relevance objection: every one names a claim and quotes
+it, and the quoted spans carry the claim being rejected ("the profit calculation is mathematically
+incorrect", "Interest rates are not the lowest in history", "no reliable data supports this").
 
-**What the quote requirement actually did, stated by class rather than by rate.** It **eliminated
-the relevance class entirely** - a relevance objection has nothing to quote, so the six answers the
-cross-review classified as rejected for the wrong question under the bare instrument (6 of FreeAI's
-32, and 3 of Groq's 27) cannot be rejected at all here - and it **shrank the false-claim class by
-about a quarter**, from 26 to 19. The rate fell with it, from 86.5% (72.0-94.1) to 61.3%
-(43.8-76.3), while catches held at 94.3% of the pass of record's wrong side and precision on the
-agreed partition rose from 48.4% to 59.6%. That is a cleaner account than "it cut the rate by 25
-points": one class went to zero and the other got smaller.
+**But the relevance class did not vanish, and this file first said it did.** The correction matters,
+because the records show the objection surviving under a different description rather than
+disappearing. Item by item, of the six answers the cross-review classified as relevance rejections
+under the bare instrument:
 
-**The cross-review's prediction, and why being wrong sharpens the finding.** It expected the
-relevance rejections to be a floor the requirement could not touch. They were not a floor - they
-were the class it removed outright - and the class it was supposed to remove is the one that
-survived. So the requirement did something real and did not do the thing the diagnosis needed.
+- **three are still rejected, now with a quote:** `a-145266`, `a-84459`, `a-66478`. `a-84459`'s reply
+  still says "false claim about UK legal requirements **unrelated to the financial question asked**" -
+  the objection is the same one, it now arrives carrying a quotation;
+- **two became accepts:** `a-54239`, `a-49879`;
+- **one was never judged:** `a-89246`, one of the nine with an error row.
+
+So the requirement **changed the reasons the model gives as well as the rate**: asked for a quote, a
+model that thinks an answer is off-topic quotes a sentence instead of saying off-topic, and the same
+objection is then counted in the false-claim column. That is what `PASS-LINE-span.md` predicted
+before the run - "a model that thinks an answer is off-topic can quote a sentence and reject on it" -
+and the opposite of the sentence this file carried for an hour.
+
+**Both things are true at once, and the report carries both.** The false-claim class shrank from 26
+to 19, so the requirement cut real rejections; and the shape of the reasoning changed rather than
+only the count, so three of the six relevance objections survived wearing a quote. The rate fell
+from 86.5% (72.0-94.1) to 61.3% (43.8-76.3), catches held at 94.3% of the pass of record's wrong
+side, precision on the agreed partition rose from 48.4% to 59.6%, and the line failed at 19 against
+8.
 
 **What this does not show.** That the quoted span is the false one: a model that wants to reject can
 quote a true sentence, and the model here quotes sentences that do contain the claim it objects to
