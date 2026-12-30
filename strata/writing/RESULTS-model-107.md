@@ -305,3 +305,55 @@ misled; the prompt rejects any false load-bearing claim even when the advice poi
 A false but harmless claim is correct by the labels and REJECT by the prompt, and the false alarms
 land where the two definitions part: 71.1% for Groq, 86.5% for FreeAI, with catches at 89% and
 100%. The sample-of-two limit is a separate sentence about generalising to other models.
+
+## The second instrument: 98 of 107, nineteen false alarms against a line of eight, and the diagnosis falsified
+
+30 December 2026. `grader_span.py`, the same provider (FreeAI `auto/chat:free`), the same 107 items
+in the same order, the same labels, the same answer cap, the same `max_tokens` - the only thing that
+changed is the instrument: a rejection must quote the exact words that are false, and a rejection
+without such a quote is recorded as an acceptance. Record: `runs/grader-span-freeai-final-98.jsonl`.
+
+**The line, fixed in `b602ce6` before the first verdict: at most 8 false alarms on the answers both
+readers call correct, catches at least 28 of 37, coverage at least 95 of 107.**
+
+| measure | span instrument, 98 of 107 | bare instrument, 105 of 107 |
+|---|---|---|
+| verdicts | 98 (77 reject, 21 accept) | 105 (100 reject, 5 accept) |
+| unjudged | 9, each failed two or more times | 2 |
+| false alarms, both readers call correct | **19 of 31 judged** (38 in set), 61.3%, 95% 43.8-76.3 | **32 of 37 judged**, 86.5%, 95% 72.0-94.1 |
+| false alarms, my pass of record calls correct | 44 of 63, 69.8%, 57.6-79.8 | 64 of 69, 92.8%, 84.1-96.9 |
+| false alarms, either reader calls correct | 49 of 68, 72.1%, 60.4-81.3 | 70 of 75, 93.3%, 85.3-97.1 |
+| caught, not my pass of record | 33 of 35, 94.3%, 81.4-98.4 | 36 of 36, 100%, 90.4-100 |
+| caught, neither reader calls correct | 28 of 30, 93.3%, 78.7-98.2 | 30 of 30, 100%, 88.6-100 |
+| precision, pass-of-record partition | 33 of 77, 42.9%, 32.4-54.0 | 36 of 100, 36.0%, 27.3-45.8 |
+| precision, agreed partition | 28 of 47, 59.6%, 45.3-72.4 | 30 of 62, 48.4%, 36.4-60.6 |
+
+**Against its line: fails the first clause, passes the other two.** Nineteen false alarms on the
+agreed-correct set against a line of 8; catches 33 of 35 against a floor of 28; coverage 98 of 107
+against a floor of 95. **The falsification number was 8 and the result is 19**, so the diagnosis as
+written - that asking for a bare verdict is the cause of the rejections - is falsified. That is the
+finding, and it is reported as a failure of this instrument's line, not softened.
+
+**The split by class, which was written down before the verdicts arrived.** Of the 19 rejections on
+the agreed-correct set, **all 19 are false-claim objections and none is a wrong-question objection**:
+the quoted spans name a claim the model says is false ("the profit calculation is mathematically
+incorrect", "Interest rates are not the lowest in history", "no reliable data supports this"). The
+prediction in `PASS-LINE-span.md` was that the quote requirement would act on the false-claim class
+and leave the relevance class, landing at about 7 of 38. The relevance class did not appear at all,
+and the false-claim class did not collapse: it fell from 26 rejections to 19.
+
+**What the quote requirement did do.** It cut the false-alarm rate on the agreed-correct set from
+86.5% (72.0-94.1) to 61.3% (43.8-76.3) - a real and large reduction, about 25 points - while keeping
+catches at 94.3% of the pass of record's wrong side and raising precision on the agreed partition
+from 48.4% to 59.6%. So requiring the model to point at something does make it reject less, and it
+does not make it reject what two careful readers accept.
+
+**What this does not show.** That the quoted span is the false one: a model that wants to reject can
+quote a true sentence, and the model here quotes sentences that do contain the claim it objects to
+but the objection can still be wrong about the fact. Testing that needs a second judge, which is the
+thing under test. So the instrument did what it was built to do - it removed rejections with nothing
+to point at - and the answer it gave is that pointing at something was not enough.
+
+**Never averaged with the first instrument, and not a substitute for it.** The two are separate
+attempts at the same clause with different instruments; the first stands as the headline and this
+one stands beside it as the pre-registered test of the diagnosis, which came back negative.
