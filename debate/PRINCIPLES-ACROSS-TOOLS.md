@@ -1,0 +1,105 @@
+# The eight principles across the family: what is measured, what is prose
+
+30 December 2026. Written for the 31 December report, at main's ask: one row per principle, one line
+per tool, and the uncomfortable answer rather than the tidy one. The principles are `basis`'s own,
+`basis/docs/principles.md`, generated from `docs/principles.json`.
+
+- **P1** a claim states its limits
+- **P2** read the failures before you measure
+- **P3** exact things get exact checks, and meaning needs a model which then needs checking
+- **P4** test the grader before you trust it
+- **P5** compare case by case and name what flipped
+- **P6** a score without its recipe cannot be compared
+- **P7** what you did not check gets named
+- **P8** the first check is free, one command, failing loudly
+
+## How a cell was classified
+
+**M** applied and measured: the repository holds a command whose outcome changes with the property -
+a test that can fail, a falsifier run, an exit code that flips. **q** applied but not measured: a
+sentence, a section or a quote asserts the property and nothing runs that can contradict it.
+**-** not applied: nothing in the repository addresses it.
+
+For the seven tools the grid covers, the cell is taken from `basis/docs/principles.json`, cell by
+cell, and **M** means the cell names a `command`. A `met` cell that names only a quote is **q**,
+because a quote can fail only if the sentence is deleted - the defect team 1 measured at 64 of the 101
+met cells. Counts in a cell are cells of that kind out of the grid units the tool owns. The four
+tools the grid does not cover - swarmtest, cadence, vault-bookmarks, forward-deployed-engineer - are
+classified by hand from their own files: `README.md`'s limits section, `protocols/tests/mutations.py`,
+`docs/eval/README.md` and its falsifier records, and `tests/test_engine.py` with the `verify` command.
+64 of the grid's 101 met cells name a quote and no command, which is the count team 1 measured.
+
+## The table
+
+| principle | basis | precedent | trueline | undone | two-answers | github-talker | evidence | swarmtest | cadence | vault-bookmarks | fwd-deployed-eng |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 limits stated | q | q | q | q | q | q | q | q | q | q | q |
+| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | q (claimed) | M 1/2 | - | M | M | M |
+| P3 exact checks, model checked | M 1/2 | M 1/2 | q 3/3 | q 2/2 | q (claimed) | q (claimed) | q 2/2 | q | M | M | M |
+| P4 the grader is tested | M 2/2 | M 2/2 | M 3/3 | M 2/2 | M | M | M 2/2 | M | M | M | M |
+| P5 case by case, what flipped | M 1/2 | M 1/2 | M 1/3 | q 2/2 | M | M | q 2/2 | - | - | M | M |
+| P6 score carries its recipe | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | q 2/2 | - | q | M | M |
+| P7 unmeasured things named | q | q | q | q | q | q | q | q | q | q | q |
+| P8 one command, fails loudly | M 1/2 | M 1/2 | M 1/3 | q 2/2 | q | M | M 2/2 | M | M | M | M |
+
+## What the table says, in one paragraph
+
+**P4 is genuinely enforced across the family and P1 and P7 are prose everywhere.** Every one of the
+eleven tools has a test suite or a mutation harness that can fail, which is the principle that
+matters most for a family whose product is measurement. P1, a claim states its limits, has no
+measured cell in any of the eleven: each tool has a limits section and none has a check that fires
+when a limit is left out. P7, what you did not check gets named, is measured nowhere: every tool has
+a paragraph naming its limits and no tool has a check that fires when something unmeasured goes
+unnamed. In between, P2, P3, P5, P6
+and P8 are measured in some tools and asserted in others, and the split is not by tool quality: it is
+by whether the tool has a number whose recipe or failure set someone could automate.
+
+## What measuring the unmeasured ones would take
+
+- **P1, in every tool.** A limits file with a test that fails when a documented limit is dropped from
+  the output: for `two-answers`, `score.py` printing the kappa beside every rate and a test that
+  fails if a rate is printed without it; for `basis`, a test that fails when a record's `coverage`
+  field is absent; for the four apps, a test that fails when the "what it does not do" section's
+  claims are contradicted by the code. That is a day of work per tool and none of it is done.
+- **P2, in the tools marked q.** A planted failure set run before the clean one, exiting 3 when the
+  failure set is not read - the shape `basis`'s control already uses.
+- **P3, where meaning is involved.** `two-answers` is the only tool with a model in the loop and its
+  P3 cell is the one the grid marks `claimed`: what measuring it takes is the two instruments
+  already run there, each scored against the pass line, which is exactly what
+  `strata/writing/RESULTS-model-107.md` now records - both failed.
+- **P5, in the apps.** A comparison table over the cases the tool judged, naming the ones that
+  flipped between arms; `vault-bookmarks`' blind-judge is the model for it.
+- **P7, everywhere, including `vault-bookmarks`.** A printed "not measured" list beside every rate, and a
+  test that fails when a rate appears without one.
+- **P8, in `undone` and `two-answers`.** Both have the command; neither's grid cell names it. That is
+  a one-line fix to the cell, not to the tool.
+
+## The corpus, said plainly
+
+The text is not ours. 706 items over 300 questions from money.stackexchange, 599 correct and 107
+wrong by the site's own votes, collected rather than written (`README.md`). The labels the pass line
+turns on are ours: the false-alarm clause is scored against the 38 answers **two of our own blind
+readers** both call correct, and those two readers agree at 32 of 50, **kappa 0.36 (95% 0.15 to
+0.55)** (`AGREEMENT.md`). The hardest class, the writing stratum's 8 items, are written by us, and its
+own README says a catch rate there "is an author's floor, not a measurement of the world".
+
+So: **external text and external community votes, our selection, our labels on the decisive clause,
+and our prose on the hardest class.** The corpus requirement is met in substance and not in his
+sense, and the report should say that in one sentence rather than let a reader assume the labels are
+third-party.
+
+## What lands before 31 December, and what is named not done
+
+**Lands, each with a command behind it.** `basis`'s grid at 101 met, 3 claimed, 0 missing of 104,
+with its suite; `control` over 200 traces plus a planted corpus; `precedent`; `trueline` and its cost
+record; `undone`'s blind replay; `github-talker`'s 9 answers with 4 of 4 wrong citations rejected and
+0 of 5 false alarms; the `two-answers` corpus at 706 items; the eight principles grid; the two
+instruments scored against a pass line fixed before their first verdict, both failing it; the model
+arm's real side at 6 of 32 against the length rule's 62.5%; and this table.
+
+**Named not done, not stretched to fill the day.** The model arm's null side at 16 of 62 calls, for
+the provider's daily cap, with the next attempt at 05:35 on 31 December and no promise it lands. A
+third reader on the 50-item sample, which is what would move the labels' kappa above 0.36. Any
+instrument that clears the pass line: none does, and that is the finding rather than a gap. P1 and P7
+measured anywhere. `swarmtest`, `cadence`, `vault-bookmarks` and `forward-deployed-engineer` outside
+the grid's coverage, classified here by hand. The corpus's labelling, which is ours.
