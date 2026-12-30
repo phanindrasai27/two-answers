@@ -103,3 +103,41 @@ third reader on the 50-item sample, which is what would move the labels' kappa a
 instrument that clears the pass line: none does, and that is the finding rather than a gap. P1 and P7
 measured anywhere. `swarmtest`, `cadence`, `vault-bookmarks` and `forward-deployed-engineer` outside
 the grid's coverage, classified here by hand. The corpus's labelling, which is ours.
+
+## The pre-registered sentence: one instance, cited, and a second claim withdrawn
+
+**The instance that holds.** `strata/writing/PASS-LINE-span.md` was written and committed before the
+span instrument asked a model anything, and it predicted the exact failure in advance: a model that
+thinks an answer is off-topic can quote a sentence and reject on it, so the relevance class would not
+vanish, it would come back wearing a quote. The later write-up said the instrument "eliminated the
+relevance class entirely". The pre-registered sentence is what made that checkable, and it is why the
+correction at `81ea978` could be item-level - `a-145266`, `a-84459` and `a-66478` rejected again with
+quotes, `a-54239` and `a-49879` turned into accepts, `a-89246` never judged - rather than a retraction
+in general terms.
+
+**The second instance was claimed in this lane's working updates at 08:23 and 08:25 on 30 December,
+and it is withdrawn.** Both updates said a pre-registered sentence had caught a later write-up twice.
+Re-checked against the tree, one instance can be cited end to end and the second cannot: the claim
+that the pass line itself caught the diagnosis does not survive contact with the files, and no other
+sentence written before a run contradicted a later write-up here. The nearest case runs the other
+way - the bar itself was wrong about its own clause count until a reviewer read the code. The
+withdrawal is recorded in `strata/writing/RESULTS-model-107.md` beside the passage it was made about,
+not only here, so a later reader who finds "twice" in an old update finds the correction next to the
+claim. A claim that cannot be re-derived is unverified rather than passing, and a record that shows
+its own retraction is worth more than one that shows only the catch.
+
+## The three sentences the 31 December report should carry, in these words
+
+1. **The corpus requirement is met in substance and not in his sense:** the text is nobody's of ours,
+   the labelling is ours, and the false-alarm clause that caught the grader rests on 38 answers two
+   of our own blind readers both call correct, agreeing at 32 of 50 with kappa 0.36 and a 95 percent
+   interval from 0.15 to 0.55. A reader who assumed third-party labels would read the strongest
+   number in the work as stronger than it is.
+2. **Four principles are genuinely enforced and four are partly prose.** P4 in all eleven tools, P8 in
+   eight of eleven, P2, P3, P5 and P6 in some and asserted in others. P1 and P7 enforced nowhere:
+   every tool has a limits section and a not-this paragraph, and not one has a check that fires when
+   a limit is left out or an unmeasured thing goes unnamed.
+3. **No instrument clears the pass line.** Both were scored against a line fixed before their first
+   verdict, and both fail it. That is not the ecosystem failing, that is the ecosystem working - an
+   instrument that passes its own pre-registered bar on the first try has usually been given a bar it
+   could clear.
