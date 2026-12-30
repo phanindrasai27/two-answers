@@ -16,9 +16,12 @@ per tool, and the uncomfortable answer rather than the tidy one. The principles 
 ## How a cell was classified
 
 **M** applied and measured: the repository holds a command whose outcome changes with the property -
-a test that can fail, a falsifier run, an exit code that flips. **q** applied but not measured: a
-sentence, a section or a quote asserts the property and nothing runs that can contradict it.
-**-** not applied: nothing in the repository addresses it.
+a test that can fail, a falsifier run, an exit code that flips. **q** applied but not measured: the
+grid's `met` cell names a quote or a sentence, and nothing runs that can contradict it. **c** claimed:
+the grid's own word, a sentence asserts the property and nothing demonstrates it - kept separate from
+q because a grid built to tell what a tool enforces from what it merely says should not print the two
+as one letter. There are three c cells: two-answers P3, and github-talker P2 and P3. **-** not
+applied: nothing in the repository addresses it.
 
 For the seven tools the grid covers, the cell is taken from `basis/docs/principles.json`, cell by
 cell, and **M** means the cell names a `command`. A `met` cell that names only a quote is **q**,
@@ -34,8 +37,8 @@ classified by hand from their own files: `README.md`'s limits section, `protocol
 | principle | basis | precedent | trueline | undone | two-answers | github-talker | evidence | swarmtest | cadence | vault-bookmarks | fwd-deployed-eng |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P1 limits stated | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | q | q | q |
-| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | q | M 1/2 | - | M | M | M |
-| P3 exact checks, model checked | M 1/2 | M 1/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | M | M | M |
+| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | c | M 1/2 | - | M | M | M |
+| P3 exact checks, model checked | M 1/2 | M 1/2 | q 3/3 | q 2/2 | c | c | q 2/2 | q | M | M | M |
 | P4 the grader is tested | M 2/2 | M 1/2 | M 3/3 | M 2/2 | M | M | M 2/2 | M | M | M | M |
 | P5 case by case, what flipped | M 1/2 | M 1/2 | M 1/3 | q 2/2 | M | M | q 2/2 | - | - | M | M |
 | P6 score carries its recipe | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | q 2/2 | - | q | M | M |
