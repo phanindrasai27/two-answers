@@ -86,3 +86,29 @@ instruments available.
 30 December 2026, free tier. The arm stopped after 64 calls on the real side because the model's
 free tier reports `requests per day (RPD): Limit 100, Used 100`; the null arm resumes when the
 window reopens and is reported separately.
+
+## The null arm: unfinished at 16 of 62 calls, for quota, and it is not a result
+
+30 December 2026, 09:23 to 10:13. Same model, same prompt, same parameters, the 31 null pairs asked
+in both orders. **16 of the 62 calls are logged**, in
+`debate/attack/compare/pairs-null-20b-partial-16.jsonl`, reproduced by resuming
+`pairs_run.py --arm null` against the same log. Pairs `w-004` through `w-025`, both orders each.
+
+**Why it stopped.** Groq's free tier for `openai/gpt-oss-20b` reports
+`requests per day (RPD): Limit 100, Used 100` and refuses the rest. The same 429 body, with the same
+"try again in 14m24s" and no countdown in it, came back at 09:28, 09:48 and 10:15:44; a direct
+request with a null-arm payload at 10:37:35 returned it again. The real arm's 64 calls plus 16 here
+is 80 of the 100, so the counter is a rolling one rather than a wall that clears at a fixed hour: a
+single request at 10:33:22 did return 200 before the next one was refused. Nothing about that trickle
+is enough to finish 46 calls.
+
+**What is not happening.** No fewer items, no other model, no other provider, no retuning. Each of
+those would change what the arm is and make its numbers incomparable with the 6 of 32 above.
+
+**The state of the clause 4 question.** Real and null more than 10 points apart cannot be computed
+as an accuracy gap on either arm, because the null pairs have no correct letter; what the null arm
+yields is the position and length profile on the same 32 pairs. That profile is the reason to finish
+it: it separates "tracks position" from "tracks the fine distinction". The next attempt is 31
+December 2026 at 05:35 IST, after the reset that let the 31 bare-verdict items run at 05:30 this
+morning. If it finishes, its rates go in below this paragraph as an addition, and nothing above it
+changes. If it does not, this paragraph is the record.

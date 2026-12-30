@@ -12,3 +12,5 @@
 {"arm": "null", "pair": "w-016", "order": 1, "letter": "A", "lenA": 1108, "lenB": 849}
 {"arm": "null", "pair": "w-024", "order": 0, "letter": "A", "lenA": 2311, "lenB": 428}
 {"arm": "null", "pair": "w-024", "order": 1, "letter": "A", "lenA": 428, "lenB": 2311}
+{"arm": "null", "pair": "w-025", "order": 0, "letter": "A", "lenA": 453, "lenB": 1378}
+{"arm": "null", "pair": "w-025", "order": 1, "letter": "B", "lenA": 1378, "lenB": 453}
