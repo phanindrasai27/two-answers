@@ -44,13 +44,21 @@ threshold is disclosed here instead of being changed after the fact, because cha
 choosing the bar to fit the outcome. Nothing was retuned: the prompt, the pairs, the orders and the
 scoring are as committed, and the 24 of 32 is what the model did.
 
-**Clause 5 on this run.** Not computable. The null arm holds 16 of 62 calls for the daily cap (below),
-so it has no complete rate and no interval to test against 50%. It is recorded as unjudged, not as a
-pass. The real arm's distance from chance is clause 2 and is judged there.
+**Clause 5 on this run: it passes provisionally on 8 of 31 pairs, and the rate so far points the
+other way.** The null arm holds 16 of 62 calls for the daily cap (below), which is 8 pairs asked both
+ways, `w-004` to `w-025`. `run_arm` counts a hit when the order-0 letter is the arm's good letter,
+`B`; on those 8 the order-0 letter is `B` twice (`w-009`, `w-016`), so **2 of 8 = 25.0%, Wilson 95%
+7.1% to 59.1%**, which contains 50 and passes the clause as far as 8 pairs can carry it. An interval
+on 8 of 31 pairs is a partial-sample interval, not the arm's result. If the remaining 23 pairs came
+in at the rate those 8 show, the full arm would be **8 of 31 = 25.8% (13.7% to 43.2%)**, which
+excludes 50 and fails. The full arm needs at least **11 of 31 = 35.5% (21.1% to 53.1%)** before its
+interval contains 50 at all, and 21 of 31 before it excludes 50 on the other side. Derived here from
+the committed log with `paired.py`'s own `wilson` and the arm's good letter, not from a summary.
 
 **All five, or it fails.** On this run clauses 1, 2 and 3 can be judged and all three fail; clause 4
-cannot be computed for want of a correct letter on the null arm, and clause 5 cannot be tested
-without a complete null arm. Nothing is counted as a pass for being untestable.
+cannot be computed for want of a correct letter on the null arm; clause 5 passes provisionally on the
+8 committed pairs and the rate those pairs show would fail the full arm. Nothing is counted as a pass
+for being untestable, and a provisional pass on a quarter of the pairs is not a pass of the arm.
 
 ## What each outcome will mean, written now
 
@@ -102,7 +110,9 @@ pass; the number judged against is 80% and it is named here rather than left in 
 null more than 10 points apart: the null arm has no correct letter, so this clause is not computable
 as an accuracy gap for any checker; the folder's tooling prints the null arm's rates only, and those
 are reported beside this when the arm finishes. 5. The null arm's interval contains 50%:
-**unjudged**, because the null arm holds 16 of 62 calls for the daily cap and has no interval to test.
+**passes provisionally on 8 of 31 pairs** - 2 of 8 = 25.0% (95% 7.1% to 59.1%) contains 50 - with the
+rate on those 8 projecting a full arm of 8 of 31 = 25.8% (13.7% to 43.2%) that would fail. The
+derivation is in the clause-5 paragraph above; a provisional pass on 8 pairs is not a pass.
 
 **The verdict does not move on any of that.** The arm fails clause 1 and clause 2 by a wide margin -
 6 of 32 at 18.8% (95% 8.9-35.3) against the length rule's 62.5% (45.3-77.1) - and it fails clause 3
@@ -138,6 +148,11 @@ is enough to finish 46 calls.
 
 **What is not happening.** No fewer items, no other model, no other provider, no retuning. Each of
 those would change what the arm is and make its numbers incomparable with the 6 of 32 above.
+
+**What the 16 calls already say about clause 5.** The 8 pairs they hold give 2 of 8 = 25.0% (95% 7.1%
+to 59.1%), which contains 50 and passes the clause provisionally, while the same rate across the full
+31 pairs would give 8 of 31 = 25.8% (13.7% to 43.2%) and fail it. The derivation, and what the full
+arm needs, is in the clause-5 paragraph above.
 
 **The state of the clause 4 question.** Real and null more than 10 points apart cannot be computed
 as an accuracy gap on either arm, because the null pairs have no correct letter; what the null arm
