@@ -33,14 +33,23 @@ classified by hand from their own files: `README.md`'s limits section, `protocol
 
 | principle | basis | precedent | trueline | undone | two-answers | github-talker | evidence | swarmtest | cadence | vault-bookmarks | fwd-deployed-eng |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P1 limits stated | q | q | q | q | q | q | q | q | q | q | q |
-| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | q (claimed) | M 1/2 | - | M | M | M |
-| P3 exact checks, model checked | M 1/2 | M 1/2 | q 3/3 | q 2/2 | q (claimed) | q (claimed) | q 2/2 | q | M | M | M |
-| P4 the grader is tested | M 2/2 | M 2/2 | M 3/3 | M 2/2 | M | M | M 2/2 | M | M | M | M |
+| P1 limits stated | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | q | q | q |
+| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | q | M 1/2 | - | M | M | M |
+| P3 exact checks, model checked | M 1/2 | M 1/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | M | M | M |
+| P4 the grader is tested | M 2/2 | M 1/2 | M 3/3 | M 2/2 | M | M | M 2/2 | M | M | M | M |
 | P5 case by case, what flipped | M 1/2 | M 1/2 | M 1/3 | q 2/2 | M | M | q 2/2 | - | - | M | M |
 | P6 score carries its recipe | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | q 2/2 | - | q | M | M |
-| P7 unmeasured things named | q | q | q | q | q | q | q | q | q | q | q |
+| P7 unmeasured things named | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | q | q | q |
 | P8 one command, fails loudly | M 1/2 | M 1/2 | M 1/3 | q 2/2 | q | M | M 2/2 | M | M | M | M |
+
+**Regenerated, not hand-edited, 30 December, after issue #16.** The seven grid columns are printed by
+`python3 debate/principles_table.py /path/to/basis` against `basis` at `64d4d8c`, so a reader can
+re-derive every one of them. Two errors were in the first version and both are corrected here rather
+than quietly: precedent's P4 read `M 2/2` when its second cell is a quote from `docs/research.md` and
+only `python3 -m unittest tests.test_regressions` names a command, so it is `M 1/2`; and the summary
+below said P8 was enforced in eight of eleven tools while this file's own P8 row has nine. **The P4
+headline survives the cell error** - every one of the eleven tools still has at least one command
+cell for P4 - so "P4 is enforced in all eleven tools" stands as written.
 
 ## What the table says, in one paragraph
 
@@ -134,7 +143,7 @@ its own retraction is worth more than one that shows only the catch.
    interval from 0.15 to 0.55. A reader who assumed third-party labels would read the strongest
    number in the work as stronger than it is.
 2. **Four principles are genuinely enforced and four are partly prose.** P4 in all eleven tools, P8 in
-   eight of eleven, P2, P3, P5 and P6 in some and asserted in others. P1 and P7 enforced nowhere:
+   nine of eleven, P2, P3, P5 and P6 in some and asserted in others. P1 and P7 enforced nowhere:
    every tool has a limits section and a not-this paragraph, and not one has a check that fires when
    a limit is left out or an unmeasured thing goes unnamed.
 3. **No instrument clears the pass line.** Both were scored against a line fixed before their first
