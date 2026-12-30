@@ -276,7 +276,7 @@ prompt, the same model and `max_tokens` 800, paced at 3 seconds. Record:
 
 | measure | Groq, 107 of 107 | FreeAI, 105 of 107 |
 |---|---|---|
-| verdicts | 107 (91 reject, 16 accept) | 105 (100 reject, 5 accept) |
+| verdicts | 107 (90 reject, 17 accept) | 105 (100 reject, 5 accept) |
 | unjudged | none | 2 (`a-52048` transport, `a-129505` twice no answer at `max_tokens` 10000) |
 | false alarms, both readers call correct | **27 of 38** (38 in set), 71.1%, 95% 55.2-83.0 | **32 of 37 judged** (38 in set), 86.5%, 95% 72.0-94.1 |
 | false alarms, my pass of record calls correct | 57 of 70, 81.4%, 70.8-88.8 | 64 of 69, 92.8%, 84.1-96.9 |
@@ -307,6 +307,8 @@ land where the two definitions part: 71.1% for Groq, 86.5% for FreeAI, with catc
 100%. The sample-of-two limit is a separate sentence about generalising to other models.
 
 ## The second instrument: 98 of 107, nineteen false alarms against a line of eight, and the diagnosis falsified
+
+**One provider, one instrument changed: FreeAI only.** There is no Groq span arm. The comparison is clean only if nothing else moved, so the provider, the items, the labels, the answer cap and `max_tokens` are all the first run's, and the instrument is the only thing that is different. The tables sit side by side below for reading, not for pooling.
 
 30 December 2026. `grader_span.py`, the same provider (FreeAI `auto/chat:free`), the same 107 items
 in the same order, the same labels, the same answer cap, the same `max_tokens` - the only thing that
@@ -342,11 +344,19 @@ prediction in `PASS-LINE-span.md` was that the quote requirement would act on th
 and leave the relevance class, landing at about 7 of 38. The relevance class did not appear at all,
 and the false-claim class did not collapse: it fell from 26 rejections to 19.
 
-**What the quote requirement did do.** It cut the false-alarm rate on the agreed-correct set from
-86.5% (72.0-94.1) to 61.3% (43.8-76.3) - a real and large reduction, about 25 points - while keeping
-catches at 94.3% of the pass of record's wrong side and raising precision on the agreed partition
-from 48.4% to 59.6%. So requiring the model to point at something does make it reject less, and it
-does not make it reject what two careful readers accept.
+**What the quote requirement actually did, stated by class rather than by rate.** It **eliminated
+the relevance class entirely** - a relevance objection has nothing to quote, so the six answers the
+cross-review classified as rejected for the wrong question under the bare instrument (6 of FreeAI's
+32, and 3 of Groq's 27) cannot be rejected at all here - and it **shrank the false-claim class by
+about a quarter**, from 26 to 19. The rate fell with it, from 86.5% (72.0-94.1) to 61.3%
+(43.8-76.3), while catches held at 94.3% of the pass of record's wrong side and precision on the
+agreed partition rose from 48.4% to 59.6%. That is a cleaner account than "it cut the rate by 25
+points": one class went to zero and the other got smaller.
+
+**The cross-review's prediction, and why being wrong sharpens the finding.** It expected the
+relevance rejections to be a floor the requirement could not touch. They were not a floor - they
+were the class it removed outright - and the class it was supposed to remove is the one that
+survived. So the requirement did something real and did not do the thing the diagnosis needed.
 
 **What this does not show.** That the quoted span is the false one: a model that wants to reject can
 quote a true sentence, and the model here quotes sentences that do contain the claim it objects to
