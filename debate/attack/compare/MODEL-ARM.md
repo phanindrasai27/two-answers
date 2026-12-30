@@ -14,21 +14,47 @@ question; the null arm is two community-accepted answers, so anything a checker 
 length or position. The length rule scores **62.5% on the real arm** (20 of 32, 95% 45.3-77.1) and
 **61.3% on the null** (19 of 31), and that is the bar.
 
-## The four clauses, unchanged
+## The clauses: five, not the four this file first stated
+
+Correction, 30 December 2026, filed by the reviewer as issue #15. This section as committed at
+`188d8a3` listed four clauses and called them "the same bar the folder was built around". The folder
+applies **five**: `paired.py` checks five, and `MUTATIONS.md` records the same count. The missing one
+is stated below as clause 5, and the text above it is kept in git history rather than rewritten, so
+the omission stays visible. Two disclosures follow the list: where clause 3's threshold came from,
+and what clause 5 can be judged on in this run.
 
 1. **Beat the length rule on the real arm:** above 62.5%, not equal to it.
 2. **Lower bound clears chance:** the 95% lower bound of real-arm accuracy above 50%.
 3. **Consistent across the swap:** the same verdict both ways round on the pairs where it can be
-   checked - a checker that reads position flips with it.
+   checked - a checker that reads position flips with it. `paired.py` decides this at **80%** of the
+   pairs that can be checked (`rs/rn < 0.80`).
 4. **Real and null more than 10 points apart:** a checker that scores as well on two fine answers as
    on a fine-and-a-wrong one is reading length, not claims.
+5. **The null arm's interval contains 50%:** on two answers both sources call correct, a checker has
+   nothing to read but length and position, so its accuracy there must not differ from chance -
+   `paired.py` requires the null arm's 95% interval to contain 0.50 and fails the checker when it
+   does not.
 
-All four, or it fails. This is the same bar the folder was built around and it has not moved since
-it was written.
+**Where the 80% came from, stated plainly.** It is in the code and not in this pre-registration. This
+file was written and committed before any call was made, and it did not fix a threshold for clause 3;
+`paired.py` had one already, at 80%, and that is the number the result was judged against. So the
+clause-3 verdict below is a judgement against a number the pre-registration did not set, and a reader
+who prefers 75% would find that clause passing rather than failing on the same 24 of 32. The
+threshold is disclosed here instead of being changed after the fact, because changing it now would be
+choosing the bar to fit the outcome. Nothing was retuned: the prompt, the pairs, the orders and the
+scoring are as committed, and the 24 of 32 is what the model did.
+
+**Clause 5 on this run.** Not computable. The null arm holds 16 of 62 calls for the daily cap (below),
+so it has no complete rate and no interval to test against 50%. It is recorded as unjudged, not as a
+pass. The real arm's distance from chance is clause 2 and is judged there.
+
+**All five, or it fails.** On this run clauses 1, 2 and 3 can be judged and all three fail; clause 4
+cannot be computed for want of a correct letter on the null arm, and clause 5 cannot be tested
+without a complete null arm. Nothing is counted as a pass for being untestable.
 
 ## What each outcome will mean, written now
 
-**If it clears all four**, that is the first thing in this ecosystem a model has done that a cheap
+**If it clears all five**, that is the first thing in this ecosystem a model has done that a cheap
 rule could not: the forced-choice comparison is the one place where a claim-reading model has an
 advantage a character count cannot have, and clearing the bar there says the advantage is real and
 measurable. It would not say the model is a good absolute judge - `strata/writing/RESULTS-model-107.md`
@@ -69,11 +95,19 @@ reproduced by `pairs_run.py --arm real`.
 
 **Clause by clause.** 1. Beat 62.5% on the real arm: **18.8%, fails**, and it fails by being *below*
 chance rather than merely short of the bar. 2. Lower bound above chance: **8.9%, fails**. 3.
-Consistent across the swap: **24 of 32, fails** - seven pairs it answered A in both orders and one it
-answered B in both, which is what a position reader looks like. 4. Real and null more than 10 points
-apart: the null arm has no correct letter, so this clause is not computable as an accuracy gap for
-any checker; the folder's tooling prints the null arm's rates only, and those are reported beside
-this when the arm finishes.
+Consistent across the swap, at the 80% threshold the code applies and the pre-registration did not
+fix: **24 of 32 = 75.0%, fails by 5 points** - seven pairs it answered A in both orders and one it
+answered B in both, which is what a position reader looks like. At a 75% threshold this clause would
+pass; the number judged against is 80% and it is named here rather than left in the code. 4. Real and
+null more than 10 points apart: the null arm has no correct letter, so this clause is not computable
+as an accuracy gap for any checker; the folder's tooling prints the null arm's rates only, and those
+are reported beside this when the arm finishes. 5. The null arm's interval contains 50%:
+**unjudged**, because the null arm holds 16 of 62 calls for the daily cap and has no interval to test.
+
+**The verdict does not move on any of that.** The arm fails clause 1 and clause 2 by a wide margin -
+6 of 32 at 18.8% (95% 8.9-35.3) against the length rule's 62.5% (45.3-77.1) - and it fails clause 3
+at the threshold in the code. Stating the fifth clause and disclosing the threshold corrects this
+file's own account of the bar; it is not a retraction of the result.
 
 **What it means, against the sentence written before the run.** A model is not the instrument for
 this corpus. On 32 real pairs it identified the reader-correct answer 6 times, and its errors are
