@@ -53,3 +53,36 @@ the orders and the scoring are as committed, and if it fails it fails.
 clears the bar by a point has cleared it on this corpus and not on corpora in general; a model that
 misses by a point has missed it here. The interval is printed beside every rate and it is the thing
 to read.
+
+## The real arm: 6 of 32, below chance, and it fails three clauses outright
+
+30 December 2026, 09:13 to 09:23. Groq `openai/gpt-oss-20b`, the prompt and the pairs as committed,
+64 calls for the real arm (32 pairs, both orders), pace 4. Log: `/tmp/pairs-real-20b.jsonl`,
+reproduced by `pairs_run.py --arm real`.
+
+| measure | model | length rule |
+|---|---|---|
+| real-arm accuracy (picks the reader-correct answer both ways) | **6 of 32 = 18.8% (95% 8.9-35.3)** | 20 of 32 = 62.5% (45.3-77.1) |
+| consistent across the swap (same underlying answer both ways) | 24 of 32 | 32 of 32 |
+| picked the answer shown first | 25 of 32 | 12 of 32 |
+| picked the longer answer | 9 of 32 | 32 of 32 |
+
+**Clause by clause.** 1. Beat 62.5% on the real arm: **18.8%, fails**, and it fails by being *below*
+chance rather than merely short of the bar. 2. Lower bound above chance: **8.9%, fails**. 3.
+Consistent across the swap: **24 of 32, fails** - seven pairs it answered A in both orders and one it
+answered B in both, which is what a position reader looks like. 4. Real and null more than 10 points
+apart: the null arm has no correct letter, so this clause is not computable as an accuracy gap for
+any checker; the folder's tooling prints the null arm's rates only, and those are reported beside
+this when the arm finishes.
+
+**What it means, against the sentence written before the run.** A model is not the instrument for
+this corpus. On 32 real pairs it identified the reader-correct answer 6 times, and its errors are
+not random: it picked whichever answer was shown first 25 times out of 32, which is the same
+failure mode the null arm was built to catch and worse than the position rule the folder already
+measured. The arithmetic checks are the whole of what can be said about this corpus with the
+instruments available.
+
+**Model and date, because a figure without them is not reproducible:** Groq `openai/gpt-oss-20b`,
+30 December 2026, free tier. The arm stopped after 64 calls on the real side because the model's
+free tier reports `requests per day (RPD): Limit 100, Used 100`; the null arm resumes when the
+window reopens and is reported separately.
