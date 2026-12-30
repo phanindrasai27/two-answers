@@ -357,3 +357,30 @@ to point at - and the answer it gave is that pointing at something was not enoug
 **Never averaged with the first instrument, and not a substitute for it.** The two are separate
 attempts at the same clause with different instruments; the first stands as the headline and this
 one stands beside it as the pre-registered test of the diagnosis, which came back negative.
+
+## What the two instruments establish
+
+**They fail for different reasons, and the second is the stronger evidence.** The bare instrument
+rejects what careful readers accept and gives no account of why beyond its own verdict: 32 of 37 on
+the agreed-correct set for FreeAI, 27 of 38 for Groq. The span instrument still rejects what careful
+readers accept - 19 of 31 - but it must name the sentence it objects to and quote it from the
+answer, and it does: every one of the 19 quotes a span that carries the claim being rejected. An
+objection that survives the requirement to justify itself is stronger evidence about the answer than
+one that does not have to, which is why the second instrument's failure tells us more than the
+first's, not less.
+
+**The residual is a definitional disagreement, and that is the finding a reader can act on.** The
+labelling schema calls an answer correct if a person acting on it would not be misled; the grader's
+prompt rejects any false load-bearing claim "even when the advice points the right way". A false but
+harmless claim is therefore correct by the labels and REJECT by the prompt, and the two instruments
+disagree with the readers at exactly that seam: 19 of the 19 span rejections and 26 of the 32 bare
+FreeAI rejections are objections to a named false claim, not to the question being answered. This is
+not a model that cannot read. It is a model being asked a different question from the one the
+labellers answered, and no change to the shape of its output reconciles the two.
+
+**Nothing is averaged, anywhere in the tree.** No pooled rate across the two providers, no pooled
+rate across the two instruments, no combined precision, and no single headline number that stands
+for all of it. Each figure above carries its provider, its instrument, its own denominator and its
+own interval; `coverage.py` and `precision.py` print them that way and refuse to mix partitions; and
+the two instruments are separate attempts at the same clause, one of which stands as the headline
+and the other as the pre-registered test of the diagnosis, which came back negative.
