@@ -55,10 +55,16 @@ excludes 50 and fails. The full arm needs at least **11 of 31 = 35.5% (21.1% to 
 interval contains 50 at all, and 21 of 31 before it excludes 50 on the other side. Derived here from
 the committed log with `paired.py`'s own `wilson` and the arm's good letter, not from a summary.
 
-**All five, or it fails.** On this run clauses 1, 2 and 3 can be judged and all three fail; clause 4
-cannot be computed for want of a correct letter on the null arm; clause 5 passes provisionally on the
-8 committed pairs and the rate those pairs show would fail the full arm. Nothing is counted as a pass
-for being untestable, and a provisional pass on a quarter of the pairs is not a pass of the arm.
+**The full arm landed on 31 December and reversed the provisional pass.** On 31 pairs the null arm
+scores **10 of 31 = 32.3% (95% 18.6% to 49.9%)**, which excludes 50, so **clause 5 fails**. The 8-pair
+pass was a small-sample artifact of the kind the projection above warned about, which is why it was
+never reported as a pass of the arm.
+
+**All five, or it fails, and on the completed arms four do.** Clauses 1, 2, 3 and 5 fail. Clause 4 -
+real and null more than 10 points apart - passes by the folder's own test, |18.8% - 32.3%| = 13.5
+points, with the caveat in the null section that the null arm's "good letter" is arbitrary, so what
+that gap measures is a difference in how often the model picks a fixed position, not a difference in
+accuracy.
 
 ## What each outcome will mean, written now
 
@@ -110,9 +116,8 @@ pass; the number judged against is 80% and it is named here rather than left in 
 null more than 10 points apart: the null arm has no correct letter, so this clause is not computable
 as an accuracy gap for any checker; the folder's tooling prints the null arm's rates only, and those
 are reported beside this when the arm finishes. 5. The null arm's interval contains 50%:
-**passes provisionally on 8 of 31 pairs** - 2 of 8 = 25.0% (95% 7.1% to 59.1%) contains 50 - with the
-rate on those 8 projecting a full arm of 8 of 31 = 25.8% (13.7% to 43.2%) that would fail. The
-derivation is in the clause-5 paragraph above; a provisional pass on 8 pairs is not a pass.
+**fails**, 10 of 31 = 32.3% (95% 18.6% to 49.9%) on the completed arm. The provisional pass on the
+first 8 pairs is in the clause-5 paragraph above with its reversal.
 
 **The verdict does not move on any of that.** The arm fails clause 1 and clause 2 by a wide margin -
 6 of 32 at 18.8% (95% 8.9-35.3) against the length rule's 62.5% (45.3-77.1) - and it fails clause 3
@@ -161,3 +166,47 @@ it: it separates "tracks position" from "tracks the fine distinction". The next 
 December 2026 at 05:35 IST, after the reset that let the 31 bare-verdict items run at 05:30 this
 morning. If it finishes, its rates go in below this paragraph as an addition, and nothing above it
 changes. If it does not, this paragraph is the record.
+
+## The null arm, finished: 10 of 31, clause 5 fails, and the provisional pass reversed
+
+31 December 2026, 05:37 to 05:43. Same model, same prompt, same parameters, the 31 null pairs asked in
+both orders: **62 calls**, in `debate/attack/compare/pairs-null-20b.jsonl`, reproduced by resuming
+`pairs_run.py --arm null` against the same log. The partial 16 calls are in
+`pairs-null-20b-partial-16.jsonl`, and the raw 70-row file the run actually produced is
+`pairs-null-20b-raw-70.jsonl`.
+
+**The 8 extra rows, disclosed.** Four interrupted passes left eight duplicated (pair, order) rows. The
+duplicates never disagreed - every repeated key carries the same letter - and the scored file keeps the
+first row for each key, 62 of them, one per call. Nothing was discarded that would have changed a
+letter.
+
+| measure | null arm | real arm |
+|---|---|---|
+| good-letter hits, order 0 (`B` is the arm's good letter) | **10 of 31 = 32.3% (95% 18.6% to 49.9%)** | 6 of 32 = 18.8% (8.9-35.3) |
+| consistent across the swap | 21 of 31 (67.7%) | 24 of 32 (75.0%) |
+| picked the answer shown first | 21 of 31 | 25 of 32 |
+| picked the longer answer | 16 of 31 | 9 of 32 |
+| answered A in both orders / B in both | 10 / 0 | 7 / 1 |
+
+**Clause 5 fails: the null arm's interval does not contain 50.** On two answers both sources call
+correct the model still avoids the second position, at 32.3% with an upper bound of 49.9%. That is the
+same shape as the real arm, which is the point of the null arm: the model is not reading claims, it is
+reading position, and it does so whether or not one of the answers is wrong.
+
+**Clause 4 passes, and what it does and does not mean.** `paired.py`'s test is
+`abs(real - null) < 0.10`, and |18.8% - 32.3%| = 13.5 points, so the arms are more than 10 points
+apart. But the null arm has no correct letter; `B` is assigned as its good letter so the tooling can
+count something. What the 13.5-point gap measures is that the model picks a fixed position at
+different rates on the two arms, not that it discriminates correct from incorrect. The clause passes on
+the folder's own definition and the definition is the limit, stated here rather than left to a reader.
+
+**Clause 3 on the null arm, for completeness:** 21 of 31 consistent across the swap, 67.7%, against the
+code's 80% threshold - the same failure as the real arm, in the same direction.
+
+**Model and date:** Groq `openai/gpt-oss-20b`, 31 December 2026, free tier, 62 calls. The cap that
+stopped this arm on 30 December cleared at the reset, as it had for the 31 bare-verdict items at 05:30
+the previous morning.
+
+**Nothing above changes.** The real arm's 6 of 32 at 18.8% (8.9-35.3), its 25 of 32 first-position and
+9 of 32 longer, the length rule's 62.5%, and the bar at `188d8a3` are as they were. This section is an
+addition.
