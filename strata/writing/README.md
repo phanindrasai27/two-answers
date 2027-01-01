@@ -64,7 +64,7 @@ Two baselines are reported beside any checker's number, and neither is a target:
 
 ## The state of the stratum
 
-Eight items, one or two per kind, in `answers.jsonl`. Eight is a pilot and is reported as a pilot:
+Eight items, one to three per kind, in `answers.jsonl`. Eight is a pilot and is reported as a pilot:
 it cannot produce a rate, only a list of what a checker did with eight specific answers. The work
 that would make it a measurement is more items per kind, written by someone who has not read this
 file, and that is named here rather than implied by a table.
