@@ -31,7 +31,7 @@ def main():
     ap.add_argument("tokens", nargs="*")
     ap.add_argument("--file", default=None, help=f"token file (default {DEFAULT_TOKENS} when no tokens are given)")
     ap.add_argument("--allow", action="append", default=[], help="exempt one line: path/to/file:LINE")
-    ap.add_argument("--paths", nargs="*", default=None, help="scan these files instead of git ls-files (tests use this)")
+    ap.add_argument("--paths", action="append", default=None, help="scan this file instead of git ls-files; repeat for several (tests use this)")
     a = ap.parse_args()
 
     token_file = a.file
@@ -43,7 +43,7 @@ def main():
         print("no tokens given and none in the token file"); return 2
 
     if a.paths is not None:
-        files = [p for p in a.paths]
+        files = list(a.paths)
     else:
         files = [f for f in subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.split("\n") if f]
         if token_file:
