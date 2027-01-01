@@ -1,0 +1,7 @@
+# Tokens a withdrawal removed from the tree. One per line. Blank lines and # lines are ignored.
+# The sweep excludes this file from its own search, so a token can be listed here without being
+# allowed anywhere else. Add a line when a claim is withdrawn; never remove one.
+18.8
+6 of 32
+13.5
+held at 94.3

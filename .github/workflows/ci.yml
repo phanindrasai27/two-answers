@@ -33,6 +33,12 @@ jobs:
       # The labelling bundles: no key field in either, two orders, the items are the stratum.
       - name: Labelling bundles
         run: python3 strata/writing/kit.py check
+      # Every token a withdrawal removed, swept across every tracked file. The tokens live in
+      # debate/withdrawn-tokens.txt, which the sweep never scans, so listing one does not allow it in
+      # prose. An exemption is a single path and line. This step exists because a figure deleted in
+      # one file and left in another is worse than one never corrected.
+      - name: Withdrawal sweep
+        run: python3 debate/sweep_withdrawn.py
       # The grader's machinery, without a key and without a call: it builds the prompts, prints
       # the pass line, and scores the labels against themselves. The live run needs GROQ_API_KEY
       # and is not attempted here, because a CI job that silently skips it would read as a pass.
