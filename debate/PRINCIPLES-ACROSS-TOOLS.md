@@ -107,7 +107,7 @@ with its suite; `control` over 200 traces plus a planted corpus; `precedent`; `t
 record; `undone`'s blind replay; `github-talker`'s 9 answers with 4 of 4 wrong citations rejected and
 0 of 5 false alarms; the `two-answers` corpus at 706 items; the eight principles grid; the two
 instruments scored against a pass line fixed before their first verdict, both failing it; the model
-arm's real side at 6 of 32 against the length rule's 62.5%; and this table.
+arm's real side, which carries no accuracy claim: 7 of 32 pairs taking the community-accepted side against the length rule's 62.5%, and 25 of 32 taking the pass-of-record side; and this table.
 
 **Named not done, not stretched to fill the day.** The model arm's null side at 16 of 62 calls, for
 the provider's daily cap, with the next attempt at 05:35 on 31 December and no promise it lands. A

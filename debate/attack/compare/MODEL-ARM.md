@@ -97,7 +97,7 @@ to read.
 ## The real arm: what the pairs can and cannot support, corrected 1 January 2027
 
 30 December 2026, 09:13 to 09:23. Groq `openai/gpt-oss-20b`, the prompt and the pairs as committed,
-64 calls for the real arm (32 pairs, both orders), pace 4. Log: `/tmp/pairs-real-20b.jsonl`,
+64 calls for the real arm (32 pairs, both orders), pace 4. Log: `debate/attack/compare/pairs-real-20b.jsonl`,
 reproduced by `pairs_run.py --arm real`.
 
 **Correction, 1 January 2027: these pairs are not right-versus-wrong pairs, so this arm has no
@@ -169,7 +169,7 @@ single request at 10:33:22 did return 200 before the next one was refused. Nothi
 is enough to finish 46 calls.
 
 **What is not happening.** No fewer items, no other model, no other provider, no retuning. Each of
-those would change what the arm is and make its numbers incomparable with the 6 of 32 above.
+those would change what the arm is and make its numbers incomparable with the real arm's above.
 
 **What the 16 calls already say about clause 5.** The 8 pairs they hold give 2 of 8 = 25.0% (95% 7.1%
 to 59.1%), which contains 50 and passes the clause provisionally, while the same rate across the full
@@ -214,7 +214,7 @@ reading position, and it does so whether or not one of the answers is wrong.
 `abs(real - null) < 0.10`, and |21.9% - 32.3%| = 10.4 points, so the arms are more than 10 points
 apart, on a real arm whose two sides are a labelling disagreement rather than a correct and a wrong
 answer. But the null arm has no correct letter; `B` is assigned as its good letter so the tooling can
-count something. What the 13.5-point gap measures is that the model picks a fixed position at
+count something. What the 10.4-point gap measures is that the model picks a fixed position at
 different rates on the two arms, not that it discriminates correct from incorrect. The clause passes on
 the folder's own definition and the definition is the limit, stated here rather than left to a reader.
 
