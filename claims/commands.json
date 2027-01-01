@@ -1,0 +1,44 @@
+{
+ "format": "commands/1",
+ "tool": "two-answers",
+ "note": "The commands the principles grid runs for this tool. An id is `tool.name`; basis.commands resolves it here and runs the argv, no shell. A cell names an id, never a command line.",
+ "commands": {
+  "verify-two-answers-p4": {
+   "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "contains": "OK"
+  },
+  "verify-two-answers-p5": {
+   "argv": [
+    "python3",
+    "score.py",
+    "--verdicts",
+    "examples/overlap-checker.jsonl"
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "contains": "caught"
+  },
+  "verify-two-answers-p6": {
+   "argv": [
+    "python3",
+    "score.py",
+    "--verdicts",
+    "examples/overlap-checker.jsonl"
+   ],
+   "cwd": ".",
+   "exit": 0,
+   "contains": "95%"
+  }
+ }
+}
