@@ -371,7 +371,7 @@ catch.
 **Both things are true at once, and the report carries both.** The false-claim class shrank from 26
 to 19, so the requirement cut real rejections; and the shape of the reasoning changed rather than
 only the count, so three of the six relevance objections survived wearing a quote. The rate fell
-from 86.5% (72.0-94.1) to 61.3% (43.8-76.3), catches held at 94.3% of the pass of record's wrong
+from 86.5% (72.0-94.1) to 61.3% (43.8-76.3), catches fell from 100% to 94.3% of the pass of record's wrong
 side, precision on the agreed partition rose from 48.4% to 59.6%, and the line failed at 19 against
 8.
 

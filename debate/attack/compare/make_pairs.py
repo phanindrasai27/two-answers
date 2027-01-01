@@ -3,10 +3,17 @@
 
     python3 debate/attack/compare/make_pairs.py
 
-Real pairs: every downvoted answer that both label sources call not correct, paired with a
-community-accepted answer to the same question. The bad side is A, the good side is B, before any
-swap. Null pairs: two community-accepted answers to a question that has at least two, so both sides
-are fine and anything the model scores is length or position.
+Real pairs: every downvoted answer that the pass of record calls **correct** and the second reader
+does **not** call correct, paired with a community-accepted answer to the same question. So the two
+sides are a disagreement between two labellers, not a right answer and a wrong one: A is the answer
+one labeller accepted and the other rejected, B is the answer the site's voters accepted. No accuracy
+can be computed from a pair selected this way.
+
+**This selection is under review (1 January 2027).** The docstring above described the opposite of the
+code for four days and a reader trusted it instead of the code. The condition is unchanged pending a
+decision, because changing it without re-running the arm would leave the code and the committed
+results disagreeing. Null pairs: two community-accepted answers to a question that has at least two,
+so both sides are fine and anything the model scores is length or position.
 """
 import collections, json, pathlib
 

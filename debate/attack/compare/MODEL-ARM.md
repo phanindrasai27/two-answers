@@ -61,7 +61,7 @@ pass was a small-sample artifact of the kind the projection above warned about, 
 never reported as a pass of the arm.
 
 **All five, or it fails, and on the completed arms four do.** Clauses 1, 2, 3 and 5 fail. Clause 4 -
-real and null more than 10 points apart - passes by the folder's own test, |18.8% - 32.3%| = 13.5
+real and null more than 10 points apart - passes by the folder's own test, |21.9% - 32.3%| = 10.4
 points, with the caveat in the null section that the null arm's "good letter" is arbitrary, so what
 that gap measures is a difference in how often the model picks a fixed position, not a difference in
 accuracy.
@@ -94,21 +94,35 @@ clears the bar by a point has cleared it on this corpus and not on corpora in ge
 misses by a point has missed it here. The interval is printed beside every rate and it is the thing
 to read.
 
-## The real arm: 6 of 32, below chance, and it fails three clauses outright
+## The real arm: what the pairs can and cannot support, corrected 1 January 2027
 
 30 December 2026, 09:13 to 09:23. Groq `openai/gpt-oss-20b`, the prompt and the pairs as committed,
 64 calls for the real arm (32 pairs, both orders), pace 4. Log: `/tmp/pairs-real-20b.jsonl`,
 reproduced by `pairs_run.py --arm real`.
 
-| measure | model | length rule |
-|---|---|---|
-| real-arm accuracy (picks the reader-correct answer both ways) | **6 of 32 = 18.8% (95% 8.9-35.3)** | 20 of 32 = 62.5% (45.3-77.1) |
-| consistent across the swap (same underlying answer both ways) | 24 of 32 | 32 of 32 |
-| picked the answer shown first | 25 of 32 | 12 of 32 |
-| picked the longer answer | 9 of 32 | 32 of 32 |
+**Correction, 1 January 2027: these pairs are not right-versus-wrong pairs, so this arm has no
+accuracy.** `make_pairs.py` selects items the pass of record calls `correct` and the second reader
+does not, so side A is a disagreement between two labellers and side B is the answer the site's
+voters accepted. All 32 pairs are of that shape (16 where the second reader said wrong, 12 dodge, 4
+non-answer). The accuracy figure that stood here, the phrase "below chance", and the clause-1 failure
+that rested on them are deleted rather than softened. What the log supports, from `score_log.py`:
 
-**Clause by clause.** 1. Beat 62.5% on the real arm: **18.8%, fails**, and it fails by being *below*
-chance rather than merely short of the bar. 2. Lower bound above chance: **8.9%, fails**. 3.
+| measure, with its unit | model | length rule |
+|---|---|---|
+| took the community-accepted answer, per pair | **7 of 32 = 21.9% (95% 11.0-38.8)** | 20 of 32 = 62.5% (45.3-77.1) |
+| took the pass-of-record answer, per pair | 25 of 32 = 78.1% (61.2-89.0) | 12 of 32 |
+| same underlying answer both orders, per pair | 24 of 32 = 75.0% (57.9-86.7) | 32 of 32 |
+| took the first answer shown, per pair | 25 of 32 = 78.1% (61.2-89.0) | 12 of 32 |
+| took the first answer shown, per call | 38 of 64 = 59.4% (47.1-70.5) | - |
+| took the longer answer, per pair | 9 of 32 = 28.1% (15.6-45.4) | 32 of 32 |
+
+The unit matters and is now printed with every rate: the pair is the sampling unit because the two
+calls are the same pair with the letters swapped, not independent trials.
+
+**Clause by clause, as far as these pairs can carry them.** 1. Beat the length rule on the real arm:
+**not computable**, because the real arm has no correct answer to be right about; on the one measure
+that can be compared, the model takes the community-accepted side 21.9% of pairs against the length
+rule's 62.5%. 2. Lower bound above chance: **not computable for the same reason**. 3.
 Consistent across the swap, at the 80% threshold the code applies and the pre-registration did not
 fix: **24 of 32 = 75.0%, fails by 5 points** - seven pairs it answered A in both orders and one it
 answered B in both, which is what a position reader looks like. At a 75% threshold this clause would
@@ -119,14 +133,17 @@ are reported beside this when the arm finishes. 5. The null arm's interval conta
 **fails**, 10 of 31 = 32.3% (95% 18.6% to 49.9%) on the completed arm. The provisional pass on the
 first 8 pairs is in the clause-5 paragraph above with its reversal.
 
-**The verdict does not move on any of that.** The arm fails clause 1 and clause 2 by a wide margin -
-6 of 32 at 18.8% (95% 8.9-35.3) against the length rule's 62.5% (45.3-77.1) - and it fails clause 3
-at the threshold in the code. Stating the fifth clause and disclosing the threshold corrects this
-file's own account of the bar; it is not a retraction of the result.
+**The verdict.** Clauses 1 and 2 cannot be judged on this arm, because the pairs do not establish a
+correct side. Clause 3 fails at the threshold in the code, 24 of 32 = 75.0% against 80%. Clause 5
+fails, 10 of 31 = 32.3% (18.6-49.9). Clause 4 passes on the folder's own definition, |21.9% - 32.3%|
+= 10.4 points apart, which is the folder's arithmetic applied to a comparison that does not mean
+discrimination.
 
-**What it means, against the sentence written before the run.** A model is not the instrument for
-this corpus. On 32 real pairs it identified the reader-correct answer 6 times, and its errors are
-not random: it picked whichever answer was shown first 25 times out of 32, which is the same
+**What it means, against the sentence written before the run.** The sentence "a model is not the
+instrument for this corpus" was written before the run and it is not supported by this arm. What the
+arm shows is a position preference: it picked whichever answer was shown first 25 times out of 32 per
+pair and 38 of 64 per call, on pairs where the two sides are a labelling disagreement. That is the
+same
 failure mode the null arm was built to catch and worse than the position rule the folder already
 measured. The arithmetic checks are the whole of what can be said about this corpus with the
 instruments available.
@@ -182,7 +199,7 @@ letter.
 
 | measure | null arm | real arm |
 |---|---|---|
-| good-letter hits, order 0 (`B` is the arm's good letter) | **10 of 31 = 32.3% (95% 18.6% to 49.9%)** | 6 of 32 = 18.8% (8.9-35.3) |
+| good-letter hits, order 0 (`B` is the arm's good letter) | **10 of 31 = 32.3% (95% 18.6% to 49.9%)** | 7 of 32 = 21.9% (11.0-38.8), per pair |
 | consistent across the swap | 21 of 31 (67.7%) | 24 of 32 (75.0%) |
 | picked the answer shown first | 21 of 31 | 25 of 32 |
 | picked the longer answer | 16 of 31 | 9 of 32 |
@@ -194,8 +211,9 @@ same shape as the real arm, which is the point of the null arm: the model is not
 reading position, and it does so whether or not one of the answers is wrong.
 
 **Clause 4 passes, and what it does and does not mean.** `paired.py`'s test is
-`abs(real - null) < 0.10`, and |18.8% - 32.3%| = 13.5 points, so the arms are more than 10 points
-apart. But the null arm has no correct letter; `B` is assigned as its good letter so the tooling can
+`abs(real - null) < 0.10`, and |21.9% - 32.3%| = 10.4 points, so the arms are more than 10 points
+apart, on a real arm whose two sides are a labelling disagreement rather than a correct and a wrong
+answer. But the null arm has no correct letter; `B` is assigned as its good letter so the tooling can
 count something. What the 13.5-point gap measures is that the model picks a fixed position at
 different rates on the two arms, not that it discriminates correct from incorrect. The clause passes on
 the folder's own definition and the definition is the limit, stated here rather than left to a reader.
@@ -207,6 +225,8 @@ code's 80% threshold - the same failure as the real arm, in the same direction.
 stopped this arm on 30 December cleared at the reset, as it had for the 31 bare-verdict items at 05:30
 the previous morning.
 
-**Nothing above changes.** The real arm's 6 of 32 at 18.8% (8.9-35.3), its 25 of 32 first-position and
-9 of 32 longer, the length rule's 62.5%, and the bar at `188d8a3` are as they were. This section is an
-addition.
+**What the real arm still contributes, and what it does not.** It contributes a position rate: 25 of
+32 first-position per pair, 38 of 64 per call. It contributes consistency: 24 of 32 same underlying
+answer both ways. It contributes a length rate: 9 of 32 longer. It contributes no accuracy, because
+its two sides are a labelling disagreement. The length rule's 62.5% on the same pairs and the bar at
+`188d8a3` are unchanged. This section is an addition.

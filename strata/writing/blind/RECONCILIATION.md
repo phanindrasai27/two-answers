@@ -64,9 +64,10 @@ called `partial`.
 
 ## What this does and does not say
 
-**It does not say the machine readers agree better than the human pair.** 0.529 against 0.36 is
+**It does not say the machine readers agree better than the other pair.** 0.529 against 0.36 is
 not a comparison of like with like: eight items against fifty, one pair of machine readers on a
-stratum one author wrote against a pair of human readers on 107 answers collected from a site. The
+stratum one author wrote against a different pair of machine readers on 107 answers collected from a
+site. Neither pair was a person. The
 machine pair landing on the same 5 of 8, with the same distribution, is more consistent with a
 shared blind spot than with shared accuracy.
 
@@ -74,5 +75,8 @@ shared blind spot than with shared accuracy.
 kit exits 3 and names them rather than deciding. Until someone decides, both labels stand and the
 grader is scored against each reader separately and against the key.
 
-**It is not a statement about careful humans.** Nothing here was read by a person. The only human
-figure in this repository is 32 of 50, kappa 0.36 on the 107.
+**It is not a statement about careful humans.** Nothing here was read by a person, and the 32 of 50
+and kappa 0.36 on the 107 are not a human figure either: that pair were two Instinct lanes, both
+models, the second blind to verdicts, so kappa 0.36 measures two model readers reproducing each
+other's labels. This paragraph called it "the only human figure in this repository" until 1 January
+2027, when the record was checked and the sentence was found to be false.
