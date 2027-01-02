@@ -321,7 +321,7 @@ readers call correct, catches at least 28 of 37, coverage at least 95 of 107.**
 | measure | span instrument, 98 of 107 | bare instrument, 105 of 107 |
 |---|---|---|
 | verdicts | 98 (77 reject, 21 accept) | 105 (100 reject, 5 accept) |
-| unjudged | 9, each failed two or more times | 2 |
+| unjudged | 9: seven failed between two and six times, and `a-52048` and `a-129505` failed once each, with an empty answer at `max_tokens` 10000 - the same two the first instrument could not judge | 2 |
 | false alarms, both readers call correct | **19 of 31 judged** (38 in set), 61.3%, 95% 43.8-76.3 | **32 of 37 judged**, 86.5%, 95% 72.0-94.1 |
 | false alarms, my pass of record calls correct | 44 of 63, 69.8%, 57.6-79.8 | 64 of 69, 92.8%, 84.1-96.9 |
 | false alarms, either reader calls correct | 49 of 68, 72.1%, 60.4-81.3 | 70 of 75, 93.3%, 85.3-97.1 |
