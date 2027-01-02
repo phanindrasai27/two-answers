@@ -1,0 +1,47 @@
+{
+ "format": "basis/2",
+ "claims": [
+  {
+   "id": "overlap-scores",
+   "subject": "the overlap checker over the shipped verdicts",
+   "claim": "the overlap checker catches 75 of 107 wrong answers and accepts 311 of 599 correct ones",
+   "verdict": "supported",
+   "kind": "measured",
+   "mode": "finding",
+   "command": "two-answers.verify-two-answers-p5",
+   "basis": "two-answers.verify-two-answers-p5: python3 score.py --verdicts examples/overlap-checker.jsonl; exit 0",
+   "emitted_by": "two-answers/claims/basis.json",
+   "coverage": {
+    "n": 75,
+    "of": 107,
+    "unit": "wrong answers caught"
+   },
+   "cannot_see": [
+    "the labels are two readers' judgement and they reproduce each other at 64%, so a catch rate is read against that ceiling and not against 100%",
+    "answers outside the shipped corpus"
+   ],
+   "falsifier": "a scoring run whose counts are not 75 of 107 caught and 311 of 599 accepted"
+  },
+  {
+   "id": "label-ceiling-printed",
+   "subject": "the score report's own ceiling",
+   "claim": "the score report prints the label ceiling beside every rate",
+   "verdict": "supported",
+   "kind": "measured",
+   "mode": "finding",
+   "command": "two-answers.verify-two-answers-p6",
+   "basis": "two-answers.verify-two-answers-p6: python3 score.py --verdicts examples/overlap-checker.jsonl; exit 0",
+   "emitted_by": "two-answers/claims/basis.json",
+   "coverage": {
+    "n": 32,
+    "of": 50,
+    "unit": "re-read labels"
+   },
+   "cannot_see": [
+    "whether 50 re-read labels is enough to set a ceiling",
+    "a third reader"
+   ],
+   "falsifier": "a report that prints a rate with no ceiling beside it"
+  }
+ ]
+}
