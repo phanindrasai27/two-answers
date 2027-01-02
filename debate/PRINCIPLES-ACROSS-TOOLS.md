@@ -1,8 +1,13 @@
 # The eight principles across the family: what is measured, what is prose
 
-30 December 2026. Written for the 31 December report, at main's ask: one row per principle, one line
+Written 30 December 2026 for the 31 December report, at main's ask: one row per principle, one line
 per tool, and the uncomfortable answer rather than the tidy one. The principles are `basis`'s own,
 `basis/docs/principles.md`, generated from `docs/principles.json`.
+
+**The seven grid columns were regenerated on 2 January 2027 at `basis` `42e1848`**, and the
+conclusions below were re-derived from that table on the same day. The 30 December table is in the
+appendix at the end, labelled as history. Anything a reader acts on is dated where it appears; the
+prose before 2 January describes a grid that no longer exists in three of the eight rows.
 
 - **P1** a claim states its limits
 - **P2** read the failures before you measure
@@ -26,7 +31,7 @@ applied: nothing in the repository addresses it.
 For the seven tools the grid covers, the cell is taken from `basis/docs/principles.json`, cell by
 cell, and **M** means the cell names a `command`. A `met` cell that names only a quote is **q**,
 because a quote can fail only if the sentence is deleted - the defect team 1 measured at 64 of the 101
-met cells. Counts in a cell are cells of that kind out of the grid units the tool owns. The four
+met cells on 30 December, a figure that is now 51 of 104 (see the paragraph under the table). Counts in a cell are cells of that kind out of the grid units the tool owns. The four
 tools the grid does not cover - swarmtest, cadence, vault-bookmarks, forward-deployed-engineer - are
 classified by hand from their own files: `README.md`'s limits section, `protocols/tests/mutations.py`,
 `docs/eval/README.md` and its falsifier records, and `tests/test_engine.py` with the `verify` command.
@@ -36,35 +41,48 @@ classified by hand from their own files: `README.md`'s limits section, `protocol
 
 | principle | basis | precedent | trueline | undone | two-answers | github-talker | evidence | swarmtest | cadence | vault-bookmarks | fwd-deployed-eng |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| P1 limits stated | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | q | q | q |
+| P1 limits stated | M 2/2 | M 1/2 | q 3/3 | q 2/2 | q | q | M 1/2 | q | q | q | q |
 | P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | c | M 1/2 | - | M | M | M |
-| P3 exact checks, model checked | M 1/2 | M 1/2 | q 3/3 | q 2/2 | c | c | q 2/2 | q | M | M | M |
+| P3 exact checks, model checked | M 2/2 | M 1/2 | q 3/3 | q 2/2 | c | c | M 1/2 | q | M | M | M |
 | P4 the grader is tested | M 2/2 | M 1/2 | M 3/3 | M 2/2 | M | M | M 2/2 | M | M | M | M |
-| P5 case by case, what flipped | M 1/2 | M 1/2 | M 1/3 | q 2/2 | M | M | q 2/2 | - | - | M | M |
-| P6 score carries its recipe | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | q 2/2 | - | q | M | M |
-| P7 unmeasured things named | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 | q | q | q | q |
-| P8 one command, fails loudly | M 1/2 | M 1/2 | M 1/3 | q 2/2 | q | M | M 2/2 | M | M | M | M |
+| P5 case by case, what flipped | M 2/2 | M 1/2 | M 1/3 | q 2/2 | M | M | M 2/2 | - | - | M | M |
+| P6 score carries its recipe | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | M 1/2 | - | q | M | M |
+| P7 unmeasured things named | M 2/2 | M 1/2 | M 1/3 | q 2/2 | q | q | M 1/2 | q | q | q | q |
+| P8 one command, fails loudly | M 2/2 | M 1/2 | M 1/3 | q 2/2 | q | M | M 2/2 | M | M | M | M |
 
-**Regenerated, not hand-edited, 30 December, after issue #16.** The seven grid columns are printed by
-`python3 debate/principles_table.py /path/to/basis` against `basis` at `64d4d8c`, so a reader can
-re-derive every one of them. Two errors were in the first version and both are corrected here rather
-than quietly: precedent's P4 read `M 2/2` when its second cell is a quote from `docs/research.md` and
-only `python3 -m unittest tests.test_regressions` names a command, so it is `M 1/2`; and the summary
-below said P8 was enforced in eight of eleven tools while this file's own P8 row has nine. **The P4
+**Regenerated, not hand-edited: 2 January 2027 at `basis` `42e1848`.** The seven grid columns are
+printed by `python3 debate/principles_table.py /path/to/basis`, so a reader can re-derive every one
+of them; `tests/test_principles_table.py` does that itself when a `basis` checkout sits beside this
+repository, and falls back to the committed fixture and says so when it does not. The four
+hand-classified columns are unchanged from 30 December and their sources are named above.
+
+Two errors were in the first version and both are corrected here rather than quietly: precedent's P4
+read `M 2/2` when its second cell is a quote from `docs/research.md` and only
+`python3 -m unittest tests.test_regressions` names a command, so it is `M 1/2`; and the summary below
+said P8 was enforced in eight of eleven tools while this file's own P8 row has nine. **The P4
 headline survives the cell error** - every one of the eleven tools still has at least one command
 cell for P4 - so "P4 is enforced in all eleven tools" stands as written.
 
 ## What the table says, in one paragraph
 
-**P4 is genuinely enforced across the family and P1 and P7 are prose everywhere.** Every one of the
-eleven tools has a test suite or a mutation harness that can fail, which is the principle that
-matters most for a family whose product is measurement. P1, a claim states its limits, has no
-measured cell in any of the eleven: each tool has a limits section and none has a check that fires
-when a limit is left out. P7, what you did not check gets named, is measured nowhere: every tool has
-a paragraph naming its limits and no tool has a check that fires when something unmeasured goes
-unnamed. In between, P2, P3, P5, P6
-and P8 are measured in some tools and asserted in others, and the split is not by tool quality: it is
-by whether the tool has a number whose recipe or failure set someone could automate.
+**P4 is genuinely enforced across the family, P8 in nine of the eleven, and P1 and P7 are no longer
+prose everywhere.** Every one of the eleven tools has a test suite or a mutation harness that can
+fail, which is the principle that matters most for a family whose product is measurement. P8, one
+command that fails loudly, is a command cell in nine. P1, a claim states its limits, is measured in
+three: `basis`, `precedent` and `evidence` each name a command in a P1 cell. P7, what you did not
+check gets named, is measured in four: `basis`, `precedent`, `trueline` and `evidence`. In the other
+tools each of the two is a limits section or a not-this paragraph with no check that fires when a
+limit is left out or an unmeasured thing goes unnamed. In between, P2, P3, P5 and P6 are measured in
+some tools and asserted in others, and the split is not by tool quality: it is by whether the tool
+has a number whose recipe or failure set someone could automate.
+
+**The instrument's own count at the same head.** `python3 -m basis.cli principles --family-root ..`
+over `basis` `42e1848` prints 53 of the grid's 104 cells met by a command, 51 claimed on a quote and
+measuring nothing, 0 missing. On 30 December the same instrument gave 64 of 101, and this paragraph
+said P1 and P7 were prose everywhere. Both of those sentences are now false, and they moved in the
+same direction: tools that the file said would need a day each have added the command, so the table
+had to be regenerated rather than re-argued. The direction of the error is worth naming: a snapshot
+of a grid that is getting better reads as pessimism, which nobody checks.
 
 ## What measuring the unmeasured ones would take
 
@@ -102,7 +120,8 @@ third-party.
 
 ## What lands before 31 December, and what is named not done
 
-**Lands, each with a command behind it.** `basis`'s grid at 101 met, 3 claimed, 0 missing of 104,
+**Lands, each with a command behind it.** `basis`'s grid at 53 met by a command, 51 claimed on a
+quote, 0 missing of 104 (2 January 2027; it was 101 met, 3 claimed on 30 December),
 with its suite; `control` over 200 traces plus a planted corpus; `precedent`; `trueline` and its cost
 record; `undone`'s blind replay; `github-talker`'s 9 answers with 4 of 4 wrong citations rejected and
 0 of 5 false alarms; the `two-answers` corpus at 706 items; the eight principles grid; the two
@@ -113,7 +132,7 @@ arm's real side, which carries no accuracy claim: 7 of 32 pairs taking the commu
 the provider's daily cap, with the next attempt at 05:35 on 31 December and no promise it lands. A
 third reader on the 50-item sample, which is what would move the labels' kappa above 0.36. Any
 instrument that clears the pass line: none does, and that is the finding rather than a gap. P1 and P7
-measured anywhere. `swarmtest`, `cadence`, `vault-bookmarks` and `forward-deployed-engineer` outside
+measured in every tool: three have a P1 check and four a P7 check, and the rest still do not. `swarmtest`, `cadence`, `vault-bookmarks` and `forward-deployed-engineer` outside
 the grid's coverage, classified here by hand. The corpus's labelling, which is ours.
 
 ## The pre-registered sentence: one instance, cited, and a second claim withdrawn
@@ -145,11 +164,28 @@ its own retraction is worth more than one that shows only the catch.
    of our own blind readers both call correct, agreeing at 32 of 50 with kappa 0.36 and a 95 percent
    interval from 0.15 to 0.55. A reader who assumed third-party labels would read the strongest
    number in the work as stronger than it is.
-2. **Four principles are genuinely enforced and four are partly prose.** P4 in all eleven tools, P8 in
-   nine of eleven, P2, P3, P5 and P6 in some and asserted in others. P1 and P7 enforced nowhere:
-   every tool has a limits section and a not-this paragraph, and not one has a check that fires when
-   a limit is left out or an unmeasured thing goes unnamed.
+2. **Four principles are genuinely enforced across the family and four are partly prose.** P4 in all
+   eleven tools, P8 in nine of eleven, P2, P3, P5 and P6 in some and asserted in others. P1 is
+   enforced in three and P7 in four; in the rest, a limits section and a not-this paragraph with no
+   check that fires when a limit is left out or an unmeasured thing goes unnamed.
 3. **No instrument clears the pass line.** Both were scored against a line fixed before their first
    verdict, and both fail it. That is not the ecosystem failing, that is the ecosystem working - an
    instrument that passes its own pre-registered bar on the first try has usually been given a bar it
    could clear.
+
+## Appendix: the table as it stood on 30 December 2026
+
+History, not evidence. These are the seven grid columns this file carried at `basis` `64d4d8c`,
+kept so a reader can see what moved rather than only what is. They are the reason two sentences
+above had to be rewritten: P1 and P7 were prose in every tool on this date and are not now.
+
+| principle | basis | precedent | trueline | undone | two-answers | github-talker | evidence |
+|---|---|---|---|---|---|---|---|
+| P1 | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 |
+| P2 | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | c | M 1/2 |
+| P3 | M 1/2 | M 1/2 | q 3/3 | q 2/2 | c | c | q 2/2 |
+| P4 | M 2/2 | M 1/2 | M 3/3 | M 2/2 | M | M | M 2/2 |
+| P5 | M 1/2 | M 1/2 | M 1/3 | q 2/2 | M | M | q 2/2 |
+| P6 | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | q 2/2 |
+| P7 | q 2/2 | q 2/2 | q 3/3 | q 2/2 | q | q | q 2/2 |
+| P8 | M 1/2 | M 1/2 | M 1/3 | q 2/2 | q | M | M 2/2 |
