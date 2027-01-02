@@ -4,7 +4,7 @@ Written 30 December 2026 for the 31 December report, at main's ask: one row per 
 per tool, and the uncomfortable answer rather than the tidy one. The principles are `basis`'s own,
 `basis/docs/principles.md`, generated from `docs/principles.json`.
 
-**The seven grid columns were regenerated on 2 January 2027 at `basis` `42e1848`**, and the
+**The seven grid columns were regenerated on 2 January 2027 at `basis` `c52c6fc`**, and the
 conclusions below were re-derived from that table on the same day. The 30 December table is in the
 appendix at the end, labelled as history. Anything a reader acts on is dated where it appears; the
 prose before 2 January describes a grid that no longer exists in three of the eight rows.
@@ -25,13 +25,15 @@ a test that can fail, a falsifier run, an exit code that flips. **q** applied bu
 grid's `met` cell names a quote or a sentence, and nothing runs that can contradict it. **c** claimed:
 the grid's own word, a sentence asserts the property and nothing demonstrates it - kept separate from
 q because a grid built to tell what a tool enforces from what it merely says should not print the two
-as one letter. There are three c cells: two-answers P3, and github-talker P2 and P3. **-** not
+as one letter. There are no c cells left: on 2 January `two-answers` P3 and `github-talker` P3 each
+gained a command, and `github-talker` P2 became `missing`, which the grid prints `-` because nothing in
+that repository now demonstrates the property. **-** not
 applied: nothing in the repository addresses it.
 
 For the seven tools the grid covers, the cell is taken from `basis/docs/principles.json`, cell by
 cell, and **M** means the cell names a `command`. A `met` cell that names only a quote is **q**,
 because a quote can fail only if the sentence is deleted - the defect team 1 measured at 64 of the 101
-met cells on 30 December, a figure that is now 51 of 104 (see the paragraph under the table). Counts in a cell are cells of that kind out of the grid units the tool owns. The four
+met cells on 30 December, a figure that is now 48 of 104 (see the paragraph under the table). Counts in a cell are cells of that kind out of the grid units the tool owns. The four
 tools the grid does not cover - swarmtest, cadence, vault-bookmarks, forward-deployed-engineer - are
 classified by hand from their own files: `README.md`'s limits section, `protocols/tests/mutations.py`,
 `docs/eval/README.md` and its falsifier records, and `tests/test_engine.py` with the `verify` command.
@@ -42,15 +44,15 @@ classified by hand from their own files: `README.md`'s limits section, `protocol
 | principle | basis | precedent | trueline | undone | two-answers | github-talker | evidence | swarmtest | cadence | vault-bookmarks | fwd-deployed-eng |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P1 limits stated | M 2/2 | M 1/2 | q 3/3 | q 2/2 | q | q | M 1/2 | q | q | q | q |
-| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | c | M 1/2 | - | M | M | M |
-| P3 exact checks, model checked | M 2/2 | M 1/2 | q 3/3 | q 2/2 | c | c | M 1/2 | q | M | M | M |
+| P2 failures read first | M 1/2 | q 2/2 | M 1/3 | q 2/2 | q | - | M 1/2 | - | M | M | M |
+| P3 exact checks, model checked | M 2/2 | M 1/2 | q 3/3 | q 2/2 | M | M | M 1/2 | q | M | M | M |
 | P4 the grader is tested | M 2/2 | M 1/2 | M 3/3 | M 2/2 | M | M | M 2/2 | M | M | M | M |
 | P5 case by case, what flipped | M 2/2 | M 1/2 | M 1/3 | q 2/2 | M | M | M 2/2 | - | - | M | M |
 | P6 score carries its recipe | M 1/2 | M 2/2 | M 2/3 | M 2/2 | M | M | M 1/2 | - | q | M | M |
 | P7 unmeasured things named | M 2/2 | M 1/2 | M 1/3 | q 2/2 | q | q | M 1/2 | q | q | q | q |
 | P8 one command, fails loudly | M 2/2 | M 1/2 | M 1/3 | q 2/2 | q | M | M 2/2 | M | M | M | M |
 
-**Regenerated, not hand-edited: 2 January 2027 at `basis` `42e1848`.** The seven grid columns are
+**Regenerated, not hand-edited: 2 January 2027 at `basis` `c52c6fc`.** The seven grid columns are
 printed by `python3 debate/principles_table.py /path/to/basis`, so a reader can re-derive every one
 of them; `tests/test_principles_table.py` does that itself when a `basis` checkout sits beside this
 repository, and falls back to the committed fixture and says so when it does not. The four
@@ -77,8 +79,8 @@ some tools and asserted in others, and the split is not by tool quality: it is b
 has a number whose recipe or failure set someone could automate.
 
 **The instrument's own count at the same head.** `python3 -m basis.cli principles --family-root ..`
-over `basis` `42e1848` prints 53 of the grid's 104 cells met by a command, 51 claimed on a quote and
-measuring nothing, 0 missing. On 30 December the same instrument gave 64 of 101, and this paragraph
+over `basis` `c52c6fc` prints 55 of the grid's 104 cells met by a command, 48 claimed on a quote and
+measuring nothing, 1 missing. On 30 December the same instrument gave 64 of 101, and this paragraph
 said P1 and P7 were prose everywhere. Both of those sentences are now false, and they moved in the
 same direction: tools that the file said would need a day each have added the command, so the table
 had to be regenerated rather than re-argued. The direction of the error is worth naming: a snapshot
@@ -93,10 +95,11 @@ of a grid that is getting better reads as pessimism, which nobody checks.
   claims are contradicted by the code. That is a day of work per tool and none of it is done.
 - **P2, in the tools marked q.** A planted failure set run before the clean one, exiting 3 when the
   failure set is not read - the shape `basis`'s control already uses.
-- **P3, where meaning is involved.** `two-answers` is the only tool with a model in the loop and its
-  P3 cell is the one the grid marks `claimed`: what measuring it takes is the two instruments
-  already run there, each scored against the pass line, which is exactly what
-  `strata/writing/RESULTS-model-107.md` now records - both failed.
+- **P3, where meaning is involved.** `two-answers` is the only tool with a model in the loop. Its P3 cell now names a command
+  (`two-answers.verify-two-answers-p6`, `score.py` printing the label ceiling beside the rates), but a
+  command that prints the labels' agreement is not the instruments being scored: what measuring it
+  takes is the two instruments already run there, each scored against the pass line, which is exactly
+  what `strata/writing/RESULTS-model-107.md` now records - both failed.
 - **P5, in the apps.** A comparison table over the cases the tool judged, naming the ones that
   flipped between arms; `vault-bookmarks`' blind-judge is the model for it.
 - **P7, everywhere, including `vault-bookmarks`.** A printed "not measured" list beside every rate, and a
@@ -120,8 +123,8 @@ third-party.
 
 ## What lands before 31 December, and what is named not done
 
-**Lands, each with a command behind it.** `basis`'s grid at 53 met by a command, 51 claimed on a
-quote, 0 missing of 104 (2 January 2027; it was 101 met, 3 claimed on 30 December),
+**Lands, each with a command behind it.** `basis`'s grid at 55 met by a command, 48 claimed on a
+quote, 1 missing of 104 (2 January 2027, `c52c6fc`; it was 101 met, 3 claimed on 30 December),
 with its suite; `control` over 200 traces plus a planted corpus; `precedent`; `trueline` and its cost
 record; `undone`'s blind replay; `github-talker`'s 9 answers with 4 of 4 wrong citations rejected and
 0 of 5 false alarms; the `two-answers` corpus at 706 items; the eight principles grid; the two
