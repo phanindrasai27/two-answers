@@ -27,7 +27,7 @@
    ],
    "cwd": ".",
    "exit": 0,
-   "contains": "caught"
+   "contains": "75/107"
   },
   "verify-two-answers-p6": {
    "argv": [
@@ -38,7 +38,7 @@
    ],
    "cwd": ".",
    "exit": 0,
-   "contains": "95%"
+   "contains": "32/50"
   }
  }
 }
