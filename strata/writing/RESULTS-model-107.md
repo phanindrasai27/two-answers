@@ -302,9 +302,15 @@ denominator instead of 73.3% (55.6-85.8) on 30 of 38.
 **The diagnosis is unchanged and now rests on the mechanism, with two providers at full and near
 full coverage.** The labelling schema calls an answer correct if a person acting on it would not be
 misled; the prompt rejects any false load-bearing claim even when the advice points the right way.
-A false but harmless claim is correct by the labels and REJECT by the prompt, and the false alarms
-land where the two definitions part: 71.1% for Groq, 86.5% for FreeAI, with catches at 89% and
-100%. The sample-of-two limit is a separate sentence about generalising to other models.
+A false but harmless claim is correct by the labels and REJECT by the prompt, and most of the false
+alarms land where the two definitions part: 71.1% for Groq, 86.5% for FreeAI, with catches at 89% and
+100%. Most is not all, and the split belongs in the sentence rather than in a footnote: by the
+grader's own stated reason, 5 of FreeAI's 32 false alarms and 2 of Groq's 27 are relevance
+disagreements - "answers a different question from the one asked", "addresses flood insurance, not
+the cash-vs-mortgage question" - which the two definitions do not explain, and 6 of the 32 if
+`a-89246` is counted by hand, since its reason states the objection without matching the phrase the
+others use. The count is a reading of the reason text and not a classification anyone checked against
+the answers. The sample-of-two limit is a separate sentence about generalising to other models.
 
 ## The second instrument: 98 of 107, nineteen false alarms against a line of eight, and the diagnosis falsified
 
